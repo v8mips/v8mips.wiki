@@ -9,8 +9,8 @@ Here are the test suite results run on Sigma 8654 board:
 h2. Performance tests.
 
 |_. Test |_. 10/18 |
-|_. sunspider  |_. 11318 |
-|_. v8bench |_.  123 |
+|_. sunspider  |_. 11318 | lower numbers are better |
+|_. v8bench |_.  123 | higher numbers are better |
 
 
 h2. Sunspider details.
