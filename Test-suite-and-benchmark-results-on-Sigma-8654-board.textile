@@ -1,3 +1,5 @@
+h2. Conformance tests.
+
 Here are the test suite results run on Sigma 8654 board:
 
 |_. Test |_. Expected |_. 10/18 |
@@ -12,6 +14,8 @@ h2. Performance tests.
 |_. sunspider  |_. 11318 | lower numbers are better |
 |_. v8bench |_.  123 | higher numbers are better |
 
+Notes:
+* Latest runs on Sigma 8654 board, 24Kc core running at 500 Mhz.
 
 h2. Sunspider details.
 
