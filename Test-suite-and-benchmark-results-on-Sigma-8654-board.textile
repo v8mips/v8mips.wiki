@@ -1,15 +1,15 @@
 Here are the test suite results run on Sigma 8654 board:
 
-|_. Test |_. Expected |_. 10/18 | 
-|_. mjsunit | 493 |_. 455 |
+|_. Test |_. Expected |_. 10/18 |
+|_. mjsunit | 493 |_. 455 | 
 |_. cctest | 620 |_. 569 |
 |_. mozilla | 1750 |_. 1729 | 
-|_. sputnik | 5246 |_. 5241 |
+|_. sputnik | 5246 |_. 5241 | 
 
 h2. Performance tests.
 
-|_. Test |_. 10/18 | 
-|_. sunspider  |_. 11318 | 
+|_. Test |_. 10/18 |
+|_. sunspider  |_. 11318 |
 |_. v8bench |_.  123 |
 
 
