@@ -6,3 +6,4 @@ Please see the much nicer wiki there: http://github.com/paul99/v8mips/wiki
 
 There are a couple things here:
 
+* [[Test suite results on simulator]]
