@@ -1,0 +1,38 @@
+At this time I am running cctest, mjsunit, and mozilla suites only.
+
+Note that there are many errors in this repo for mips, that are _not_ in the v8mips repo. We do not have all our code here yet, waiting to get past a couple non-mips commits in the merge, and then we will bring in the rest of our fixes.
+
+Here are the results for mips, after this commit: 5145764235baa16f4cb81d2af309b03e6c8f8c77 on Oct 17, 2010.
+
+    mips results, Sun Oct 17 23:07:55 PDT 2010: 
+    cctest   [00:06|%100|+573|-58]:Done 
+    mjsunit  [00:46|%100|+454|-47]:Done 
+    mozilla  [01:37|%100|+1719|-31]:Done 
+
+    mips DEBUG results, Sun Oct 17 23:18:45 PDT 2010: 
+    cctest   [00:51|%100|+567|-65]:Done 
+    mjsunit  [02:40|%100|+443|-58]:Done 
+    mozilla  [05:58|%100|+1719|-31]:Done 
+
+Here are the results from the other architectures from this repo:
+
+
+    arm results, Sun Oct 17 21:38:23 PDT 2010: 
+    cctest   [00:05|%100|+598|-0]:Done 
+    mjsunit  [00:22|%100|+499|-0]:Done 
+    mozilla  [01:17|%100|+1744|-6]:Done 
+    
+    x86 (32) results, Sun Oct 17 21:40:01 PDT 2010: 
+    cctest   [00:03|%100|+609|-0]:Done 
+    mjsunit  [00:03|%100|+500|-0]:Done 
+    mozilla  [00:39|%100|+1750|-0]:Done 
+
+    x86 (64) results, Sun Oct 17 21:48:10 PDT 2010: 
+    cctest   [00:18|%100|+628|-0]:Done 
+    mjsunit  [00:03|%100|+500|-0]:Done 
+    mozilla  [00:39|%100|+1750|-0]:Done 
+
+    x86 (64) DEBUG results, Sun Oct 17 22:58:08 PDT 2010: 
+    cctest   [00:51|%100|+628|-1]:Done 
+    mjsunit  [00:49|%100|+498|-2]:Done 
+    mozilla  [01:47|%100|+1750|-0]:Done 
