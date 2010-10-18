@@ -15,7 +15,6 @@ h2. Performance tests.
 h2. Sunspider details.
 
 <pre><code>
-
 ============================================
 RESULTS (means and 95% confidence intervals)
 --------------------------------------------
@@ -69,9 +68,7 @@ Total:                 11318.0ms +/- 212.6%
 </code></pre>
 
 h2. v8 benchmark details.
-
 <pre><code>
-
 Richards: 110
 DeltaBlue: 90.1
 Crypto: 66.4
