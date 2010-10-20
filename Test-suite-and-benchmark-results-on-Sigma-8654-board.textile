@@ -4,7 +4,7 @@ Here are the test suite results run on Sigma 8654 board:
 
 |_. Test |_. Expected |_. 10/18 |_. Expected |_. 10/20 |
 |_. mjsunit | 501 |_. 455 | 505 |_. 458 |
-|_. cctest | 631 |_. 569 | 631 |_. 570 |
+|_. cctest | 631 |_. 569 | 632 |_. 570 |
 |_. mozilla | 1750 |_. 1729 | 1750 |_. 1732 |
 |_. sputnik | 5246 |_. 5241 | 5246 |_. 5241 |
 
