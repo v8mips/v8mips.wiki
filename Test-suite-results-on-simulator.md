@@ -2,6 +2,18 @@ At this time I am running cctest, mjsunit, and mozilla suites only.
 
 Note that there are many errors in this repo for mips, that are _not_ in the v8mips repo. We do not have all our code here yet, waiting to get past a couple non-mips commits in the merge, and then we will bring in the rest of our fixes.
 
+Here are the mips numbers after commit 4df911e006105e35451688cd9cc3f8433a59d8ea on Oc 19.
+
+      mips results, Tue Oct 19 22:35:45 PDT 2010: 
+      cctest   [00:06|%100|+573|-58]:Done 
+      mjsunit  [00:45|%100|+455|-46]:Done 
+      mozilla  [01:38|%100|+1723|-27]:Done 
+
+      mips DEBUG results, Tue Oct 19 22:50:22 PDT 2010: 
+      cctest   [00:51|%100|+567|-65]:Done 
+      mjsunit  [02:36|%100|+444|-57]:Done 
+      mozilla  [05:56|%100|+1721|-29]:Done 
+
 Here are the results for mips, after this commit: 5145764235baa16f4cb81d2af309b03e6c8f8c77 on Oct 17, 2010.
 
     mips results, Sun Oct 17 23:07:55 PDT 2010: 
