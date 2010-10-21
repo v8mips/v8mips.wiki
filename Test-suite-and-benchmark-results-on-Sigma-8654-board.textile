@@ -12,9 +12,9 @@ Here are the test suite results run on Sigma 8654 board:
 
 h2. Performance tests.
 
-|_. Test |_. 10/18 |
-|_. sunspider  |_. 11084 | lower numbers are better |
-|_. v8bench |_.  111 | higher numbers are better |
+|_. Test |_. 10/21 |_. 10/18 |
+|_. sunspider  |_. 11084 |_. 11400 | lower numbers are better |
+|_. v8bench |_.  111 |_.  98.7 | higher numbers are better |
 
 Notes:
 * Latest runs on Sigma 8654 board, 24Kc core running at 500 Mhz.
