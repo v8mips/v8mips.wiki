@@ -8,3 +8,4 @@ There are a couple things here:
 
 * [[Test suite results on simulator]]
 * [[Test suite and benchmark results on Sigma 8654 board]]
+* [[Comparison Benchmarks]]
