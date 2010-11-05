@@ -1,14 +1,14 @@
-Updated October 21, 2010
+Updated November 5, 2010
 
 h2. Conformance tests.
 
 Here are the test suite results run on Sigma 8654 board:
 
-|_. Test |_. 10/20 |_. 10/18 |
-|_. mjsunit |_. 458/47 |_. 455/46 |
-|_. cctest |_. 570/62 |_. 569/62 |
-|_. mozilla |_. 1732/18 |_. 1729/21 |
-|_. sputnik |_. 5241/5 |_. 5241/5 |
+|_. Test |_. 11/05|_. 10/20 |_. 10/18 |
+|_. mjsunit |_. 488/17 |_. 458/47 |_. 455/46 |
+|_. cctest |_. 606/27 |_. 570/62 |_. 569/62 |
+|_. mozilla |_. 1734/16 |_. 1732/18 |_. 1729/21 |
+|_. sputnik |_. 5240/6 |_. 5241/5 |_. 5241/5 |
 
 h2. Performance tests.
 
