@@ -1,6 +1,21 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
-Note that there are many errors in this repo for mips, that are _not_ in the v8mips repo. We do not have all our code here yet, waiting to get past a couple non-mips commits in the merge, and then we will bring in the rest of our fixes.
+Here are updates from Nov 4. This merges all outstanding commits from RTRK, HomeJinni, as well as the remaining fixes that we had not brought over from v8mips. I _think_ we now have everything from v8mips, and that repo can be officially retired.
+
+Most recent commit ID on master branch is https://github.com/paul99/v8m-rb/commit/c1f30a94afde161a8284e68f1e9582e55ef9bdb3
+
+    mips results, Thu Nov  4 20:41:05 PDT 2010: 
+    cctest   [00:06|%100|+608|-25]:Done 
+    mjsunit  [00:46|%100|+489|-16]:Done 
+    mozilla  [01:48|%100|+1724|-26]:Done 
+  
+    mips DEBUG results, Thu Nov  4 20:52:02 PDT 2010: 
+    cctest   [00:56|%100|+605|-29]:Done 
+    mjsunit  [02:45|%100|+477|-28]:Done 
+    mozilla  [06:02|%100|+1723|-27]:Done 
+
+
+Note that there are many errors (in numbers below) in this repo for mips, that are _not_ in the v8mips repo. We do not have all our code here yet, waiting to get past a couple non-mips commits in the merge, and then we will bring in the rest of our fixes.
 
 Here are the mips numbers after commit 4df911e006105e35451688cd9cc3f8433a59d8ea on Oc 19.
 
