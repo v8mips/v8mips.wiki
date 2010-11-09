@@ -1,5 +1,19 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Updates from Nov 8, after commit 88d740766db1d.
+
+    mips results, Mon Nov  8 22:25:12 PST 2010: 
+    cctest   [00:07|%100|+617|-25]:Done 
+    mjsunit  [00:45|%100|+491|-18]:Done
+    mozilla  [01:41|%100|+1724|-26]:Done 
+
+    mips DEBUG results, Mon Nov  8 22:37:55 PST 2010: 
+    cctest   [00:53|%100|+614|-29]:Done 
+    mjsunit  [02:45|%100|+478|-31]:Done 
+    mozilla  [06:03|%100|+1723|-27]:Done 
+
+
+
 Here are updates from Nov 4. This merges all outstanding commits from RTRK, HomeJinni, as well as the remaining fixes that we had not brought over from v8mips. I _think_ we now have everything from v8mips, and that repo can be officially retired.
 
 Most recent commit ID on master branch is https://github.com/paul99/v8m-rb/commit/c1f30a94afde161a8284e68f1e9582e55ef9bdb3
