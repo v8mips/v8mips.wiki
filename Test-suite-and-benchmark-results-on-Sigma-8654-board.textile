@@ -1,20 +1,20 @@
-Updated November 12, 2010
+Updated November 18, 2010
 
 h2. Conformance tests.
 
 Here are the test suite results run on Sigma 8654 board:
 
-|_. Test |_. 11/12|_. 11/10|_. 11/08|_. 11/05|_. 10/20 |_. 10/18 |
-|_. mjsunit |_. 493/19 |_. 494/18 |_. 492/16 |_. 488/17 |_. 458/47 |_. 455/46 |
-|_. cctest |_. 624/27 |_. 624/27 |_. 615/27 |_. 606/27 |_. 570/62 |_. 569/62 |
-|_. mozilla |_. 1732/18 |_. 1732/18 |_. 1733/17 |_. 1734/16 |_. 1732/18 |_. 1729/21 |
-|_. sputnik |_. 5240/6 |_. 5240/6 |_. 5240/6 |_. 5240/6 |_. 5241/5 |_. 5241/5 |
+|_. Test |_. 11/18|_. 11/12|_. 11/10|_. 11/08|_. 11/05|_. 10/20 |_. 10/18 |
+|_. mjsunit |_. 496/16 |_. 493/19 |_. 494/18 |_. 492/16 |_. 488/17 |_. 458/47 |_. 455/46 |
+|_. cctest |_. 627/29 |_. 624/27 |_. 624/27 |_. 615/27 |_. 606/27 |_. 570/62 |_. 569/62 |
+|_. mozilla |_. 1732/18 |_. 1732/18 |_. 1732/18 |_. 1733/17 |_. 1734/16 |_. 1732/18 |_. 1729/21 |
+|_. sputnik |_. 5240/6 |_. 5240/6 |_. 5240/6 |_. 5240/6 |_. 5240/6 |_. 5241/5 |_. 5241/5 |
 
 h2. Performance tests.
 
-|_. Test |_. 11/12|_. 11/10|_. 11/08|_. 11/05|_. 10/21 |_. 10/18 |
-|_. sunspider  |_. 11112 |_. 11498 |_. 11437 |_. 11755 |_. 11084 |_. 11400 | lower numbers are better |
-|_. v8bench |_.  120 |_.  134 |_.  111 |_.  131 |_.  111 |_.  98.7 | higher numbers are better |
+|_. Test |_. 11/18|_. 11/12|_. 11/10|_. 11/08|_. 11/05|_. 10/21 |_. 10/18 |
+|_. sunspider  |_. 10452 |_. 11112 |_. 11498 |_. 11437 |_. 11755 |_. 11084 |_. 11400 | lower numbers are better |
+|_. v8bench |_.  125 |_.  120 |_.  134 |_.  111 |_.  131 |_.  111 |_.  98.7 | higher numbers are better |
 
 Notes:
 * Latest runs on Sigma 8654 board, 24Kc core running at 500 Mhz.
@@ -25,67 +25,66 @@ h2. Sunspider details.
 ============================================
 RESULTS (means and 95% confidence intervals)
 --------------------------------------------
-Total:                 11112.5ms +/- 0.2%
+Total:                 10452.8ms +/- 0.3%
 --------------------------------------------
 
-  3d:                   1705.3ms +/- 0.2%
-    cube:                527.5ms +/- 0.2%
-    morph:               702.3ms +/- 0.3%
-    raytrace:            475.5ms +/- 0.2%
+  3d:                   1629.5ms +/- 0.1%
+    cube:                508.0ms +/- 0.0%
+    morph:               668.3ms +/- 0.2%
+    raytrace:            453.3ms +/- 0.2%
 
-  access:               1141.3ms +/- 0.5%
-    binary-trees:         50.0ms +/- 2.6%
-    fannkuch:            449.8ms +/- 0.8%
-    nbody:               437.8ms +/- 0.2%
-    nsieve:              203.8ms +/- 0.4%
+  access:               1080.5ms +/- 0.1%
+    binary-trees:         50.0ms +/- 0.0%
+    fannkuch:            410.0ms +/- 0.0%
+    nbody:               435.0ms +/- 0.0%
+    nsieve:              185.5ms +/- 0.5%
 
-  bitops:                894.0ms +/- 0.0%
-    3bit-bits-in-byte:    96.0ms +/- 0.0%
-    bits-in-byte:        178.0ms +/- 0.0%
-    bitwise-and:         275.0ms +/- 0.0%
-    nsieve-bits:         345.0ms +/- 0.0%
+  bitops:                878.3ms +/- 0.2%
+    3bit-bits-in-byte:    96.8ms +/- 0.8%
+    bits-in-byte:        177.5ms +/- 0.5%
+    bitwise-and:         274.8ms +/- 0.3%
+    nsieve-bits:         329.3ms +/- 0.2%
 
   controlflow:            62.0ms +/- 2.1%
     recursive:            62.0ms +/- 2.1%
 
-  crypto:                756.5ms +/- 0.4%
-    aes:                 364.8ms +/- 0.4%
-    md5:                 206.0ms +/- 0.6%
-    sha1:                185.8ms +/- 0.4%
+  crypto:                711.5ms +/- 0.3%
+    aes:                 362.5ms +/- 0.3%
+    md5:                 186.5ms +/- 0.5%
+    sha1:                162.5ms +/- 0.6%
 
-  date:                 2006.5ms +/- 0.4%
-    format-tofte:        694.0ms +/- 0.2%
-    format-xparb:       1312.5ms +/- 0.7%
+  date:                 2029.3ms +/- 1.5%
+    format-tofte:        682.8ms +/- 1.2%
+    format-xparb:       1346.5ms +/- 1.7%
 
-  math:                 1172.0ms +/- 0.2%
-    cordic:              411.0ms +/- 0.0%
-    partial-sums:        568.0ms +/- 0.4%
-    spectral-norm:       193.0ms +/- 0.0%
+  math:                 1170.3ms +/- 0.2%
+    cordic:              412.0ms +/- 0.3%
+    partial-sums:        568.5ms +/- 0.5%
+    spectral-norm:       189.8ms +/- 0.4%
 
-  regexp:                444.8ms +/- 0.2%
-    dna:                 444.8ms +/- 0.2%
+  regexp:                444.3ms +/- 0.5%
+    dna:                 444.3ms +/- 0.5%
 
-  string:               2930.3ms +/- 0.3%
-    base64:              173.5ms +/- 0.5%
-    fasta:               618.5ms +/- 0.9%
-    tagcloud:            829.0ms +/- 0.2%
-    unpack-code:        1016.0ms +/- 0.1%
-    validate-input:      293.3ms +/- 0.5%
-
+  string:               2447.3ms +/- 0.6%
+    base64:              171.3ms +/- 1.8%
+    fasta:               418.8ms +/- 0.2%
+    tagcloud:            778.0ms +/- 0.7%
+    unpack-code:         880.5ms +/- 0.7%
+    validate-input:      198.8ms +/- 1.6%
 
 </code></pre>
 
 h2. v8 benchmark details.
 <pre><code>
-Richards: 134
-DeltaBlue: 109
-Crypto: 75.5
-RayTrace: 76.1
-EarleyBoyer: 399
-RegExp: 73.0
-Splay: 145
+Richards: 137
+DeltaBlue: 116
+Crypto: 78.2
+RayTrace: 80.1
+EarleyBoyer: 433
+RegExp: 72.2
+Splay: 149
 ----
-Score (version 6 (candidate)): 120
+Score (version 6 (candidate)): 125
 
 </code></pre>
 
