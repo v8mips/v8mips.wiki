@@ -24,7 +24,7 @@ Before commit cf97c35525, we had these numbers
     mjsunit  [02:50|%100|+484|-29]:Done 
     mozilla  [05:59|%100|+1722|-28]:Done
 
-Note that these numbers do var +/- 1 test from run to run.
+Note that these numbers do vary +/- 1 test from run to run.
 
 Updates from Nov 8, after commit 88d740766db1d.
 
