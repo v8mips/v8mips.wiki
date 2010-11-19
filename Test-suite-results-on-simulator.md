@@ -1,5 +1,31 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update from Nov 18. Added a debugger commit, please see issue 77. This commit degraded the cctest numbers to this:
+
+    mips results, Thu Nov 18 22:51:55 PST 2010: 
+    cctest   [00:06|%100|+630|-44]:Done 
+    mjsunit  [00:48|%100|+499|-16]:Done 
+    mozilla  [01:40|%100|+1725|-25]:Done 
+    
+    mips DEBUG results, Thu Nov 18 22:22:07 PST 2010: 
+    cctest   [00:54|%100|+627|-48]:Done 
+    mjsunit  [02:50|%100|+487|-28]:Done 
+    mozilla  [05:59|%100|+1722|-28]:Done
+
+Before commit cf97c35525, we had these numbers
+
+    mips results, Thu Nov 18 15:24:08 PST 2010: 
+    cctest   [00:06|%100|+635|-27]:Done 
+    mjsunit  [00:47|%100|+498|-15]:Done 
+    mozilla  [01:39|%100|+1725|-25]:Done 
+
+    mips DEBUG results, Thu Nov 18 15:19:45 PST 2010: 
+    cctest   [00:53|%100|+631|-32]:Done 
+    mjsunit  [02:50|%100|+484|-29]:Done 
+    mozilla  [05:59|%100|+1722|-28]:Done
+
+Note that these numbers do var +/- 1 test from run to run.
+
 Updates from Nov 8, after commit 88d740766db1d.
 
     mips results, Mon Nov  8 22:25:12 PST 2010: 
@@ -11,8 +37,6 @@ Updates from Nov 8, after commit 88d740766db1d.
     cctest   [00:53|%100|+614|-29]:Done 
     mjsunit  [02:45|%100|+478|-31]:Done 
     mozilla  [06:03|%100|+1723|-27]:Done 
-
-
 
 Here are updates from Nov 4. This merges all outstanding commits from RTRK, HomeJinni, as well as the remaining fixes that we had not brought over from v8mips. I _think_ we now have everything from v8mips, and that repo can be officially retired.
 
