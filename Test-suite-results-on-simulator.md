@@ -1,5 +1,17 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update from Nov 22, a string bugfix helped out mozilla tests. This is merged to google commit 57d94cbf (no mips fix yet, though)
+
+    mips results, Mon Nov 22 23:11:18 PST 2010: 
+    cctest   [00:33|%100|+636|-43]:Done
+    mjsunit  [00:48|%100|+499|-20]:Done 
+    mozilla  [01:38|%100|+1727|-23]:Done 
+    
+    mips DEBUG results, Mon Nov 22 23:26:28 PST 2010: 
+    cctest   [00:52|%100|+633|-47]:Done 
+    mjsunit  [02:51|%100|+486|-33]:Done 
+    mozilla  [05:57|%100|+1726|-24]:Done 
+    
 Update from Nov 21, more debugger test fail in mjsunit. See issue 77.
 
       mips results, Sat Nov 20 18:47:41 PST 2010: 
