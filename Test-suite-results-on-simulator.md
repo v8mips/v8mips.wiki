@@ -1,5 +1,17 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update from Nov 28, after mips commit d7e17a84. Note that Mozilla tests were updated from cvs, per commit: ec469718
+
+    mips results, Mon Nov 29 01:11:47 PST 2010: 
+    cctest   [00:06|%100|+640|-43]:Done 
+    mjsunit  [00:48|%100|+508|-19]:Done 
+    mozilla  [01:42|%100|+1917|-24]:Done 
+
+    mips DEBUG results, Mon Nov 29 01:08:28 PST 2010: 
+    cctest   [00:53|%100|+637|-47]:Done 
+    mjsunit  [02:54|%100|+494|-33]:Done 
+    mozilla  [06:11|%100|+1915|-26]:Done
+
 Update from Nov 22, a string bugfix helped out mozilla tests. This is merged to google commit 57d94cbf (no mips fix yet, though)
 
     mips results, Mon Nov 22 23:11:18 PST 2010: 
