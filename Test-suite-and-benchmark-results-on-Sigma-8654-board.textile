@@ -13,10 +13,12 @@ Here are the test suite results run on Sigma 8654 board:
 h2. Performance tests.
 
 |_. Test |_. 12/03 |_. 12/02 |_. 11/26 |_. 11/24 |_. 11/22 |_. 11/18|_. 11/12|_. 11/10|_. 11/08|_. 11/05|_. 10/21 |_. 10/18 |
-|_. sunspider  |_. 9971 |_. 10985 |_. 10366 |_. 10209 |_. 10221 |_. 10452 |_. 11112 |_. 11498 |_. 11437 |_. 11755 |_. 11084 |_. 11400 | lower numbers are better |
-|_. v8bench |_.  140 |_.  140 |_.  120 |_.  128 |_.  125 |_.  123 |_.  120 |_.  134 |_.  111 |_.  131 |_.  111 |_.  98.7 | higher numbers are better |
+|_. sunspider  |_. 9971 |_. 10985 |_. 10366 |_. 10209 |_. 10221 |_. 10452 |_. 11112 |_. 11498 |_. 11437 |_. 11755 |_. 11084 |_. 11400 |
+|_. v8bench |_.  140 |_.  140 |_.  120 |_.  128 |_.  125 |_.  123 |_.  120 |_.  134 |_.  111 |_.  131 |_.  111 |_.  98.7 |
 
 Notes:
+* SunSpider - lower numbers are better
+* v8 benchmark - higher numbers are better
 * Latest runs on Sigma 8654 board, 24Kc core running at 500 Mhz.
 
 h2. Sunspider details.
