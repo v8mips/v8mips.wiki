@@ -1,5 +1,19 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update after mips commit 65693e, followed by a merge, merge commit is 16c2b25. We lost 2 cctests today
+(new debugger tests DebugStepNamedStoreLoopFull & DebugStepNamedStoreLoopOptimizing), plus one more
+since the last time I pushed these results.
+
+    mips results, Wed Jan 12 22:17:01 PST 2011: 
+    cctest   [00:06|%100|+655|-46]:Done 
+    mjsunit  [00:47|%100|+525|-20]:Done 
+    mozilla  [02:01|%100|+1909|-31]:Done 
+    
+    mips DEBUG results, Wed Jan 12 22:42:02 PST 2011: 
+    cctest   [00:56|%100|+652|-50]:Done 
+    mjsunit  [05:56|%100|+525|-20]:Done 
+    mozilla  [15:45|%100|+1912|-28]:Done 
+
 Update from Nov 28, after mips commit d7e17a84. Note that Mozilla tests were updated from cvs, per commit: ec469718
 
     mips results, Mon Nov 29 01:11:47 PST 2010: 
