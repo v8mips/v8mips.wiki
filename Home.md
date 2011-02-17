@@ -1,10 +1,24 @@
-Welcome to the v8m-rb wiki.
+Welcome to the v8 for mips wiki.
 
-This is very sparse at the moment. We are transitioning to this repo from http://github.com/paul99/v8mips.
+We are porting the Google V8 Javascript engine to the MIPS architecture. We have the support of the Google V8 team and some code has been accepted to the official V8 tree already. We are holding off any more submissions until we are current with the google codebase. Until then, all development takes place here.
 
-Please see the much nicer wiki there: http://github.com/paul99/v8mips/wiki
+Here are some links to help you get started, this first set is general v8 background:
 
-There are a couple things here:
+* [[Building Google v8]]
+
+* [[Javascript and v8 design resources]]
+
+The following links are v8mips specific:
+
+* [[Building v8mips]]
+
+* [[Debugging mips v8]]
+
+* [[Branch descriptions and git usage convention]]
+
+* [[Intro to v8mips code generation]]
+
+Here are some current testing and benchmark results:
 
 * [[Test suite results on simulator]]
 * [[Test suite and benchmark results on Sigma 8654 board]]
