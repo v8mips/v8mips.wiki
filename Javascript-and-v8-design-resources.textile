@@ -1,0 +1,60 @@
+Here are links to web pages, documents, videos that can help with the v8 learning curve.
+
+h2. Javascript
+
+There are lots of books published, here are two that seem to be universally recommended:
+
+* "Javascript: The Definitive Guide, 5th edition, David Flanagan":http://www.amazon.com/dp/0596101996
+** Great comprehensive reference. Also a reference to the DOM which we don't care about much yet, but may in the future.
+
+* "Javascript: The Good Parts, Douglas Crockford":http://www.amazon.com/dp/0596517742
+** This is a biased (but good) editorial on the language, and what parts are well-done, and what parts should be avoided. Of course, v8 must implement it all, but this is a interesting and useful book regardless.
+
+h2. Google v8 documents and videos.
+
+Read everything on this group of pages, especially the *Design Elements* and *Embedder's Guide*
+* "Google v8 documentation":http://code.google.com/apis/v8/intro.html
+
+Here are some good videos. Nice if you have the time to watch, but I downloaded and just listened to them as podcasts while driving. I found that after 3-4 weeks of working with v8 I got a lot more out of these by watching them again.
+
+* "Lars Bak intro":http://www.youtube.com/watch?v=hWhMKalEicY
+* "Kevin Millikin at London GDD 2008":http://www.youtube.com/watch?v=lZnaaUoHPhs
+* "Mads Ager at GoogleIO 2009":http://www.youtube.com/watch?v=FrufJFBSoQY
+
+h2. Academic papers.
+
+The following papers describe techniques used in v8.
+
+1. Efficient Implementation of the Smalltalk-80 System 
+L. Peter Deutsch, Allan M. Schiffman 
+1983 ACM 0-89791-125-3/84/001/0297
+"A crappy scan, but it is free":http://www.cs.ucla.edu/~palsberg/course/cs232/papers/DeutschSchiffman-popl84.pdf
+
+2. An Efficient Implementation of SELF, a Dynamically-Typed Object-Oriented Language Based on Prototypes 
+Craig Chambers, David Ungar, Elgin Lee 
+Lisp and Symbolic Computation: An International Journal, 4-3-1991 
+"Nice PDF of this article":http://www.brics.dk/~hosc/local/LaSC-4-3-pp243-281.pdf
+
+3. HotpathVM: An Effective JIT Compiler for Ressource-constrained Devices 
+Andreas Gal, Christiam W. Probst, Michael Franz
+2006 ACM 1-59593-332-6/6/06/0006
+"PDF of this":https://db.usenix.org/events/vee06/full_papers/p144-gal.pdf
+
+h2. Assembly language references.
+
+For code generation, you obviously need to understand the instruction set. Each vendor probably releases their latest info under NDA. _*Please do not put anything proprietary or restricted here*_, but links to publically available info are great. I'd appreciate people updating these links with better information.
+
+h3. MIPS
+
+* "See MIPS Run":http://www.amazon.com/See-MIPS-Run-Dominic-Sweetman/dp/0120884216 book is an excellent reference.
+* "MIPS documentation site":http://www.mips.com/products/product-materials/processor/mips-architecture/  Looks like they want a login/account to download the docs.
+* "MIPS32r2 instruction set reference":http://www.cs.cornell.edu/courses/cs3410/2008fa/MIPS_Vol2.pdf. This one is publicly available, but it is *OLD*. Get a current one from MIPS if you can.
+
+h3. ARM
+
+* "ARM Architecture Reference Manual, v6":http://psych-os.googlecode.com/files/arm_reference_manual.pdf. This is not the current arm v7, but is publicly available. 
+
+h3. x86
+
+* "Intel 64 and ia32 documentation":http://www.intel.com/products/processor/manuals/
+* "x86 assembly guide":http://www.cs.virginia.edu/~evans/cs216/guides/x86.html. This is a lot easier to read than the Intel docs, and is a great quick reference.
