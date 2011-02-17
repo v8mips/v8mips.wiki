@@ -1,0 +1,121 @@
+Here are some topics regarding code generation, which may help you get started. Probably poorly organized at this first pass, but will get better over time.
+
+h2. Relation to other architectures.
+
+The mips code generation is most closely related to arm code generation. Arm code should be used as the example for most functions. In fact, I usually just copy the arm code, paste it into my mips file and start editing.
+
+If you are confused, it can be helpful to look at ia32 or x64 codegen functions. But in some areas they are a lot different.
+
+h3. Versions.
+
+Our v8mips repository was last rebased on the google bleeding_edge a couple months back. So usually, you should be looking at the arm directory in our repository. However, it can also be useful to go to the _current_ bleeding_edge at some times. But you should probably not copy new functions from there.
+
+Soon, we will rebase against google again, and there will be much updating required.
+
+
+
+
+h2. Calling conventions / ABI.
+
+Read chapter 11 of the See Mips Run book very carefully. I've not found a better description of the ABI online.
+
+A summary is the first four arguments to a function are in registers a0-a3, remaining arguments are on the stack, registers t0-7 can be trashed, registers s0-s7 must be preserved, and return value comes in register v0 (and possibly v1).
+
+(There is a really weird thing, that four argument slots must be reserved on the stack, corresponding to registers a0-a3. At optimization level -O0, those stack locations will get used, and if you put other stuff there, it will get trashed. For normal code-generation, you almost never have to think about this. But where our generated code interoperates with gcc-generated code, such as in the implementation of CallRuntime, etc., then these argument slots have to be accounted for.)
+
+h2. Register usage on mips.
+
+We generally follow the ABI. Registers s4 - s7 have a special purpose and must not be used for other purpose. They are declared in @macro-assembler-mips.h@, currently at line 49.
+
+h2. Register usage compared to Arm.
+
+Arm has less registers. In normal user code there is r0 - r15, and some of those are used for PC, Stack Pointer, etc.
+
+Arm calling convention is pass first four arguments in r0 - r3. (mips uses a0 - a3).
+
+h3. The most common bug:
+
+Arm return value is in r0. Mips return value is in v0.
+
+Arm argument 0 is in r0, mips arg 0 is in a0.
+
+So when you convert Arm code to Mips code, you really need to pay attention to how they use r0, and decide if you should be using a0 or v0. Many many bugs are related to mis-use of a0 and v0.
+
+h2. Translating Arm to Mips.
+
+Here is my general recipe:
+
+* Copy the Arm function to the Mips file you are working in. 
+* Review the list of registers that the arm function uses. Create an assignment list of arm->mips equivalents. Mine often looks like this:
+
+|_. arm |_. mips |
+| r0 | a0 or v0 |
+| r1 | a1 |
+| r2 | a2 |
+| r3 | a3 |
+| r4 | t0 |
+| r5 | t1 |
+| r6 | t2 |
+| r7 | t3 |
+
+* If the function is more than a few lines, use search/replace in your editor to get all the register names translated correctly. *Make certain* that you update register names in the comments as well as in the code.
+
+* Fix the simple 1:1 instruction replacements:
+
+|_. arm |_. mips |
+| ldr | lw |
+| str | sw |
+| ldrb | lbu |
+
+* Look for the simple patterns:
+** tst(), b() {test bits and branch}, and replace with And(), Branch()
+** cmp(), b() can often be replaced with just Branch()
+Note the way the Branch() instruction must test two register values. There are no condition codes in mips.
+
+* Note that the special pattern of testing for an Smi (which is all over the code):
+<pre>
+<code>
+      __ tst(r2, Operand(kSmiTagMask));
+      __ b(ne, & slow);
+</code>
+</pre>
+Is best translated using the macros:
+<pre>
+<code>
+  __ BranchOnSmi(a0, &slow);
+ or 
+  __ BranchOnNotSmi(a0, &slow);
+</code>
+</pre>
+
+This was not done in a lot of the mips code, so there are a lot of place we explictly code And()/Branch(), but it is better to use the macro for new code, as it is nicely self-documenting.
+
+h2. Things to watch out for.
+
+h3. Arm condition codes. 
+
+*Any* arm instruction can set the condition codes. *Any* arm instruction can be conditionally executed based on the condition codes.
+
+They do not _usually_ use this, but they do use it in places. It is very powerful, and a real advantage of the arm instruction set. You must convert this type of code to use general Branches, or possibly conditional move-instructions.
+
+Here are examples of arm instructions that set or use condition codes. (note that the @tst@ and @cmp@ instructions *always* set the condition codes.)
+
+*      __ add(r0, r1, Operand(r0), *SetCC* );    // this add sets the condition codes.
+*      __ Ret(*vc*);   // this return is executed *only* if the overflow (vc) flag is set.
+*     __ ldrb(scratch2, MemOperand(src, 1, PostIndex), *le*);   // only load if condition is less-than-or-equal
+
+Quite complicated sequences can be made with a few instructions and conditional execution.
+
+h3. Built-in shifting.
+
+*Any* arm arithmetic/logical operation can incorporate shifting or rotate of one operand _before_ the rest of the instruction executes. 
+
+*     __ orr(r0, r0, Operand(r1, LSL, r2));  // left-shift r1 by r2 bits, and or into r0 (mips needs 2 instr)
+*     __ mov(r2, Operand(r3, LSR, r0));    // Mips: srlv(a2, a3, a0);
+
+h2. Mips macro-assembler convention
+
+Mips assembler instructions start with lower case, like *addu(v0, a0, t0);*
+Mips macro-assembler instructions start with upper case: *Addu(v0, a0, Operand(CONSTANT));*
+
+In this example, the Operand() can either be a constant or a register. If it is a register, then the *addu* instruction is used. If it is a 16-bit constant, then the *addiu* instruction is used. If it is a 32-bit constant then a two-instruction sequence is generated using the *at* register as a temporary.
