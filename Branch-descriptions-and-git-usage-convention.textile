@@ -1,41 +1,41 @@
 h2. Branches in our tree.
 
-* Our main development branch is called *integration*. This is the default branch, and is what you should initially pull from.
-** No one should push changes back to integration. See below.
-* Each developer has their own *private branch* (currently ra-dev, plind-dev, pj-dev, nlukic-dev). 
-* There are other branches that are not being actively used: 
-** bleeding_edge typically follows google bleeding_edge, but is currently out of date in our tree.
-** The 'dev' branch is Alexandre's original development tree, and is now obsolete.
+* Our main development branch is *master*. This is the default branch, and is what you should initially pull from.
+** No one should push changes back to master. See below.
+* Each developer has their own *private branch* (currently pj-dev, nlukic-dev, hj-dev). 
+* There are other branches that should be treated as read-only by most developers: 
+** gbl follows google bleeding_edge, but may sometimes be a bit out of date.
+** There are snapshot branches of our code-drops for mips-android. (currently froyo-v2, froyo-v3).
 
 h2. Git usage convention.
 
-* Most developers should treat the _integration_ branch as *read-only*. Pull changes from it, rebase your private development branch to it, but *NEVER* push anything to it.
+* Most developers should treat the _master_ branch as *read-only*. Pull changes from it, rebase your private development branch to it, but *NEVER* push anything to it.
 * When a developer has code to submit, it should be pushed to their *private* development branch.
 ** Then update the related issue, or send email. 
-** The project lead (currently paul @ mips) will review the changes, possibly markup the code using the github code review tools, and once accepted, will merge the change to the integration branch. 
-** When integration branch is updated, email will be sent. Developers should then _rebase_ their local branches from the github integration branch.
+** The project lead (currently paul @ mips) will review the changes, possibly markup the code using the github code review tools, and once accepted, will merge the change to the master branch. 
+** When master branch is updated, email will be sent. Developers should then _rebase_ their local branches from the github master branch.
 * Note that the github tools do not allow us to enforce read-only access to branches. All project collaborators have read-write access to all branches. But please cooperate to avoid writing to branches other than your own development branch.
 * Finally, be cautious in pulling other developer's private branches. I occasionally do git operations that cause history to be re-written on my private branch, which is fine if I am the only one using it. But if other people have merged from my private branch to theirs, then there can be problems. The project is open, feel free to look at anything. But please do not merge or rebase from another developer's branch unless you really know what you are doing.
 
 h2. Merging.
 
 The basic strategy we use is _rebase_-down, _merge_-up. 
-* When starting some new development, I will rebase my private branch _plind-dev_ from _integration_ to make sure I have all other developer's changes. 
+* When starting some new development, I will rebase my private branch _plind-dev_ from _master_ to make sure I have all other developer's changes. 
 <pre>
 <code>
-git checkout integration
-git pull origin integration
+git checkout master
+git pull origin master
 git whatchanged                 <to see what other folks have checked in>
 git checkout plind-dev
-git rebase integration
+git rebase master
 </code>
 </pre>
 * Then I will make one or many commits. I may push 'plind-dev' to github, and pull it back down to other machines I use for testing. 
 * All this is private to me. (You should generally not pull from 'plind-dev' branch, and you _*must never*_ push to it. Create and use your own private branch.)
-* When I have completed a set of changes, I will once again rebase 'plind-dev' to integration, so that it is ready for review and testing.
+* When I have completed a set of changes, I will once again rebase 'plind-dev' to master, so that it is ready for review and testing.
 * I will update the associated issue, and/or send email.
 * The project-lead may request further changes, in which case the above steps are repeated.
-* Once the commits are approved then the project-lead will merge them to the integration branch, and announce that to the team.
+* Once the commits are approved then the project-lead will merge them to the master branch, and announce that to the team.
 
 
 h3. Merge and Rebase.
