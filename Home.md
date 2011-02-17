@@ -10,7 +10,7 @@ Here are some links to help you get started, this first set is general v8 backgr
 
 The following links are v8mips specific:
 
-* [[Building v8mips]]
+* [[Building v8 for mips]]
 
 * [[Debugging mips v8]]
 
