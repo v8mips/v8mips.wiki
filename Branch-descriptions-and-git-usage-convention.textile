@@ -1,0 +1,68 @@
+h2. Branches in our tree.
+
+* Our main development branch is called *integration*. This is the default branch, and is what you should initially pull from.
+** No one should push changes back to integration. See below.
+* Each developer has their own *private branch* (currently ra-dev, plind-dev, pj-dev, nlukic-dev). 
+* There are other branches that are not being actively used: 
+** bleeding_edge typically follows google bleeding_edge, but is currently out of date in our tree.
+** The 'dev' branch is Alexandre's original development tree, and is now obsolete.
+
+h2. Git usage convention.
+
+* Most developers should treat the _integration_ branch as *read-only*. Pull changes from it, rebase your private development branch to it, but *NEVER* push anything to it.
+* When a developer has code to submit, it should be pushed to their *private* development branch.
+** Then update the related issue, or send email. 
+** The project lead (currently paul @ mips) will review the changes, possibly markup the code using the github code review tools, and once accepted, will merge the change to the integration branch. 
+** When integration branch is updated, email will be sent. Developers should then _rebase_ their local branches from the github integration branch.
+* Note that the github tools do not allow us to enforce read-only access to branches. All project collaborators have read-write access to all branches. But please cooperate to avoid writing to branches other than your own development branch.
+* Finally, be cautious in pulling other developer's private branches. I occasionally do git operations that cause history to be re-written on my private branch, which is fine if I am the only one using it. But if other people have merged from my private branch to theirs, then there can be problems. The project is open, feel free to look at anything. But please do not merge or rebase from another developer's branch unless you really know what you are doing.
+
+h2. Merging.
+
+The basic strategy we use is _rebase_-down, _merge_-up. 
+* When starting some new development, I will rebase my private branch _plind-dev_ from _integration_ to make sure I have all other developer's changes. 
+<pre>
+<code>
+git checkout integration
+git pull origin integration
+git whatchanged                 <to see what other folks have checked in>
+git checkout plind-dev
+git rebase integration
+</code>
+</pre>
+* Then I will make one or many commits. I may push 'plind-dev' to github, and pull it back down to other machines I use for testing. 
+* All this is private to me. (You should generally not pull from 'plind-dev' branch, and you _*must never*_ push to it. Create and use your own private branch.)
+* When I have completed a set of changes, I will once again rebase 'plind-dev' to integration, so that it is ready for review and testing.
+* I will update the associated issue, and/or send email.
+* The project-lead may request further changes, in which case the above steps are repeated.
+* Once the commits are approved then the project-lead will merge them to the integration branch, and announce that to the team.
+
+
+h3. Merge and Rebase.
+
+Git rebase is useful in the scenario that I mentioned above. But you should never rebase on a branch that others have pulled and may be working on and committing to. You can _*lose history*_. However, when you are working on your local code, or in a private branch that others will not use, then rebase is a nice, clean way to incorporate others changes into your work.
+
+* "http://gitguru.com/2009/02/03/rebase-v-merge-in-git/":http://gitguru.com/2009/02/03/rebase-v-merge-in-git/
+* "http://darwinweb.net/articles/86":http://darwinweb.net/articles/86
+
+
+h2. One change per commit.
+
+We really want to strive to have only one "logical change" per git commit: 
+* A fix for an issue should not be in the same git commit as a fix for a different issue. 
+* You should not add multiple unrelated features in the same commit.
+
+The simple reason is that if you or another developer suspects a problem with a change, he/she should be able to revert it without causing unrelated side effects.
+
+This requires extra discipline from the developer. We often work in a way that has multiple things being touched at once. But you should clean up the mess before committing. Some tools that can help:
+
+* Stacked Git, "stg":http://www.procode.org/stgit/
+* Git stash ("man page":http://www.kernel.org/pub/software/scm/git/docs/git-stash.html)
+
+You may not get an issue properly fixed, or a feature added in a single commit. That is fine. If you miss something, just fix it with a later commit. Also, this is not intended to limit the size of a commit, or the number of files affected. A new feature could affect 10 files and and hundreds or thousands of lines of code.
+
+h2. Stacked Git.
+
+Stacked Git (stg) is awesome. _Use it_. It is for managing your local commits before you push them to github. So it doesn't really matter to me if you use it. But you'll be more productive. So _use it_. 
+
+Get it here: "http://www.procode.org/stgit/":http://www.procode.org/stgit/
