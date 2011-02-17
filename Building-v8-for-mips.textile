@@ -1,4 +1,4 @@
-h1. Building.
+h1. Building v8 for mips.
 
 You need to start by reading [[Building Google v8]], since that covers the development-host and software requirements. Beyond Google's requirements, you must have git 1.6.x or later.
 
