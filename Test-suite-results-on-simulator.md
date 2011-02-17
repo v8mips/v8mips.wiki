@@ -1,5 +1,31 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update Feb 16. Full-codegen is finished, and current thru Google's Nov 4 timeframe. The better test results include the benefits of using full-codegen on debugger test, and on several recent bug-fixes.
+
+    Test mode: normal
+    
+    mips results, Wed Feb 16 16:07:08 PST 2011: 
+    cctest   [00:06|%100|+710|-23]:Done 
+    mjsunit  [00:51|%100|+555|-7]:Done 
+    mozilla  [03:08|%100|+1929|-11]:Done 
+    
+    mips DEBUG results, Wed Feb 16 16:37:58 PST 2011: 
+    cctest   [00:56|%100|+706|-28]:Done 
+    mjsunit  [06:31|%100|+555|-7]:Done 
+    mozilla  [19:16|%100|+1933|-7]:Done 
+
+    Test mode: --always-full-compiler
+
+    mips results, Tue Feb 15 22:24:12 PST 2011: 
+    cctest   [00:06|%100|+712|-21]:Done 
+    mjsunit  [00:57|%100|+555|-7]:Done 
+    mozilla  [03:16|%100|+1924|-16]:Done 
+    
+    mips DEBUG results, Tue Feb 15 22:55:42 PST 2011: 
+    cctest   [00:56|%100|+708|-26]:Done 
+    mjsunit  [06:54|%100|+555|-7]:Done 
+    mozilla  [19:31|%100|+1928|-12]:Done 
+
 Update after mips commit 65693e, followed by a merge, merge commit is 16c2b25. We lost 2 cctests today
 (new debugger tests DebugStepNamedStoreLoopFull & DebugStepNamedStoreLoopOptimizing), plus one more
 since the last time I pushed these results.
