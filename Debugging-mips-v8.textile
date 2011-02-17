@@ -1,0 +1,109 @@
+Here are some random topics on debugging, in stream-of-consciousness order. 
+
+h2. gdb.
+
+Probably obvious, but you can debug v8 with gdb. This is great when you are getting a segfault or other crash. Run to the crash, and do a backtrace.
+
+The downside of gdb, is that you see the v8 internals, but you cannot really see either Javascript code, nor can you directly see mips program execution. You see the effects of both in the internal state of v8.
+
+h2. v8 shell.
+
+The shell is mainly used to load and run javascript files from your terminal console, as in:
+<code>
+    $ ./shell example.js
+</code>
+
+The shell has *many* flags to control debug options. Run the shell with the --help option to see them all. There are so many that I still have no idea what half of them are good for.
+
+Here are a few shell options that are invaluable:
+
+|_. Option                    |_. Description |
+| --print_code | Disassemble and display the code that is generated for your javascript function. |
+| --debug_code | Add inline comments and other good stuff to the code that is disassembled. |
+| --print_code_stubs | Disassemble the generated code stubs. |
+| --print_builtin_code | Disassemble the generated code for the javascript builtins. |
+| --print_ast | Print the abstract syntax tree that drives all the code generation. You can see all the calls into the code generator this way. |
+| --trace_sim | Print a disassembly of all lines executed by the simulator. |
+| --trace_calls | Print javascript stack traces of all calls. |
+
+There are many many more. Explore on your own.
+
+h2. Simulator.
+
+Very brief: 
+
+Put a @__ break_(0x123);@ instruction in code you are testing (notice the trailing underscore!). 
+
+The simulator will stop at the break. You can print registers, dump the stack or memory, print objects (this command is *very* useful, shorthand is 'po'), set breakpoints, etc.
+
+THere is a special form of the @__ break_(0xNN);@ instruction, when the break code is between 0x01 and 0x0f. In this case, execution is *not* stopped, but the simulator will print the register values, the break code number, and the instruction count, and then keep executing. This is very useful when you are in code that is repeatedly called, and you might need to execute it 200 times before a problem occurs. You can mix in several different break codes, and have a sort of watch-points in your code. If you find a place you do want to stop, then use --stop-sim-at=XXXXX and type in the instruction count at the break frame where you want to stop, then you can use the simulator commands to debug further. 
+
+You can also drop into gdb from the simulator using the @gdb@ command, and then come back out of gdb into the simulator with @continue@.
+
+Use @help@ command to see the options, and play with it!
+
+h2. V8 debugger.
+
+V8 debugger can be used and controlled from JavaScript. V8 shell has to be run with the flag 
+"--expose-debug-as debugObjectName".
+
+Run V8 shell with: 
+<code>
+$ ./shell_g --expose-debug-as myDebug
+</code>
+
+Further, expose the Debug object from the debug context global object by adding a line like the next one at the start of JavaScript file:
+<code>
+Debug = myDebug.Debug
+</code>
+
+In order to receive events from the object, debug event listener should be defined: 
+<code>
+function listener(event, exec_state, event_data, data) {
+};
+</code>
+
+and set: 
+<code>
+Debug.setListener(listener);
+</code>
+
+Add a function to be debugged. It is possible to inline a breakpoint inside of the function with the word "debugger", or to use setBreakPoint function from the Debug object.
+
+Hello World from V8 debugger looks like this:
+<pre>
+<code>
+Debug = myDebug.Debug
+var exception = false;
+function f() {
+  var a = 1;
+  var b = 2;
+  debugger;
+  a++;
+  debugger;
+};
+function listener(event, exec_state, event_data, data) {
+  try {
+  if (event == Debug.DebugEvent.Break) {
+    var frame0 = exec_state.frame(0);
+    print("Local values for the f-function are:");
+    print(frame0.localName(0) + " = " + frame0.localValue(0).value());
+    print(frame0.localName(1) + " = " + frame0.localValue(1).value());
+    print();
+    }
+  } catch (e) {
+    exception = e
+  };
+};
+// Add the debug event listener.
+Debug.setListener(listener);
+
+f();
+</code></pre>
+
+Advanced techniques of using the debugger can include a debug command processor, which can be extracted from the exec_state as: 
+<code>
+ var dcp = exec_state.debugCommandProcessor("unspecified_running_state");
+</code>
+
+The debug command processor can further process messages using a JSON based protocol via processDebugJSONRequest(request) function. Details of the debugger protocol can be found on "V8 wiki pages":http:////code.google.com/p/v8/wiki/DebuggerProtocol.
