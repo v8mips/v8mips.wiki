@@ -1,5 +1,33 @@
 
 
+h2. Conformance and Performance - master branch - Wed Mar  9 08:22:10 CET 2011 
+
+
+|_. Test on Sigma 8654 board mode  |_. with special command --nofull-compiler |
+| Commit Author: Dusan Milosavljevic <Dusan.Milosavljevic@rt-rk.com> | commit 3f8e03cfa6e0e620e0c6ab8fd38dcbd9300d6b7f |
+| Comment:     [MIPS] Fix for the fast case of GenerateMathPow() | Date:   Fri Feb 25 16:47:24 2011 -0800 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 754/12 |
+| _mjsunit_ | 557/8 |
+| _mozilla_ | 1731/18 |
+| _sputnik_ | 5234/12 |
+
+
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 163 |
+| _SunSpider_ | 9171.0ms +/- 0.3% |
+
+
+
+
+
+
 h2. Conformance and Performance - master branch - Wed Mar  9 06:31:59 CET 2011 
 
 
