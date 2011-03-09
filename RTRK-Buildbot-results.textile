@@ -1,9 +1,7 @@
-
-
 h2. Conformance and Performance - master branch - Wed Mar  9 08:22:10 CET 2011 
 
 
-|_. Test on Sigma 8654 board mode  |_. with special command --nofull-compiler |
+|_. Test on Sigma 8654 board mode release |_. with special command --nofull-compiler |
 | Commit Author: Dusan Milosavljevic <Dusan.Milosavljevic@rt-rk.com> | commit 3f8e03cfa6e0e620e0c6ab8fd38dcbd9300d6b7f |
 | Comment:     [MIPS] Fix for the fast case of GenerateMathPow() | Date:   Fri Feb 25 16:47:24 2011 -0800 |
 
@@ -31,7 +29,7 @@ h2. Conformance and Performance - master branch - Wed Mar  9 08:22:10 CET 2011
 h2. Conformance and Performance - master branch - Wed Mar  9 06:31:59 CET 2011 
 
 
-|_. Test on Sigma 8654 board mode arch-mips |_. with mipsabi softfloat |
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
 | Commit Author: Dusan Milosavljevic <Dusan.Milosavljevic@rt-rk.com> | commit 3f8e03cfa6e0e620e0c6ab8fd38dcbd9300d6b7f |
 | Comment:     [MIPS] Fix for the fast case of GenerateMathPow() | Date:   Fri Feb 25 16:47:24 2011 -0800 |
 
@@ -57,7 +55,7 @@ h2. Conformance and Performance - master branch - Wed Mar  9 06:31:59 CET 2011
 h2. Conformance and Performance - master branch - Wed Mar  9 02:49:32 CET 2011 
 
 
-|_. Test on Sigma 8654 board mode arch-mips |_. with mipsabi hardfloat |
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
 | Commit Author: Dusan Milosavljevic <Dusan.Milosavljevic@rt-rk.com> | commit 3f8e03cfa6e0e620e0c6ab8fd38dcbd9300d6b7f |
 | Comment:     [MIPS] Fix for the fast case of GenerateMathPow() | Date:   Fri Feb 25 16:47:24 2011 -0800 |
 
