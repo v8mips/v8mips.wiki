@@ -1,10 +1,9 @@
 
-
 h2. Conformance and Performance -  branch - Thu Mar 10 08:49:19 CET 2011 
 
 
 |_. Test on Sigma 8654 board mode release |_. with special command --nofull-compiler |
-| Commit Author: Paul Lind <plind@mips.com> |  |
+| Commit Author: Paul Lind <plind@mips.com> |  commit c35645aaaf5fb408354a6ec0e625f2d4d30ad873 |
 | Comment:     [MIPS] Fix typos & incorrect info in comments on debugger position fix. | Date:   Wed Mar 9 16:00:36 2011 -0800 |
 
 
@@ -30,7 +29,7 @@ h2. Conformance and Performance -  branch - Thu Mar 10 05:09:10 CET 2011
 
 
 |_. Test on Sigma 8654 board mode release |_. with special command --always-full-compiler |
-| Commit Author: Paul Lind <plind@mips.com> |  |
+| Commit Author: Paul Lind <plind@mips.com> | commit 0a87db069fdb71692b20be13cecf085df7cab2c0 |
 | Comment:     [MIPS] Minor cleanup codegen-mips | Date:   Tue Mar 8 15:17:35 2011 -0800 |
 
 
