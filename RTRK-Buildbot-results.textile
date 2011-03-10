@@ -1,3 +1,29 @@
+
+
+h2. Conformance and Performance -  branch - Thu Mar 10 05:09:10 CET 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --always-full-compiler |
+| Commit Author: Paul Lind <plind@mips.com> |  |
+| Comment:     [MIPS] Minor cleanup codegen-mips | Date:   Tue Mar 8 15:17:35 2011 -0800 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 781/5 |
+| _mjsunit_ | 631/4 |
+| _mozilla_ | 1731/18 |
+| _sputnik_ | 5238/8 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ |  |
+| _SunSpider_ | 11489.3ms +/- 0.1% |
+
+
+
+
 h2. Conformance and Performance - master branch - Wed Mar  9 08:22:10 CET 2011 
 
 
