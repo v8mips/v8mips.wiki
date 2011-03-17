@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Thu Mar 17 22:42:48 CET 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 33b5ed7ac0b927646543d0dea177042e1e7a12b5 |
+| Comment:     [MIPS] Rename some methods in assembler, to match code style. | Date:   Tue Mar 15 23:03:22 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 782/5 |
+| _mjsunit_ | 644/3 |
+| _mozilla_ | 1930/10 |
+| _sputnik_ | 5246/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 146 |
+| _SunSpider_ | 8880.3ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Thu Mar 17 07:04:52 CET 2011 
 
 
