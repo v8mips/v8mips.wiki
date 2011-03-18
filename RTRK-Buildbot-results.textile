@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Fri Mar 18 06:53:29 CET 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --nofull-compiler |
+| Commit Author: Paul Lind <plind@mips.com> | commit 33b5ed7ac0b927646543d0dea177042e1e7a12b5 |
+| Comment:     [MIPS] Rename some methods in assembler, to match code style. | Date:   Tue Mar 15 23:03:22 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 782/5 |
+| _mjsunit_ | 644/3 |
+| _mozilla_ | 1924/16 |
+| _sputnik_ | 5237/9 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 168 |
+| _SunSpider_ | 8884.8ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Fri Mar 18 04:31:25 CET 2011 
 
 
