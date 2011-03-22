@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Tue Mar 22 01:44:46 CET 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --always-full-compiler |
+| Commit Author: Paul Lind <plind@mips.com> | commit 4d97127aec8bde653a9e8e73b2b2cd9b4d916bb6 |
+| Comment:     [MIPS] More cleanup. | Date:   Thu Mar 17 14:59:01 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 782/5 |
+| _mjsunit_ | 642/5 |
+| _mozilla_ | 1891/49 |
+| _sputnik_ | 5246/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ |  |
+| _SunSpider_ | 17118.0ms +/- 0.3% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Mon Mar 21 22:42:25 CET 2011 
 
 
