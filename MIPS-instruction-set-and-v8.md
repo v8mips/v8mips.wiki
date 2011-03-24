@@ -49,9 +49,10 @@ Since mips does not have PC-relative loads, 32-bit constants are loaded to regis
     __ lui(t9, 0xXXXX);      # load upper immediate.
     __ ori(t9, t9, 0xYYYY);  # or immediate.
 ```
+
 This pair of instructions is emitted by the li() macro-instruction (load-immediate).
 
-Some of the arch-independent changes to support mips involve adding RelocInfo pointers to some of the ObjectVisitors, so that GC and Serialization code can access and modify pointers encoded in these instruction pairs.
+Some of the arch-independent changes to support mips involve adding RelocInfo pointers to some of the ObjectVisitors, so that GC and Serialization code can access and modify pointers encoded in these instruction pairs, using routines in assembler-mips*.
 
 ### ABI return register.
 
@@ -59,11 +60,11 @@ Arg 0 passed to function in a0, return value comes back in v0, whereas on Arm, b
 
 ### ABI argument slots.
 
-The o32 ABI for mips, which is in common usage mandates that for C calling convention, slots for all passed arguments be allocated on the stack when calling a function. Even though the first four arguments are passed in registers a0 thru a3, there are _phantom_ argument slots allocated on the stack. In optimization mode -O0, gcc will write to the stack in these locations. This just adds a bit of confusion to argument passing to C functions.
+The o32 ABI for mips, mandates that for C calling convention, slots for all passed arguments be allocated on the stack when calling a function. Even though the first four arguments are passed in registers a0 thru a3, there are _phantom_ argument slots allocated on the stack. In optimization mode -O0, gcc will write to the stack in these locations. This just adds a bit of confusion to argument passing to C functions.
 
 ### Branch distance and Trampoline Pool.
 
-Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches bigger than that (which were really required in the native reg-exp code, and occasionally used elsewhere in long functions), we use trampolines.
+Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches longer than that (which are frequent in the native reg-exp code, and occasionally occur elsewhere), we use trampolines.
 
 Mips does not use constant pools, so we co-opted the v8 mechanism for arm constant pool emission and blocking for our trampoline pools.
 
