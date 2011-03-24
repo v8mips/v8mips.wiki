@@ -1,4 +1,3 @@
-
 There are a few unique characteristics to the mips instruction set and ABI, and these have had significant effect on our implementation of v8 for mips. Some of these are significant architectural features, while others are just small implementation details.
 
 ## MIPS Reference Material
@@ -27,9 +26,9 @@ Will look in mips like this:
 ```
 
 And that will generate the following mips instructions:
-    slt at, a0, a1;           # if (a0 < a1) at = 1 else at = 0;
-    bne label, at, zero_reg   # zero_reg is always 0, shorthand mnemnic: bnez label, at
-    nop;                      # In branch delay slot, see below.
+    slt at, a0, a1;            # set-less-than: if (a0 < a1) at = 1 else at = 0;
+    bne label, at, zero_reg;   # zero_reg is always 0, shorthand mnemnic: bnez label, at
+    nop;                       # In branch delay slot, see below.
 
 
 # Smaller implementation details.
