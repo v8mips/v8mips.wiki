@@ -6,15 +6,6 @@ The mips code generation is most closely related to arm code generation. Arm cod
 
 If you are confused, it can be helpful to look at ia32 or x64 codegen functions. But in some areas they are a lot different.
 
-h3. Versions.
-
-Our v8mips repository was last rebased on the google bleeding_edge a couple months back. So usually, you should be looking at the arm directory in our repository. However, it can also be useful to go to the _current_ bleeding_edge at some times. But you should probably not copy new functions from there.
-
-Soon, we will rebase against google again, and there will be much updating required.
-
-
-
-
 h2. Calling conventions / ABI.
 
 Read chapter 11 of the See Mips Run book very carefully. I've not found a better description of the ABI online.
