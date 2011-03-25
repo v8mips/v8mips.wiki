@@ -2,7 +2,7 @@ There are a few unique characteristics to the mips instruction set and ABI, and 
 
 ## MIPS Reference Material
 
-* "See MIPS Run":http://www.amazon.com/See-MIPS-Run-Dominic-Sweetman/dp/0120884216 book is an excellent reference.
+* [[See MIPS Run|http://www.amazon.com/See-MIPS-Run-Dominic-Sweetman/dp/0120884216]] book is an excellent reference.
 * "MIPS documentation site":http://www.mips.com/products/product-materials/processor/mips-architecture/  You need to register for the site, but it is quick and painless. And there are lots of good documents.
 * "MIPS32r2 instruction set reference":http://www.cs.cornell.edu/courses/cs3410/2008fa/MIPS_Vol2.pdf. This one is publicly available, but it is *OLD*. Get a current one from MIPS if you can.
 
