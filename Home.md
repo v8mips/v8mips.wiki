@@ -12,11 +12,14 @@ The following links are v8mips specific:
 
 * [[Building v8 for mips]]
 
+* [[MIPS instruction set and v8]]
+
+* [[Intro to v8mips code generation]]
+
 * [[Debugging mips v8]]
 
 * [[Branch descriptions and git usage convention]]
 
-* [[Intro to v8mips code generation]]
 
 Here are some current testing and benchmark results:
 
