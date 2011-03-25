@@ -30,6 +30,10 @@ And that will generate the following mips instructions:
     bne label, at, zero_reg;   # zero_reg is always 0, shorthand mnemnic: bnez label, at
     nop;                       # In branch delay slot, see below.
 
+The above function signature for Branch() causes mips-specific changes in the arch-independent files jump-target.cc and jump-target-light.cc, jump-target-light.h.
+
+The lack of condition codes causes issues in v8 code that implicitly pass condition-codes from one code-generation function to another, such as CodeGenerator::GenerateIsObject(), CodeGenerator::GenerateIsRegExp(), etc. We have a method to support this, but it is not as elegant as I would like. 
+
 ### Delay slot after branches and jumps.
 
 The instruction _after_ a branch or jump is also executed (regardless of whether the branch is taken or not taken.)
