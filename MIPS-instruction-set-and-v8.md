@@ -59,7 +59,7 @@ Since mips does not have PC-relative loads, 32-bit constants are loaded to regis
 
 This pair of instructions is emitted by the li() macro-instruction (load-immediate).
 
-Some of the arch-independent changes to support mips involve adding RelocInfo pointers to some of the ObjectVisitors, so that GC and Serialization code can access and modify pointers encoded in these instruction pairs, using routines in assembler-mips*.
+Some of the arch-independent changes to support mips involve adding RelocInfo pointers to some of the ObjectVisitors, so that GC and Serialization code can access and modify pointers encoded in these instruction pairs, using mips routines in class RelocInfo.
 
 ### ABI return register.
 
