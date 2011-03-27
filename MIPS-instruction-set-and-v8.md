@@ -37,11 +37,13 @@ The lack of condition codes causes issues in v8 code that implicitly pass condit
 
 ### Delay slot after branches and jumps.
 
-The instruction _after_ a branch or jump is also executed (regardless of whether the branch is taken or not taken.)
+The instruction _after_ a branch or jump is always executed, regardless of whether the branch is taken or not taken.
 
-Our macro-assembler fills these slots with a nop, unless the programmer explicitly asks to use it.
+These care called "branch-delay slots".
 
-It is part of our ongoing optimization efforts to use these delay slots more effectively in v8.
+Our macro-assembler fills these slots with a nop, unless the programmer explicitly asks to use it. (But the basic assembler does not, and use of regular assembler branch mnemonics without filling delay slots properly has been a source of occasional bugs. We prefer to use macro-assembler Branch() for this reason.
+
+It is part of our optimization plans to use these delay slots more effectively in v8.
 
 Note that on a conditional branch, the instruction is exectuted regardless of whether the branch is taken or not, however, if the delay-slot instruction modifies a register that the conditional-branch is testing, the update of the register will happen _after_ the branch-test is performed.
 
