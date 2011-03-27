@@ -41,7 +41,7 @@ The instruction _after_ a branch or jump is always executed, regardless of wheth
 
 These care called "branch-delay slots".
 
-Our macro-assembler fills these slots with a nop, unless the programmer explicitly asks to use it. (But the basic assembler does not, and use of regular assembler branch mnemonics without filling delay slots properly has been a source of occasional bugs. We prefer to use macro-assembler Branch() for this reason.
+Our macro-assembler fills these slots with a nop, unless the programmer explicitly asks to use it. (But the assembler does not, and use of assembler branch mnemonics without filling delay slots properly has been a source of occasional bugs. We prefer to use macro-assembler Branch() for this reason.
 
 It is part of our optimization plans to use these delay slots more effectively in v8.
 
