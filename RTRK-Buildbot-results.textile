@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Sun Mar 27 23:51:46 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --always-full-compiler |
+| Commit Author: Nemanja Lukic <nemanja.lukic@rt-rk.com> | commit 69cb74a6498647d442064fb0557bb9c03cdf9fd0 |
+| Comment:     [MIPS] Fix up the SConstruct link flags for hard-float and soft-float. | Date:   Wed Mar 23 22:26:58 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 791/7 |
+| _mjsunit_ | 672/20 |
+| _mozilla_ | 1881/59 |
+| _sputnik_ | / |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ |  |
+| _SunSpider_ | 0.0ms +/- NaN% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Sun Mar 27 22:01:01 CEST 2011 
 
 
