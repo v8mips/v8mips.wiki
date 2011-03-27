@@ -20,6 +20,7 @@ So arm code that looks like this:
     __ cmp(r0, r1);
     __ b(lt, &label);
 ```
+
 Will look in mips like this:
 ```c
     __ Branch(&label, lt, a0, Operand(a1));
