@@ -37,10 +37,6 @@ Scons will call your toolchain if you set up the variables @CC@, @CXX@, etc. I s
 <pre>
 <code>
 # Source this to your shell....
-
-# Flag for SConstruct to set flags needed for gcc 4.4, including -fno-strict-alias
-export GCC_VERSION=44
-
 # Sets up aliases for gcc & binutils, to support cross-compilation
 CCPATH=/mips/arch/overflow/codesourcery/mips-linux-gnu/lite/release/4.4-57/Linux/mips-4.4/bin
 export CC=$CCPATH/mips-linux-gnu-gcc
