@@ -42,6 +42,7 @@ For code generation, you obviously need to understand the instruction set. Each 
 h3. MIPS
 
 Please see MIPS references on this page: [[MIPS instruction set and v8]]
+
 h3. ARM
 
 * "ARM Architecture Reference Manual, v6":http://psych-os.googlecode.com/files/arm_reference_manual.pdf. This is not the current arm v7, but is publicly available. 
