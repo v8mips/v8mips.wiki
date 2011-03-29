@@ -2,7 +2,8 @@ At this time I am running cctest, mjsunit, and mozilla suites only.
 
 Update Mar 28, way too long since I last updated this:
 
-    Test mode: normal
+    Test mode: normal, commit id commit 69cb74a6, from v8m-rb bleeding_edge.
+
     mips results, Mon Mar 28 12:45:05 PDT 2011: 
     cctest   [01:32|%100|+798|-0]:Done 
     mjsunit  [02:18|%100|+695|-4]:Done 
