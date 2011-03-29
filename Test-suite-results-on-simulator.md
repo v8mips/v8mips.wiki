@@ -1,5 +1,18 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update Mar 28, way too long since I last updated this:
+
+    Test mode: normal
+    mips results, Mon Mar 28 12:45:05 PDT 2011: 
+    cctest   [01:32|%100|+798|-0]:Done 
+    mjsunit  [02:18|%100|+695|-4]:Done 
+    mozilla  [04:35|%100|+1930|-10]:Done 
+    
+    mips DEBUG results, Mon Mar 28 16:07:40 PDT 2011: 
+    cctest   [13:52|%100|+799|-0]:Done
+    mjsunit  [17:22|%100|+695|-3]:Done 
+    mozilla  [30:50|%100|+1936|-4]:Done 
+    
 Update Feb 16. Full-codegen is finished, and current thru Google's Nov 4 timeframe. The better test results include the benefits of using full-codegen on debugger test, and on several recent bug-fixes.
 
     Test mode: normal
