@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Mon Apr  4 22:53:25 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 2db987fb85adc1d49f61efa2e8f42bbfbb5f8dbf |
+| Comment:     [MIPS] Fix arch/mips SAMPLE_FLAGS. | Date:   Sun Apr 3 22:42:07 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 756/3 |
+| _mjsunit_ | 699/3 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 161 |
+| _SunSpider_ | 9226.3ms +/- 0.3% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Mon Apr  4 08:32:35 CEST 2011 
 
 
