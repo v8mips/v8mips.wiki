@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Wed Apr  6 12:35:47 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --nofull-compiler |
+| Commit Author: Paul Lind <plind@mips.com> | commit 3a4e31af8a620916263a08fa1bd63fec168d09ef |
+| Comment:     [MIPS] Fix MathPowStub::Generate() for running on hard-float. | Date:   Mon Apr 4 21:19:20 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 756/3 |
+| _mjsunit_ | 699/3 |
+| _mozilla_ | 1930/10 |
+| _sputnik_ | 5258/9 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 165 |
+| _SunSpider_ | 9276.8ms +/- 0.7% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Wed Apr  6 09:40:13 CEST 2011 
 
 
