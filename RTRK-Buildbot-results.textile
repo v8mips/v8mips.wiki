@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Fri Apr  8 07:33:24 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --nofull-compiler |
+| Commit Author: Paul Lind <plind@mips.com> | commit 6c19b1d9e0af423667d7c057ec6e2ec043fd0252 |
+| Comment:     [MIPS] Minor optimization in full-codegen. | Date:   Wed Apr 6 16:20:15 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 757/2 |
+| _mjsunit_ | 699/3 |
+| _mozilla_ | 1930/10 |
+| _sputnik_ | 5258/9 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 154 |
+| _SunSpider_ | 9292.5ms +/- 0.1% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Fri Apr  8 04:39:47 CEST 2011 
 
 
