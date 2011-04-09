@@ -1,5 +1,17 @@
 At this time I am running cctest, mjsunit, and mozilla suites only.
 
+Update April 8, commit d00a8b5, bleeding_edge
+
+    mips always-full-compiler results, Fri Apr  8 20:34:09 PDT 2011: 
+    cctest   [01:16|%100|+759|-0]:Done 
+    mjsunit  [02:30|%100|+701|-1]:Done 
+    mozilla  [09:01|%100|+1939|-1]:Done 
+
+    mips always-full-compiler DEBUG results, Fri Apr  8 20:17:15 PDT 2011: 
+    cctest   [07:57|%100|+759|-1]:Done 
+    mjsunit  [19:25|%100|+699|-2]:Done 
+    mozilla  [50:32|%100|+1933|-1]:Done 
+
 Update Mar 31, commit 57897abf, bleeding_edge
 
     Test mode: normal
