@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Sun Apr 10 22:48:54 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit d00a8b5ae416f7c3f813f210314a4710c1e45bf6 |
+| Comment:     [MIPS] Fix FullCodeGenerator::EmitIsStringWrapperSafeForDefaultValueOf() | Date:   Fri Apr 8 18:48:15 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 757/2 |
+| _mjsunit_ | 699/3 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 155 |
+| _SunSpider_ | 9455.0ms +/- 1.0% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Sun Apr 10 07:19:45 CEST 2011 
 
 
