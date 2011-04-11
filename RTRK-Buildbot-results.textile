@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Tue Apr 12 01:43:43 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with special command --always-full-compiler |
+| Commit Author: Paul Lind <plind@mips.com> | commit bfc82182cbdd4158697f552a0cccc2db1cc08bdc |
+| Comment:     [MIPS] Update CEntryStub return address calculations. | Date:   Sat Apr 9 22:20:18 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 757/2 |
+| _mjsunit_ | 700/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 136 |
+| _SunSpider_ | 10387.0ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Mon Apr 11 22:52:27 CEST 2011 
 
 
