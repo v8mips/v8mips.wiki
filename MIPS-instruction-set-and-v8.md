@@ -39,13 +39,13 @@ The lack of condition codes causes issues in v8 code that implicitly pass condit
 
 The instruction _after_ a branch or jump is always executed, regardless of whether the branch is taken or not taken.
 
-These care called "branch-delay slots".
+These are called "branch-delay slots".
 
-Our macro-assembler fills these slots with a nop, unless the programmer explicitly asks to use it. (But the assembler does not, and use of assembler branch mnemonics without filling delay slots properly has been a source of occasional bugs. We prefer to use macro-assembler Branch() for this reason.
+Our macro-assembler fills these slots with a nop, unless the programmer explicitly asks to use it. (But the assembler does not fill delay slots automatically, and use of assembler branch mnemonics without filling delay slots properly has been a source of occasional bugs. We prefer to use macro-assembler Branch() for this reason.)
 
 It is part of our optimization plans to use these delay slots more effectively in v8.
 
-Note that on a conditional branch, the instruction is exectuted regardless of whether the branch is taken or not, however, if the delay-slot instruction modifies a register that the conditional-branch is testing, the update of the register will happen _after_ the branch-test is performed.
+Note that on a conditional branch, the instruction in the delay slot is executed regardless of whether the branch is taken or not, however, if the delay-slot instruction modifies a register that the conditional-branch is testing, the update of the register will happen _after_ the branch-test is performed.
 
 ### No pc-relative loads and stores.
 
@@ -67,7 +67,7 @@ Arg 0 passed to function in a0, return value comes back in v0, whereas on Arm, b
 
 ### ABI argument slots.
 
-The o32 ABI for mips, mandates that for C calling convention, slots for all passed arguments be allocated on the stack when calling a function. Even though the first four arguments are passed in registers a0 thru a3, there are _phantom_ argument slots allocated on the stack. In optimization mode -O0, gcc will write to the stack in these locations. This just adds a bit of confusion to argument passing to C functions.
+The o32 ABI for mips, mandates that for C calling convention, slots for all passed arguments be allocated on the stack when calling a function. Even though the first four arguments are passed in registers a0 thru a3, there are _phantom_ argument slots allocated on the stack. In optimization mode -O0, gcc will write to the stack in these locations. This just adds a bit of confusion to argument passing to C functions. This is mostly hidden in helper functions.
 
 ### Branch distance and Trampoline Pool.
 
@@ -75,7 +75,7 @@ Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a
 
 Mips does not use constant pools, so we co-opted the v8 mechanism for arm constant pool emission and blocking for our trampoline pools.
 
-The trampoline pool has been added to the assembler, so long jumps (i.e. those which can not be encoded in branch offset) would be available. It was desirable for us to use the linking/patching system already available with the labels, but therefore we had to emit trampoline pool once the distance from the start (or the end the of the latest trampoline pool) is close to the maximum branch offset. The trampoline pool consists of two parts. The first and the main block is a set of unused branches which point to the first instruction after the trampoline pool. If there is a need for long jumps, for instance, to branch from A to B, we first branch from A to the first available branch slot in the pool_1, then we branch to the first available branch slot in the next pool_2 slot, and the last, we branch to a desired code position B.
+The trampoline pool has been added to the assembler, so long jumps (i.e. those which can not be encoded in branch offset) would be available. It was desirable for us to use the linking/patching system already available with the labels, but therefore we had to emit trampoline pool once the distance from the start (or the end the of the previous trampoline pool) is close to the maximum branch offset. The trampoline pool consists of two parts. The first and the main block is a set of unused branches which point to the first instruction after the trampoline pool. If there is a need for long jumps, for instance, to branch from A to B, we first branch from A to the first available branch slot in the pool_1, then we branch to the first available branch slot in the next pool_2 slot, and the last, we branch to a desired code position B.
 
     ......
     ......
