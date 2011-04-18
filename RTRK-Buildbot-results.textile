@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Mon Apr 18 04:29:15 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Daniel Kalmar <kalmard@homejinni.com> | commit 67c157723684124e6fca22a150aa095e48fa5e5a |
+| Comment:     [MIPS merge] ARM: Add inlined smi binary operations in full code generator | Date:   Mon Apr 11 12:42:56 2011 +0000 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 757/2 |
+| _mjsunit_ | 699/3 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 151 |
+| _SunSpider_ | 14330.3ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Mon Apr 18 01:35:48 CEST 2011 
 
 
