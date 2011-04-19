@@ -2,7 +2,10 @@ h2. Branches in our tree.
 
 * Our main development branch is *bleeding_edge*. This is the default branch, and is what you should initially pull from.
 ** No one should push changes back to bleeding_edge. See below.
-* There is a master branch that represents periodic mini-releases, when things are stable.
+** As of 18-April, bleeding_edge no longer supports the classic codegen, following the google codebase. This means that we only have the full-codegen active, until we have developed the mips port of crankshaft. 
+** If you are measuring performance, please use the master branch.
+* The master branch is a stable branch with the classic codegen, and has reasonable performance.
+** Bug fixes and performance improvements may be backported to this branch.
 * Each developer has their own *private branch* (currently pj-dev, nlukic-dev, hj-dev). 
 * There are other branches that should be treated as read-only by most developers: 
 ** gbl follows google bleeding_edge.
