@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Wed Apr 20 03:39:17 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Akos Palfi <palfia@homejinni.com> | commit 3700248898f5654f3a4067a8bb6dc3eb6833e949 |
+| Comment:     [MIPS] Update GDB JIT on MIPS. | Date:   Sun Apr 17 22:38:48 2011 +0000 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 761/3 |
+| _mjsunit_ | 707/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 142 |
+| _SunSpider_ | 16422.0ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Wed Apr 20 00:47:02 CEST 2011 
 
 
