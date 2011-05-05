@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Fri May  6 00:49:37 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 097876c1627ed506247407df17acb34756362413 |
+| Comment:     [MIPS] Standardize on lower case push() and pop() for single argument. | Date:   Wed May 4 18:00:15 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 764/2 |
+| _mjsunit_ | 708/3 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 153 |
+| _SunSpider_ | 9573.5ms +/- 0.5% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Thu May  5 03:35:35 CEST 2011 
 
 
