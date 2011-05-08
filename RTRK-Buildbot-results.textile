@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Sun May  8 03:42:32 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit e5cd7efa4a0dd88f6b1b2bcc5d06972958a2ed29 |
+| Comment:     [MIPS merge] Unified CallWrapper and PostCallGenerator classes... | Date:   Fri May 6 21:45:09 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 771/2 |
+| _mjsunit_ | 710/3 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 143 |
+| _SunSpider_ | 16374.8ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Sun May  8 00:49:40 CEST 2011 
 
 
