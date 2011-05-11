@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Thu May 12 01:03:36 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit e6a1f84fbabe4a4369d40073773e79fbaa3b1358 |
+| Comment:     [MIPS] Remove MacroAssembler::AlignStack(), inline it where needed. | Date:   Tue May 10 21:02:39 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 782/6 |
+| _mjsunit_ | 713/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 142 |
+| _SunSpider_ | 9600.5ms +/- 0.6% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Wed May 11 03:35:29 CEST 2011 
 
 
