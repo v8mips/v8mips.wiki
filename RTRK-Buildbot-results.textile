@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Fri May 20 01:03:29 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 92f0fecb6342a6b9ab00b482a3f2356af182b000 |
+| Comment:     [MIPS] Temporary fix to stub-cache-mips due to a missing commit. | Date:   Wed May 18 21:04:41 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 794/5 |
+| _mjsunit_ | 719/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 149 |
+| _SunSpider_ | 9518.5ms +/- 0.2% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Thu May 19 03:44:10 CEST 2011 
 
 
