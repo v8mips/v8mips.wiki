@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Thu Jun  9 00:47:49 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit bf4aa161b22d3728dfaed63b7801ff0c458952ee |
+| Comment:     [MIPS] Change parameter names of EmitECMATruncate for clarity. | Date:   Sat Jun 4 20:15:02 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 801/2 |
+| _mjsunit_ | 728/3 |
+| _mozilla_ | 1936/4 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 149 |
+| _SunSpider_ | 9690.8ms +/- 0.4% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Wed Jun  8 03:37:52 CEST 2011 
 
 
