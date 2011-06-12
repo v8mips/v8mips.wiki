@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Mon Jun 13 00:46:39 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit c81ae2131b9de9645adfe8a5ecdc84f8529a07ce |
+| Comment:  | Date:   Thu Jun 9 20:54:11 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 801/2 |
+| _mjsunit_ | 736/2 |
+| _mozilla_ | 1936/4 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 139 |
+| _SunSpider_ | 9699.5ms +/- 0.1% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Sun Jun 12 03:36:55 CEST 2011 
 
 
