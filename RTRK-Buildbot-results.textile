@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Mon Jun 27 09:07:58 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 12c941c4208fa06b057523addd036624710b830d |
+| Comment:     [MIPS] update missing write barrier for arguments store ICs, per comments. | Date:   Sun Jun 26 13:09:40 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 798/4 |
+| _mjsunit_ | 752/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 140 |
+| _SunSpider_ | 16640.3ms +/- 0.6% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Mon Jun 27 06:22:14 CEST 2011 
 
 
