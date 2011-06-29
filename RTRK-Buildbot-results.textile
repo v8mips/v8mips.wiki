@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Thu Jun 30 00:40:20 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit d5383301207865a79dbde9444f9f47dddfa25ad2 |
+| Comment:     [MIPS] Long branches: use scope class to block buffer growth. | Date:   Mon Jun 27 21:57:41 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 798/4 |
+| _mjsunit_ | 753/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 142 |
+| _SunSpider_ | 9687.0ms +/- 0.1% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Wed Jun 29 03:30:55 CEST 2011 
 
 
