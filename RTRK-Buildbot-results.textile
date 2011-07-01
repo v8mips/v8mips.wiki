@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Fri Jul  1 03:28:08 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Daniel Kalmar <kalmard@homejinni.com> | commit d17f05b3753af069a2ace4590f73d160186bde5f |
+| Comment:     [MIPS] Fixed a wrong register usage in MacroAssembler::Trunc_uw_d. | Date:   Wed Jun 29 08:24:13 2011 +0000 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 798/4 |
+| _mjsunit_ | 756/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5267/0 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 137 |
+| _SunSpider_ | 16499.8ms +/- 0.4% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Fri Jul  1 00:42:44 CEST 2011 
 
 
