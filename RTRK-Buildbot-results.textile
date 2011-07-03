@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Sun Jul  3 03:27:52 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit b8985c9178d595744c5ab362989ec67b0eb6e145 |
+| Comment:     [MIPS merge] port Introduce scopes to keep track of catch blocks at compile time. | Date:   Fri Jul 1 18:00:12 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 796/6 |
+| _mjsunit_ | 753/6 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5262/5 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 136 |
+| _SunSpider_ | 16558.8ms +/- 0.3% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Sun Jul  3 00:42:01 CEST 2011 
 
 
