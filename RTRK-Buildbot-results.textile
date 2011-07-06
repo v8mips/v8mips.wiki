@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Thu Jul  7 00:42:50 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi hardfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 96294f866a5dee865a651734834fc499ec53cd63 |
+| Comment:     Revert "[MIPS] Minor change in MacroAssembler::Jump." | Date:   Tue Jul 5 22:13:35 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 799/3 |
+| _mjsunit_ | 762/2 |
+| _mozilla_ | 1937/3 |
+| _sputnik_ | 5262/5 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 144 |
+| _SunSpider_ | 9550.3ms +/- 1.4% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Wed Jul  6 03:21:10 CEST 2011 
 
 
