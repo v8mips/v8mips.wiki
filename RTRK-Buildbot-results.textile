@@ -1,5 +1,31 @@
 
 
+h2. Conformance and Performance - bleeding_edge branch - Fri Jul  8 14:51:44 CEST 2011 
+
+
+|_. Test on Sigma 8654 board mode release |_. with mipsabi softfloat |
+| Commit Author: Paul Lind <plind@mips.com> | commit 75528bbdd0217bc227141a1f38ee82ae0c68d1e3 |
+| Comment:     [MIPS] Make the test runner do the stress-opt tests as well as nocrankshaft. | Date:   Wed Jul 6 21:42:44 2011 -0700 |
+
+
+|_. _Test suite_ |_. PASSED/FAILED |
+| _cctest_ | 1598/6 |
+| _mjsunit_ | 1529/1 |
+| _mozilla_ | 3878/2 |
+| _sputnik_ | 10521/13 |
+
+
+
+
+|_. _Test suite_ |_. Overal score |
+| _V8benchmark_ | 136 |
+| _SunSpider_ | 16641.5ms +/- 0.3% |
+
+
+
+
+
+
 h2. Conformance and Performance - bleeding_edge branch - Fri Jul  8 06:18:22 CEST 2011 
 
 
