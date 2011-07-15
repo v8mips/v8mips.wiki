@@ -69,11 +69,25 @@ Arg 0 passed to function in a0, return value comes back in v0, whereas on Arm, b
 
 The o32 ABI for mips, mandates that for C calling convention, slots for all passed arguments be allocated on the stack when calling a function. Even though the first four arguments are passed in registers a0 thru a3, there are _phantom_ argument slots allocated on the stack. In optimization mode -O0, gcc will write to the stack in these locations. This just adds a bit of confusion to argument passing to C functions. This is mostly hidden in helper functions.
 
-### Branch distance and Trampoline Pool.
+### Branch distance, Trampoline Pool and Branching modes.
 
-Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches longer than that (which are frequent in the native reg-exp code, and occasionally occur elsewhere), we use trampolines.
+Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches longer than that (which are frequent in the native reg-exp code, and occasionally occur elsewhere), we use special technique for branching. Code being generated for __ Branch() macro-assembler function will vary depending on the mode we are in for branching.
+We have two different modes:
+ - _regular-branches (where Branch macro-assm generates regular branch instructions)
+ - _jr-mode (where Branch macro-assm function generates following set of instructions)
+    Label skip;
+    Condition neg_cond = NegateCondition(cond);
+    BranchShort(&skip, neg_cond, rs, rt);
+    Jr(L, bdslot);
+    bind(&skip);
+Where BranchShort is the same macro-assm instruction generated for branching in _regular-branches mode.
+We need this _jr-mode to compensate mips branching limitation in cases where we have huge functions (> 1MB of generated code), where branching from one point in the function to the other is impossible to do with regular branches.
+This problem was initially solved using trampoline pools that proved to have serious limitations, especially in real-life scenarios (some pages on the web have JavaScript functions that exhaust trampoline pool mechanism).
+Switching between _regular-branches and _jr-mode is done automatically.
 
-Mips does not use constant pools, so we co-opted the v8 mechanism for arm constant pool emission and blocking for our trampoline pools.
+
+####Trampolines
+Mips does not use constant pools, so we co-opted the v8 mechanism for arm constant pool emission and blocking for our trampoline pool.
 
 The trampoline pool has been added to the assembler, so long jumps (i.e. those which can not be encoded in branch offset) would be available. It was desirable for us to use the linking/patching system already available with the labels, but therefore we had to emit trampoline pool once the distance from the start (or the end the of the previous trampoline pool) is close to the maximum branch offset. The trampoline pool consists of two parts. The first and the main block is a set of unused branches which point to the first instruction after the trampoline pool. If there is a need for long jumps, for instance, to branch from A to B, we first branch from A to the first available branch slot in the pool_1, then we branch to the first available branch slot in the next pool_2 slot, and the last, we branch to a desired code position B.
 
@@ -89,6 +103,5 @@ The trampoline pool has been added to the assembler, so long jumps (i.e. those w
     ..B...
     ......
 
-The end of each trampoline pool is padded with a second and smaller section, a label section. Current size is 8 (in instructions). These labels are used when the assembler needs a branch offset for a label which has not been bound yet, and the previous-in-the-chain position is further than we can reach with the existing link mechanism, so in this case, we use a dead code padding at the end of the trampoline pool to emit a label with label_at_put().
-
-                                                            
+####New adaptive mechanism for Branch code generation
+In this new implementation, we only emit one trampoline. If code is big enough, so it needs more than one trampoline, than we say that this code is not optimal and we switch to _jr-mode. And from that point all Branch macro-assm instructions generate code that uses JR macro-assm instruction (it is actually combination of the lui, ori and jr assembler instructions), which will always work (however big the branch is). This _jr-mode approach has one drawback. Code generated with this method is not PIC (position independent code) and thus extra reloc information recording is needed every time Branch instruction is issued. Also, when code is being moved (via garbage collector, or serializer) this _jr based Branches need to be patched. This is not the optimal scenario, but it is only triggered for functions that are extremely big, where crucial factor is to survive the code generation, and not to have the most optimal code. We added one optimization to this _jr-mode, where, although we emitted trampoline, if we have branching to a known distance (label is being bound) that is near enough, we will emit regular branch instruction (and thus save unnecessary reloc info recording, etc).                                   
