@@ -73,8 +73,8 @@ The o32 ABI for mips, mandates that for C calling convention, slots for all pass
 
 Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches longer than that (which are frequent in the native reg-exp code, and occasionally occur elsewhere), we use special technique for branching. Code being generated for __ Branch() macro-assembler function will vary depending on the mode we are in for branching.
 We have two different modes:
- - _regular-branches (where Branch macro-assm generates regular branch instructions)
- - _jr-mode (where Branch macro-assm function generates following set of instructions)
+* _regular-branches (where Branch macro-assm generates regular branch instructions)
+* _jr-mode (where Branch macro-assm function generates following set of instructions)
     Label skip;
     Condition neg_cond = NegateCondition(cond);
     BranchShort(&skip, neg_cond, rs, rt);
