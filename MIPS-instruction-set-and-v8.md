@@ -75,8 +75,8 @@ Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a
 
 We have two different modes:
 
-* _regular-branches (where Branch macro-assm generates regular branch instructions)
-* _jr-mode (where Branch macro-assm function generates following set of instructions)
+* _regular-branches_ (where Branch macro-assm generates regular branch instructions)
+* _jr-mode_ (where Branch macro-assm function generates following set of instructions)
 
     Label skip;
     Condition neg_cond = NegateCondition(cond);
@@ -84,11 +84,11 @@ We have two different modes:
     Jr(L, bdslot);
     bind(&skip);
 
-Where BranchShort is the same macro-assm instruction generated for branching in _regular-branches mode.
-We need this _jr-mode to compensate mips branching limitation in cases where we have huge functions (> 1MB of generated code), where branching from one point in the function to the other is impossible to do with regular branches.
+Where BranchShort is the same macro-assm instruction generated for branching in _regular-branches_ mode.
+We need this _jr-mode_ to compensate mips branching limitation in cases where we have huge functions (> 1MB of generated code), where branching from one point in the function to the other is impossible to do with regular branches.
 
 This problem was initially solved using trampoline pools that proved to have serious limitations, especially in real-life scenarios (some pages on the web have JavaScript functions that exhaust trampoline pool mechanism).
-Switching between _regular-branches and _jr-mode is done automatically.
+Switching between _regular-branches_ and _jr-mode_ is done automatically.
 
 
 ####Trampolines
@@ -109,4 +109,4 @@ The trampoline pool has been added to the assembler, so long jumps (i.e. those w
     ......
 
 ####New adaptive mechanism for Branch code generation
-In this new implementation, we only emit one trampoline. If code is big enough, so it needs more than one trampoline, than we say that this code is not optimal and we switch to _jr-mode. And from that point all Branch macro-assm instructions generate code that uses JR macro-assm instruction (it is actually combination of the lui, ori and jr assembler instructions), which will always work (however big the branch is). This _jr-mode approach has one drawback. Code generated with this method is not PIC (position independent code) and thus extra reloc information recording is needed every time Branch instruction is issued. Also, when code is being moved (via garbage collector, or serializer) this _jr based Branches need to be patched. This is not the optimal scenario, but it is only triggered for functions that are extremely big, where crucial factor is to survive the code generation, and not to have the most optimal code. We added one optimization to this _jr-mode, where, although we emitted trampoline, if we have branching to a known distance (label is being bound) that is near enough, we will emit regular branch instruction (and thus save unnecessary reloc info recording, etc).                                   
+In this new implementation, we only emit one trampoline. If code is big enough, so it needs more than one trampoline, than we say that this code is not optimal and we switch to _jr-mode_. And from that point all Branch macro-assm instructions generate code that uses JR macro-assm instruction (it is actually combination of the _lui_, _ori_ and _jr_ assembler instructions), which will always work (however big the branch is). This _jr-mode_ approach has one drawback. Code generated with this method is not PIC (position independent code) and thus extra reloc information recording is needed every time Branch instruction is issued. Also, when code is being moved (via garbage collector, or serializer) this _jr_ based Branches need to be patched. This is not the optimal scenario, but it is only triggered for functions that are extremely big, where crucial factor is to survive the code generation, and not to have the most optimal code. We added one optimization to this _jr-mode_, where, although we emitted trampoline, if we have branching to a known distance (label is being bound) that is near enough, we will emit regular branch instruction (and thus save unnecessary reloc info recording, etc).
