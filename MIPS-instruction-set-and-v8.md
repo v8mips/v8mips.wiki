@@ -77,12 +77,13 @@ We have two different modes:
 
 * _regular-branches_ (where Branch macro-assm generates regular branch instructions)
 * _jr-mode_ (where Branch macro-assm function generates following set of instructions)
-
+```c
     Label skip;
     Condition neg_cond = NegateCondition(cond);
     BranchShort(&skip, neg_cond, rs, rt);
     Jr(L, bdslot);
     bind(&skip);
+```
 
 Where BranchShort is the same macro-assm instruction generated for branching in _regular-branches_ mode.
 We need this _jr-mode_ to compensate mips branching limitation in cases where we have huge functions (> 1MB of generated code), where branching from one point in the function to the other is impossible to do with regular branches.
