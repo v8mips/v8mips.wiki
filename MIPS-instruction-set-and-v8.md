@@ -71,7 +71,7 @@ The o32 ABI for mips, mandates that for C calling convention, slots for all pass
 
 ### Branch distance, Trampoline Pool and Branching modes.
 
-Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches longer than that (which are frequent in the native reg-exp code, and occasionally occur elsewhere), we use special technique for branching. Code being generated for __ Branch() macro-assembler function will vary depending on the mode we are in for branching.
+Branches in mips have a signed 16-bit offset (measured in words, not bytes) so a branch can go +/- 128K bytes. For branches longer than that (which are frequent in the native reg-exp code, and occasionally occur elsewhere), we use special technique for branching. Code being generated for Branch() macro-assembler function will vary depending on the mode we are in for branching.
 
 We have two different modes:
 
