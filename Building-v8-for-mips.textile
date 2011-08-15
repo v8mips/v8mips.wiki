@@ -106,7 +106,11 @@ Build the code as described above in cross-compiling section. Building the shell
 
 <code>
 scons arch=mips mode=debug library=static d8 -j4
+</code>
+<code>
 scons arch=mips mode=debug library=static cctests -j4
+</code>
+<code>
 scons arch=mips mode=debug library=static sample=shell -j4
 </code>
 
@@ -125,7 +129,7 @@ tools/test.py --mode=debug --no-build --timeout=40 --time --verbose --arch=mips 
 
 h2. Test suite variants for complete test coverage.
 
-For full coverage, it is desirable to run the tests in both debug and release (non-debug) mode and both with and without FPU enabled. 
+For full coverage, it is desirable to run the tests in both debug and release (non-debug) mode and both with and without FPU enabled, and static-linked or shared-library linked. 
 
 The test suites should be run on the simulator, and also on real mips hardware. 
 
