@@ -76,6 +76,7 @@ There is a great test infrastructure provided with v8. Some tests come as part o
 h2. Run tests on mips simulator.
 
 Here is some quick cut'n'paste to try to run the test suites, on x86 using the simulator build.
+Note that the test runner will build targets it needs such as cctests or d8.
 
 <code>
 tools/test.py --mode=debug --verbose --timeout=20 --simulator=mips --report cctest  -j4
@@ -101,10 +102,12 @@ obj/test/debug/cctest test-assembler-mips/MIPS9 --enable-slow-asserts --debug-co
 
 h2. Run tests on mips hardware.
 
-Build the code as described above in cross-compiling section. Building the shell is enough to run the mjsunit, mozilla, or sputnik tests. To run the cctests, you must first cross-compile the executable using this:
+Build the code as described above in cross-compiling section. Building the shell is enough to run the benchmarks. But with commit 7e9f0e67d on July 25, google changed over to the @d8@ shell to run the mjsunit, mozilla, or sputnik tests. And run the cctests, you must first cross-compile the cctest executable. So run these 3 commands to be able to run any test-suite or benchmark:
 
 <code>
+scons arch=mips mode=debug library=static d8 -j4
 scons arch=mips mode=debug library=static cctests -j4
+scons arch=mips mode=debug library=static sample=shell -j4
 </code>
 
 Running the test-suites also requires that python be installed on your embedded board, which probably limits you to using a fairly full-featured linux distro. I have successfully used Debian Lenny for mips, and Timesys 8.0 for mips. I have run on Mips Malta board, and Sigma 8642 and 8654 boards.
