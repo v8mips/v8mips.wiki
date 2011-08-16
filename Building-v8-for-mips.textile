@@ -127,6 +127,12 @@ tools/test.py --mode=debug --no-build --timeout=40 --time --verbose --arch=mips 
 </code>
 </pre>
 
+h2. Running individual tests on Sputnik.
+
+Most of the test suites have a command-line printed on an error, which you can paste to your shell to run the test individually for debugging.
+
+The Sputnik tests cannot be run that way, as the test runner constructs the test file in the /tmp dir, and deletes it after the run. This page shows how to run individual tests within the Sputnik suite: "Running Sputnik":http://code.google.com/p/sputniktests/wiki/RunningSputnik
+
 h2. Test suite variants for complete test coverage.
 
 For full coverage, it is desirable to run the tests in both debug and release (non-debug) mode and both with and without FPU enabled, and static-linked or shared-library linked. 
