@@ -4,8 +4,11 @@ Official [GYP's wiki](http://code.google.com/p/gyp/w/list).
 GYP is abstract build system, it was originally created to generate native IDE project files (Visual Studio, Xcode) for building Chromium. It translates it's own configuration build files to files of known build systems, such as make, scons, etc. Running gyp is analogous to the ./configure step seen in most other software. 
 
 # Getting the GYP
-Get GYP: svn co http://gyp.googlecode.com/svn/trunk build/gyp
-   (see also build/README.txt, especially for additional instructions for Windows)
+Get GYP: 
+
+`svn co http://gyp.googlecode.com/svn/trunk build/gyp`
+
+(see also build/README.txt, especially for additional instructions for Windows)
 
 # Building for simulator
 On linux, first step is to run python script, located in build directory in our v8m-rb repo.
