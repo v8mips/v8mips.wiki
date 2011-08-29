@@ -24,6 +24,7 @@ Will look in mips like this:
     __ Branch(&label, lt, a0, Operand(a1));
 
 And that will generate the following mips instructions:
+
     slt at, a0, a1;            # set-less-than: if (a0 < a1) at = 1 else at = 0;
     bne label, at, zero_reg;   # zero_reg is always 0, shorthand mnemnic: bnez label, at
     nop;                       # In branch delay slot, see below.
