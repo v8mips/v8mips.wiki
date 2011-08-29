@@ -12,6 +12,8 @@ The following links are v8mips specific:
 
 * [[Building v8 for mips]]
 
+* [[Building v8 for mips with GYP]]
+
 * [[MIPS instruction set and v8]]
 
 * [[Intro to v8mips code generation]]
