@@ -16,15 +16,12 @@ This is encapsulated in v8 macro-assembler Branch() instruction, which generates
 
 So arm code that looks like this:
 
-```c
     __ cmp(r0, r1);
     __ b(lt, &label);
-```
 
 Will look in mips like this:
-```c
+
     __ Branch(&label, lt, a0, Operand(a1));
-```
 
 And that will generate the following mips instructions:
     slt at, a0, a1;            # set-less-than: if (a0 < a1) at = 1 else at = 0;
@@ -52,10 +49,9 @@ Note that on a conditional branch, the instruction in the delay slot is executed
 Arm uses PC-relative loads to access a constant pool where 32-bit constants (e.g., object pointers) exist in their natural 32-bit state. The v8 ObjectVisitors rely on this to traverse and update these constants.
 
 Since mips does not have PC-relative loads, 32-bit constants are loaded to registers via a pair of instructions, each of which loads 16-bits:
-```c
+
     __ lui(t9, 0xXXXX);      # load upper immediate.
     __ ori(t9, t9, 0xYYYY);  # or immediate.
-```
 
 This pair of instructions is emitted by the li() macro-instruction (load-immediate).
 
@@ -63,7 +59,7 @@ Some of the arch-independent changes to support mips involve adding RelocInfo po
 
 ### ABI return register.
 
-Arg 0 passed to function in a0, return value comes back in v0, whereas on Arm, both are in r0.
+Arg 0 passed to function in a0, return value comes back in v0, whereas on Arm, both are in r0. (There are occasional 64-bit returns, which use both v0 and v1.)
 
 ### ABI argument slots.
 
@@ -77,13 +73,13 @@ We have two different modes:
 
 * _regular-branches_ (where Branch macro-assm generates regular branch instructions)
 * _jr-mode_ (where Branch macro-assm function generates following set of instructions)
-```c
+
     Label skip;
     Condition neg_cond = NegateCondition(cond);
     BranchShort(&skip, neg_cond, rs, rt);
     Jr(L, bdslot);
     bind(&skip);
-```
+
 
 Where BranchShort is the same macro-assm instruction generated for branching in _regular-branches_ mode.
 We need this _jr-mode_ to compensate mips branching limitation in cases where we have huge functions (> 1MB of generated code), where branching from one point in the function to the other is impossible to do with regular branches.
