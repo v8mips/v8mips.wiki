@@ -22,6 +22,8 @@ The following links are v8mips specific:
 
 * [[Branch descriptions and git usage convention]]
 
+* [[Submitting changes upstream to Google]]
+
 
 Here are some current testing and benchmark results:
 
