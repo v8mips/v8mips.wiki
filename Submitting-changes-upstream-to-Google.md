@@ -1,4 +1,4 @@
-How to submit code to v8 project at google.
+How to submit code to v8 project at Google.
 
 V8 for mips uses Git for revision control, while google uses Subversion with Reitveld code review tool. Fortunately, there is really nice git support for uploading changes to Reitveld.
 
@@ -13,11 +13,15 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 ### Prerequisites
 
-* Install the depot tools, and make sure it is in your path. Use the non-committers URL from [this page][http://dev.chromium.org/developers/how-tos/install-depot-tools]
+* Install the depot tools, and make sure it is in your path. Use the non-committers URL from this page <http://dev.chromium.org/developers/how-tos/install-depot-tools>
 * Get a Google ID (gmail account). I use an account dedicated to v8, but that's not important.
-* Using this account, join the [v8-dev list][http://groups.google.com/group/v8-dev?pli=1]. You need to join this list, so that mails sent by Reitveld (in your name) to this list do not get spam-filtered.
+* Using this account, join the v8-dev list <http://groups.google.com/group/v8-dev?pli=1>. You need to join this list, so that mails sent by Reitveld (in your name) to this list do not get spam-filtered.
+* Run this from your git checkout and answer some questions:
 
+    git cl config
 
+### Documentation
+* In the depot_tools dir, take a look at the files `README.codereview` and `README.git-cl`
 
 ### Submission steps
 
