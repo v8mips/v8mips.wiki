@@ -1,0 +1,77 @@
+How to submit code to v8 project at google.
+
+V8 for mips uses Git for revision control, while google uses Subversion with Reitveld code review tool. Fortunately, there is really nice git support for uploading changes to Reitveld.
+
+
+### Quick Summary
+
+* Create a git branch from gbl, add your change.
+* Upload your change using `git cl upload`
+* Email it to reviewers, via the Reitveld web page.
+* Respond to code-reviews by re-uploading and commenting, as needed.
+
+
+### Prerequisites
+
+* Install the depot tools, and make sure it is in your path. Use the non-committers URL from [this page][http://dev.chromium.org/developers/how-tos/install-depot-tools]
+* Get a Google ID (gmail account). I use an account dedicated to v8, but that's not important.
+* Using this account, join the [v8-dev list][http://groups.google.com/group/v8-dev?pli=1]. You need to join this list, so that mails sent by Reitveld (in your name) to this list do not get spam-filtered.
+
+
+
+### Submission steps
+
+* Start with a single tested commit, from our repo, that you want to upload to google v8 team for review and inclusion.
+
+* Create a new branch based on gbl, which also tracks gbl. I do this:
+
+      git checkout gbl  
+      git checkout -b gsub-94-compile-array-push  gbl --track
+
+* Cherry-pick your commit to the new branch. Possibly edit the commit message with git commit --amend
+
+* Run presubmit.py
+
+* Test as appropriate.
+
+* Run these two commands to create a change-list in Reitveld:
+
+    git cl config http://v8.googlecode.com/svn  
+    git cl upload
+
+* Review the commit in the web tool, using the URL that is proved by 'git cl upload'.
+    Example: Issue created. URL: http://codereview.chromium.org/7934003
+
+* Publish+Email Comments on the web page.
+
+
+
+### Try it out, risk-free
+
+* When you do `git cl upload`, it creates a *private* change on the code-review site and gives you a URL to it. 
+* On the referenced page, you can choose to submit the changelist for review, or you can delete it. You can modify it by adding additional changes. This lets you try anything in private to experiment with the system. 
+* I suggest you play with a couple private changes, to learn the system, and then delete them.
+* When you are OK with a change, add reviewer(s), and click on Publish+Mail Comments.
+
+
+### Choosing reviewers
+* If porting a change from google, submit your port  to the author of the original change for review.
+* If doing a MIPS only commit, submit to the v8 tech-lead, danno@...
+* As you learn the team, you may add other reviewers, if you know that you are doing something in an area they are familar with.
+* I will circulate a partial list of reviewer names by email (don't want to post them here for scrapers),
+
+
+### What happens next
+* Email should be sent to the reviewer(s) and to the v8-dev list. Verify that it makes it to the list. (Usually it is instant, but once it took more than 10 minutes.)
+* Usually a google reviewer will respond to your change with a code-review the next day. If they are busy, it may take a couple days.
+* If you are lucky, they will say LGTM, and land your change.
+* Otherwise they will make one or more comments to your code. You can navigate them on the in the wiki page with N & P.
+* You MUST respond to every comment. You may change code based on the comment, or you may just provide an explanation to a question or some other response. But every comment needs a response. There is a shortcut 'Done' button, if you just want to ack that you made the requested change.
+* To change the code, you must edit locally, using the *same* git branch where you originally uploaded the change. (It follows that you must keep the submission git branches around at least until the review is finished and code is landed)
+* You can use git reset or other ways to edit the original commit. But there is no need for that. You can just make the changes in a new 2nd commit. Then do `git cl upload` again. You can make as many commits and uploads as you need. The Reitveld tool will keep each upload as a separate 'Patch Set'. When you are happy with the code, you must Publish+Mail again, so that your draft comments are permanently saved, and the reviewer is emailed that you have a updated change pending.
+* For a complex change, you might do several rounds of review/respond/upload.
+
+
+### Some random notes
+* It is by far best if your single change, built on top of current gbl, builds and runs all tests. Sometimes that is not possible. If you know it will not build, or know it fails certain tests, it's nice to include that info in the 'message' that goes with the Reitveld issue.
+* In the time that it take to complete the review & updates, google's bleeding_edge (gbl) will have changed. Your change may no longer apply cleanly. I do `git rebase gbl` in this case. Very possible that you will have to then fix the code where there are conflicts. When the conflicts are fixed, and committed, you can do another `git cl upload`.
