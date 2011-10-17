@@ -30,4 +30,6 @@ Here are some current testing and benchmark results:
 * [[Test suite results on simulator]]
 * [[Test suite and benchmark results on Sigma 8654 board]]
 * [[Comparison Benchmarks]]
-* [[RTRK Buildbot results]]
+* [RT-RK Buildbot for V8 MIPS](http://www.rt-rk.com/mips-buildbot/)
+* [Buildbot results (old)](https://github.com/paul99/v8m-rb/wiki/RTRK-Buildbot-results)
+
