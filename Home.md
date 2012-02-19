@@ -1,6 +1,12 @@
 Welcome to the v8 for mips wiki.
 
-We are porting the Google V8 Javascript engine to the MIPS architecture. We have the support of the Google V8 team and some code has been accepted to the official V8 tree already. We are holding off any more submissions until we are current with the google codebase. Until then, all development takes place here.
+A port of the Google V8 Javascript engine to the MIPS architecture. We have the support of the Google V8 team and our code has been accepted into the official V8 repository. 
+
+Google V8 release branches 3.7 and later fully support MIPS.
+
+However, the MIPS development takes place here. The Google V8 bleeding_edge branch is sometimes broken for MIPS, as we port and upstream changes corresponding to their latest work. Sometimes it takes a few days for these commits to land. If you need the very latest build, you should probably get it here.
+
+A recent change that has not been upstreamed to Google yet, is support for Loongson processors, on the loongson-dev branch. We hope to have this upstreamed to Google for their 3.9 release.
 
 Here are some links to help you get started, this first set is general v8 background:
 
