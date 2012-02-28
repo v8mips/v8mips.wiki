@@ -1,4 +1,4 @@
-Welcome to the V8 for MIPS wiki
+Welcome to the V8 for MIPS wiki.
 
 This is a port of the Google V8 Javascript engine to the MIPS architecture. We have the support of the Google V8 team and our code has been accepted into the official V8 repository. 
 
