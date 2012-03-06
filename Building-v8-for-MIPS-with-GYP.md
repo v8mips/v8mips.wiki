@@ -11,39 +11,40 @@ Get GYP:
 (see also build/README.txt, especially for additional instructions for Windows)
 
 # Building for simulator
-On linux, first step is to run python script, located in build directory in our v8m-rb repo.
+On linux, to build v8 for simulator in release mode use command in v8 root directory: 
 
-`python build/gyp_v8`
+`make mips.release`
 
-Updating projects from gyp files...
+Command above will generate make files for target specified in gyp configuration files and run them .
 
-Command above will generate make files for all targets specified in gyp configuration files.
+GYP configuration file for MIPS is build/mipsu.gypi. 
+To build v8 for simulator with more specific build options, use command in v8 root directory as in following example:
 
-GYP configuration file for MIPS simulator is build/mipsu.gypi. To build v8 for simulator using generated make file, use command, in v8 root directory:
+`make mips.debug library=shared snapshot=off -j8`
 
-`make -f Makefile-mipsu`
-
-Default mode is DEBUG, to build v8 for RELEASE mode, append '_BUILDTYPE=Release_':
-
-`make -f Makefile-mipsu BUILDTYPE=Release`
+This command will build v8 for debug mode as shared library with snapshot feature turned to off. Snapshot feature is by default enabled in gyp configuration.
 
 # Cross-compiling for a MIPS target
 Set up the variables `CC`, `CXX`, `AR`, `LD` and `RANLIB`, to use MIPS target toolchain.
+Also, it is needed for cross build to export GYP environment variable  as:
+
+`GYP_DEFINES="-Dtarget_arch=mips"`
+
 To cross compile for a MIPS target, use command, in v8 root directory:
 
-`make -f Makefile-mips`
+`make mips.release -j<x>`
 
-Previous command implies existence of `mips.gypi` include file in build directory, on the basis of which is generated `Makefile-mips` for cross-compiling.
+where <X> is the number of parallel jobs
 
-# TODO
-Next steps:
+Previous command implies existence of `mipsu.gypi` include file in build directory, on the basis of which  make files for MIPS is generated for cross-compiling.
 
-* implement generating Makefile, functioning as a wrapper, for the gyp build. After implementation we should be able to compile with just one command line:
+# Running tests
 
-`make <target> -j<X>`, where <X> is the number of parallel jobs, and <target> is one of `mips`, `mips.debug`.
+To run all tests automatically use command:
 
+`make mips.release.check -j<x>`
 
+Or the tests can be run manually with specific options:
 
-
-
+`tools/test-wrapper-gypbuild.py -j8 --arch=mips --mode=release --timeout=240`
 
