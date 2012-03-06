@@ -28,6 +28,15 @@ You can build the shell for debug (executable file called @shell_g@), which adds
 scons mode=debug simulator=mips sample=shell -j4
 </code>
 
+h3. Building with snapshot.
+
+To build v8 for simulator with snapshot feature enabled add @snapshot=on@ parameter in scons command line.
+For example:
+
+<code>
+scons mode=debug simulator=mips sample=shell snapshot=on -j4
+</code>
+
 h2. Cross-compiling for a mips target.
 
 To cross-compile, you must have an appropriate toolchain. We recommend Code Sourcery 4.4.1 or later. The Code Sourcery 4.3.x toolchain is known to fail, do not use it.
@@ -68,6 +77,30 @@ If v8mips detects a floating point unit on your mips cpu, it will use it for gen
 Mips linux kernels (including the Android kernel) will trap and emulate floating point instructions if your cpu does not have a floating point unit. But the performance will be worse than using soft-float in your program, due to the kernel trap overhead.
 
 Finally, the floating-point mode of the built-in simulator is controlled by the @enable-FPU@, which is enabled by default, but can be overridden by using @--no-enable-FPU@ on the shell command line.
+
+h3. Building with snapshot.
+
+When building with snapshot for cross-compiling, the simulator is used to build the snapshot on the host and then building v8 for the target with that snapshot.
+
+Here is the example of commands sequence which will accomplish that.
+
+<code>
+scons simulator=mips mode=release sample=shell snapshot=on -j4
+</code>
+
+The above command will generate snapshot of V8 built-ins with simulator.
+
+<code>
+mv V8DIR\obj\release\snapshot.cc V8DIR\src\snapshot.cc
+</code>
+
+Where V8DIR is root directory of v8 project.
+
+Set environment variables for cross toolchain, and build with scons command passing the @snapshot=nobuild@ parameter:
+
+<code>
+scons arch=mips mode=release sample=shell snapshot=nobuild -j4
+</code>
 
 h1. Testing.
 
