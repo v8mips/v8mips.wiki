@@ -41,6 +41,8 @@ h2. Cross-compiling for a mips target.
 
 To cross-compile, you must have an appropriate toolchain. We recommend Code Sourcery 4.4.1 or later. The Code Sourcery 4.3.x toolchain is known to fail, do not use it.
 
+v8 will only build and run on little-endian mips processors. There is no support for big-endian.
+
 Scons will call your toolchain if you set up the variables @CC@, @CXX@, etc. I set up the following as a script @ccenv.sh@, and __source__ it into my bash shell environment.
 
 <pre>
