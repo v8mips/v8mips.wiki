@@ -25,6 +25,9 @@ To build v8 for simulator with more specific build options, use command in v8 ro
 This command will build v8 for debug mode as shared library with snapshot feature turned to off. Snapshot feature is by default enabled in gyp configuration.
 
 # Cross-compiling for a MIPS target
+
+v8 will only build and run on little-endian mips processors. There is no support for big-endian.
+
 Set up the variables `CC`, `CXX`, `AR`, `LD` and `RANLIB`, to use MIPS target toolchain.
 Also, it is needed for cross build to export GYP environment variable  as:
 
