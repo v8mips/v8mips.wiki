@@ -27,7 +27,9 @@ This command will build v8 for debug mode as shared library with snapshot featur
 # Cross-compiling for a MIPS target
 
 To cross-compile, you must have an appropriate toolchain. We recommend Code Sourcery 4.4.1 or later.
+
 * The Code Sourcery 4.3.x toolchain is known to fail, do not use it.
+
 * We are about to land a change (2012-03-21) which would prevent any mips toolchain prior to 4.3 from working properly, due to double alignment issues (in lazy-instance.h).
 
 v8 will only build and run on little-endian mips processors. There is no support for big-endian.
