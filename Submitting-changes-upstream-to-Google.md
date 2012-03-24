@@ -5,7 +5,7 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 ### Quick Summary
 
-* Create a git branch from gbl, add your change.
+* Create a git branch from google repo `bleeding_edge`, add your change.
 * Upload your change using `git cl upload`
 * Email it to reviewers, via the Reitveld web page.
 * Respond to code-reviews by re-uploading and commenting, as needed.
@@ -27,12 +27,22 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 * Start with a single tested commit, from our repo, that you want to upload to google v8 team for review and inclusion.
 
+* You need a local branch (called `gbl` in this example) which is is based on the `bleeding_edge` branch of the official v8 mirror at github: `https://github.com/v8/v8`. I do this:
+
+        git remote add google https://github.com/v8/v8.git
+        git fetch google
+        git checkout -b gbl google/bleeding_edge
+
+> Even though we keep a branch in this repo called 'gbl' you *must not* use this for your tracking branch (below). The `git-cl` command may be confused by using our repo as the basis of your commit. You must use the github/google official v8 mirror repo.
+
+> You must keep your local `gbl` branch up to date with the github/google v8 repo by doing `git pull` (or the equivalent git fetch and git merge operations) on some periodic basis, like each day.
+
 * Create a new branch based on gbl, which also tracks gbl. I do this:
 
-      git checkout gbl  
-      git checkout -b gsub-94-compile-array-push  gbl --track
+        git checkout gbl  
+        git checkout -b gsub-94-compile-array-push  gbl --track
 
-* Cherry-pick your commit to the new branch. Possibly edit the commit message with git commit --amend
+* Cherry-pick your commit to the new branch. Possibly edit the commit message with `git commit --amend`
 
 * Run presubmit.py
 
@@ -40,8 +50,8 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 * Run these two commands to create a change-list in Reitveld:
 
-    git cl config http://v8.googlecode.com/svn  
-    git cl upload
+        git cl config http://v8.googlecode.com/svn  
+        git cl upload
 
 * Review the commit in the web tool, using the URL that is proved by 'git cl upload'.
     Example: Issue created. URL: http://codereview.chromium.org/7934003
