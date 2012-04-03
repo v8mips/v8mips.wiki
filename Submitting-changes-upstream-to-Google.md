@@ -48,9 +48,10 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 * Test as appropriate.
 
-* Run these two commands to create a change-list in Reitveld:
+* Run these commands to create a change-list in Reitveld:
 
         git cl config http://v8.googlecode.com/svn  
+        git cl baseurl https://v8.googlecode.com/svn/branches/bleeding_edge (this can be skipped if you have properly configured and fetched git-svn for v8)
         git cl upload
 
 * Review the commit in the web tool, using the URL that is proved by 'git cl upload'.
