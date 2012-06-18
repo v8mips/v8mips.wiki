@@ -35,9 +35,9 @@ To cross-compile, you must have an appropriate toolchain. We recommend Code Sour
 v8 will only build and run on little-endian mips processors. There is no support for big-endian.
 
 Set up the variables `CC`, `CXX`, `AR`, `LD` and `RANLIB`, to use MIPS target toolchain.
-Also, it is needed for cross build to export GYP environment variable  as:
+Also, it is needed for cross build to export GYP one additional environment variable  as:
 
-`GYP_DEFINES="-Dtarget_arch=mips"`
+`export LINK=$CXX`
 
 To cross compile for a MIPS target, use command, in v8 root directory:
 
@@ -45,6 +45,7 @@ To cross compile for a MIPS target, use command, in v8 root directory:
 
 where <X> is the number of parallel jobs
 
+Build system will automatically set environment for cross compiling based on exported variables.
 Previous command implies existence of `mipsu.gypi` include file in build directory, on the basis of which  make files for MIPS is generated for cross-compiling.
 
 # Running tests
