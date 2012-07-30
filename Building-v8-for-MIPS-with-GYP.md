@@ -1,7 +1,9 @@
 Official [GYP's wiki](http://code.google.com/p/gyp/w/list).
 
 # Introduction
-GYP is abstract build system, it was originally created to generate native IDE project files (Visual Studio, Xcode) for building Chromium. It translates it's own configuration build files to files of known build systems, such as make, scons, etc. Running gyp is analogous to the ./configure step seen in most other software. 
+GYP is abstract build system, it was originally created to generate native IDE project files (Visual Studio, Xcode) for building Chromium. It translates it's own configuration build files to files of known build systems, such as make, scons, etc. Running gyp is analogous to the ./configure step seen in most other software.
+
+Currently, there is only support for little-endian MIPS platforms. Therefore the target arch name used in building environment is renamed from "mips" to "mispel" after version 3.12 of v8. 
 
 # Getting the GYP
 Get GYP: 
@@ -13,14 +15,14 @@ Get GYP:
 # Building for simulator
 On linux, to build v8 for simulator in release mode use command in v8 root directory: 
 
-`make mips.release`
+`make mipsel.release`
 
 Command above will generate make files for target specified in gyp configuration files and run them .
 
 GYP configuration file for MIPS is build/mipsu.gypi. 
 To build v8 for simulator with more specific build options, use command in v8 root directory as in following example:
 
-`make mips.debug library=shared snapshot=off -j8`
+`make mipsel.debug library=shared snapshot=off -j8`
 
 This command will build v8 for debug mode as shared library with snapshot feature turned to off. Snapshot feature is by default enabled in gyp configuration.
 
@@ -41,7 +43,7 @@ Also, it is needed for cross build to export one additional environment variable
 
 To cross compile for a MIPS target, use command, in v8 root directory:
 
-`make mips.release -j<x>`
+`make mipsel.release -j<x>`
 
 where <X> is the number of parallel jobs
 
@@ -50,11 +52,13 @@ Previous command implies existence of `mipsu.gypi` include file in build directo
 
 # Running tests
 
-To run all tests automatically use command:
+To run all tests from test suites included in v8 repository (cctest, mjsunit) automatically after build use command:
 
-`make mips.release.check -j<x>`
+`make mipsel.release.check -j<x>`
 
-Or the tests can be run manually with specific options:
+Or the specific test suite can be run manually with following lines:
 
-`tools/test-wrapper-gypbuild.py -j8 --arch=mips --mode=release --timeout=240`
-
+`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit -report cctest`
+`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
+`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
+`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
