@@ -6,7 +6,7 @@ GYP is abstract build system, it was originally created to generate native IDE p
 Currently, there is only support for little-endian MIPS platforms. Therefore the target arch name used in building environment is renamed from "mips" to "mispel" after version 3.12 of v8. 
 
 # Getting the GYP
-Get GYP build system files: 
+Get GYP build system: 
 
 `svn co http://gyp.googlecode.com/svn/trunk build/gyp`
 
