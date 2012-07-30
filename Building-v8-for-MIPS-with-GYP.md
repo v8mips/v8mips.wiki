@@ -58,7 +58,7 @@ To run all tests from test suites included in v8 repository (cctest, mjsunit) au
 
 Or the specific test suite can be run manually with following lines:
 
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit -report cctest`
+`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
 `tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
 `tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
 `tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
