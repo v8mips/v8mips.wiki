@@ -1,5 +1,8 @@
 h1. Building v8 for mips.
 
+bq. Important note: Building v8 with Scons is deprecated, and the building instructions on this page may not be up-to-date.
+Please see Wiki page "Building v8 for MIPS with GYP".
+
 You need to start by reading [[Building Google v8]], since that covers the development-host and software requirements. Beyond Google's requirements, you must have git 1.6.x or later.
 
 v8 has been set up very nicely for development, assuming that developers will be using a x86 host, running linux, mac or windows. When targeting x86, that is natural. In order to target other architectures such as Arm, and now Mips, an instruction set simulator was developed, so that your code can be run and debugged on the development host machine.
