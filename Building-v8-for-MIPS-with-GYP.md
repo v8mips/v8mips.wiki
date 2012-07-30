@@ -3,7 +3,7 @@ Official [GYP's wiki](http://code.google.com/p/gyp/w/list).
 # Introduction
 GYP is abstract build system, it was originally created to generate native IDE project files (Visual Studio, Xcode) for building Chromium. It translates it's own configuration build files to files of known build systems, such as make, scons, etc. Running gyp is analogous to the ./configure step seen in most other software.
 
-Currently, there is only support for little-endian MIPS platforms. Therefore the target arch name used in building environment is renamed from "mips" to "mispel" after version 3.12 of v8. 
+Currently, there is only support for little-endian MIPS platforms. Therefore the target name used in building environment is renamed from "mips" to "mispel" after version 3.12 of v8. 
 
 # Getting the GYP
 Get GYP build system: 
