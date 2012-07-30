@@ -50,6 +50,13 @@ where <X> is the number of parallel jobs
 Build system will automatically set environment for cross compiling based on exported variables.
 Previous command implies existence of `mipsu.gypi` include file in build directory, on the basis of which  make files for MIPS is generated for cross-compiling.
 
+## Building with snapshot
+
+The snapshot feature is used by default when building with gyp.
+To build v8 without snapshot pass parameter "snapshot=off" in build command. For example:
+
+ `make mipsel.release snapshot=off -j<x>`
+
 # Running tests
 
 To run all tests from test suites included in v8 repository (cctest, mjsunit) automatically after build use command:
