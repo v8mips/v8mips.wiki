@@ -28,4 +28,4 @@ The following links are v8mips specific:
 
 * [[Submitting changes upstream to Google]]
 
-
+* [[Running tests on Android]]
