@@ -1,4 +1,3 @@
-
 This is one method to run JS tests from mjsunit, mozilla, test262 test suites with test/tools.py script on Android through 'adb'.
 
 ### Building d8 shell
@@ -95,7 +94,7 @@ Include Android.d8.mk file in Android.mk file.
 
 Build d8 shell with "mm -j4" command.
 
-Run the emulator. 
+### Run the emulator. 
 
 Make partition on Android writable in order to push files with command:
  `adb remount`
@@ -106,6 +105,7 @@ Push the d8, test files from the test suite, and python files form tools directo
 For example to transfer mjsunit files and tools files do:
 
 `adb push test/mjsunit /tmp/mjsunit`
+
 `adb push tools /tmp/tools/`
 
 
