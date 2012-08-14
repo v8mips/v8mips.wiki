@@ -94,7 +94,7 @@ Include Android.d8.mk file in Android.mk file.
 
 Build d8 shell with "mm -j4" command.
 
-### Run the emulator. 
+### Run the emulator
 
 Make partition on Android writable in order to push files with command:
  `adb remount`
