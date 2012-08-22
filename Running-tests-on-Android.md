@@ -90,7 +90,22 @@ LOCAL_C_INCLUDES := $(LOCAL_PATH)/src
 include $(BUILD_EXECUTABLE)
 </code></pre>
 
-Include Android.d8.mk file in Android.mk file.
+Also add this fix to Android.v8common.mk
+
+<pre><code>diff --git a/Android.v8common.mk b/Android.v8common.mk
+index 4c77a90..524e902 100644
+--- a/Android.v8common.mk
++++ b/Android.v8common.mk
+@@ -201,5 +201,6 @@ V8_LOCAL_JS_LIBRARY_FILES += \
+
+V8_LOCAL_JS_EXPERIMENTAL_LIBRARY_FILES := \
+        src/collection.js \
+-       src/proxy.js
++       src/proxy.js \
++       src/macros.py
+</code></pre>
+
+Finally, include Android.d8.mk file in Android.mk file.
 
 Build d8 shell with "mm -j4" command.
 
