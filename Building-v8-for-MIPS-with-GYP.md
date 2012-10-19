@@ -47,8 +47,19 @@ To cross compile for a MIPS target, use command, in v8 root directory:
 
 where <X> is the number of parallel jobs
 
-Build system will automatically set environment for cross compiling based on exported variables.
-Previous command implies existence of `mipsu.gypi` include file in build directory, on the basis of which  make files for MIPS is generated for cross-compiling.
+Build system will automatically set environment for cross compiling based on exported `CC`, `CXX`, etc., variables. If you these are not set, and you are building on a ia32 or x64 linux machine, you will get a simulator build as described above.
+
+## Architecture variants
+
+By default, mips v8 builds for mips32r2 targets. However, builds for mips32r1 (often called just mips32) and Loongson. 
+
+Before running the 'make' command you may export either:
+
+    export GYPFLAGS=-Dmips_arch_variant=mips32r1
+    -or-
+    export GYPFLAGS=-Dmips_arch_variant=loongson
+
+#### TODO: add GYPFLAGS values for other build options.
 
 ## Building with snapshot
 
