@@ -32,26 +32,39 @@ To cross-compile, you must have an appropriate toolchain. We recommend Code Sour
 
 * The Code Sourcery 4.3.x toolchain is known to fail, do not use it.
 
-* We are about to land a change (2012-03-21) which would prevent any mips toolchain prior to 4.3 from working properly, due to double alignment issues (in lazy-instance.h).
+* We have landed a change (2012-04-05, https://github.com/paul99/v8m-rb/commit/fe2fc30b43e35a1a4fc9d6a45e78cdc6a7c8943a ) which prevents any mips toolchain prior to 4.3 from working properly, due to lack of __alignof__ operator. (in lazy-instance.h).
 
 v8 will only build and run on little-endian mips processors. There is no support for big-endian.
 
-Set up the variables `CC`, `CXX`, `AR`, `LD` and `RANLIB`, to use MIPS target toolchain.
-Also, it is needed for cross build to export one additional environment variable  as:
+Set up the variables `CC`, `CXX`, `AR`, `RANLIB`, and `LINK` to use MIPS target toolchain as in this example:
 
-`export LINK=$CXX`
+    # Source this to your shell...
+    # Sets up aliases for gcc & binutils, to support cross-compilation of v8 with gyp.
+
+    # Code Sourcery 2012.03-63 release
+    PREFIX=/path/to/codesourcery/mips-linux-gnu/lite/release/2012.03-63/Linux/bin/mips-linux-gnu-
+
+    export CC=${PREFIX}gcc
+    export CXX=${PREFIX}g++
+    export AR=${PREFIX}ar
+    export RANLIB=${PREFIX}ranlib
+    export LINK=$CXX
+
+You must *not* set the variable for `LD` as this confuses GYP for linking (as above, we are calling the linker via g++).
 
 To cross compile for a MIPS target, use command, in v8 root directory:
 
-`make mipsel.release -j<x>`
+`make mipsel.release -jN`
 
-where <X> is the number of parallel jobs
+where _N_ is the number of parallel jobs.
 
 Build system will automatically set environment for cross compiling based on exported `CC`, `CXX`, etc., variables. If you these are not set, and you are building on a ia32 or x64 linux machine, you will get a simulator build as described above.
 
 ## Architecture variants
 
-By default, mips v8 builds for mips32r2 targets. However, builds for mips32r1 (often called just mips32) and Loongson. 
+By default, mips v8 builds for mips32r2 targets. However, v8 also supports mips32r1 (often called just mips32) and Loongson instruction set variants. 
+
+You will need to provide the appropriate toolchain, as the Code Sourcery Lite releases do not include multi-lib support, and therefore do not include the necessary libs for these variants.
 
 Before running the 'make' command you may export either:
 
