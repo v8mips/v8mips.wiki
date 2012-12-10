@@ -99,4 +99,5 @@ Optional parameter -j<x> can be used in lines for parallel execution of tests, w
 Optional parameter --no-presubmit is used to skip presubmit checks of source code.
 
 Useful example of command to run test suite and make log for later analysis is:
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1 | tee cctest.log`
+`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1`
+`| tee cctest.log`
