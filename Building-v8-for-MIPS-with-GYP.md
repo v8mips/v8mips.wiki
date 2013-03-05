@@ -10,6 +10,10 @@ Get GYP build system:
 
 `svn co http://gyp.googlecode.com/svn/trunk build/gyp`
 
+or (at least on linux) in the v8 root directory:
+
+`make dependencies`
+
 (see also build/README.txt, especially for additional instructions for Windows)
 
 # Building for simulator
