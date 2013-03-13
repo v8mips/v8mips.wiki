@@ -90,3 +90,13 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 ### Some random notes
 * It is by far best if your single change, built on top of current gbl, builds and runs all tests. Sometimes that is not possible. If you know it will not build, or know it fails certain tests, it's nice to include that info in the 'message' that goes with the Reitveld issue.
 * In the time that it take to complete the review & updates, google's bleeding_edge (gbl) will have changed. Your change may no longer apply cleanly. I do `git rebase gbl` in this case. Very possible that you will have to then fix the code where there are conflicts. When the conflicts are fixed, and committed, you can do another `git cl upload`.
+
+### MIPS port commit message naming convention
+
+    MIPS: <first line of the original commit msg (aka. title)>
+        
+    Port r<original commit svn rev. id> (<original commit git id>)
+
+    Original commit message:
+    <remaining lines of the original commit msg>
+
