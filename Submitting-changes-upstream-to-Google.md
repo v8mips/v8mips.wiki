@@ -3,7 +3,7 @@ How to submit code to v8 project at Google.
 V8 for mips uses Git for revision control, while google uses Subversion with Reitveld code review tool. Fortunately, there is really nice git support for uploading changes to Reitveld.
 
 
-### Quick Summary
+## Quick Summary
 
 * Create a git branch from google repo `bleeding_edge`, add your change.
 * Upload your change using `git cl upload`
@@ -100,3 +100,81 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
     Original commit message:
     <remaining lines of the original commit msg>
 
+
+## Setting up GIT repository for V8 project members
+
+### Prerequisites
+
+    apt-get install git-svn
+
+### Method A: Setting up a new repository
+
+* Clone V8 repository
+
+        git clone git://github.com/v8/v8.git
+        cd v8
+
+* Set up git svn
+
+        git update-ref refs/remotes/trunk origin/bleeding_edge
+        git svn init -T branches/bleeding_edge --username <username> https://v8.googlecode.com/svn
+        git config --replace svn-remote.svn.fetch branches/bleeding_edge:refs/remotes/origin/bleeding_edge
+        git svn fetch
+        git branch bleeding_edge origin/bleeding_edge
+
+Note: \<username\> is your email address.
+
+* Add your own v8m-rb repository as a remote in this new repository to be able to cherry-pick commits
+
+### Method B: Use existing repository (recommended)
+
+* In my repository, I have 2 remotes:
+
+        origin: points to v8m-rb
+        v8: points to V8 git repository
+
+* And my branches are:
+
+        gbl: v8/bleeding_edge
+        bleeding_edge: origin/bleeding_edge
+
+* The method is almost the same as cloning a new repository, just change "origin" to "v8"
+
+        git svn init -T branches/bleeding_edge --username <username> https://v8.googlecode.com/svn
+        git update-ref refs/remotes/trunk v8/bleeding_edge
+        git config --replace svn-remote.svn.fetch branches/bleeding_edge:refs/remotes/v8/bleeding_edge
+        git svn fetch
+
+## Sending code for reviewing and committing CLs
+
+* Staying up to date
+
+        git checkout gbl
+        git svn rebase
+
+* Sending commit for reviewing
+
+        git checkout gbl
+        git svn rebase
+        git checkout -b gsub-YYYY.MM.DD-rXXXXX gbl --track
+        git cherry-pick <commit id>
+        git cl config http://v8.googlecode.com/svn  
+        git cl baseurl https://v8.googlecode.com/svn/branches/bleeding_edge  # Optional in this case, but I usually execute it
+        git cl upload
+
+* Committing your own CL
+
+        git checkout gbl
+        git svn rebase
+        git rebase gbl gsub-YYYY.MM.DD-rXXXXX
+        git checkout gsub-YYYY.MM.DD-rXXXXX
+        git cl dcommit
+
+* Committing CL, which is owned by someone else
+
+TODO
+
+
+## Merging commits to stable branches
+
+TODO
