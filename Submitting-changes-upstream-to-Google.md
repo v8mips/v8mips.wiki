@@ -107,7 +107,7 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
     apt-get install git-svn
 
-### Method A: Setting up a new repository
+### Method A: Setting up git-svn in a new V8 repository
 
 * Clone V8 repository
 
@@ -126,7 +126,7 @@ Note: \<username\> is your email address.
 
 * Add your own v8m-rb repository as a remote in this new repository to be able to cherry-pick commits
 
-### Method B: Use existing repository (recommended)
+### Method B: Setting up git-svn in an existing v8m-rb repository (recommended)
 
 * In my repository, I have 2 remotes:
 
@@ -138,16 +138,17 @@ Note: \<username\> is your email address.
         gbl: v8/bleeding_edge
         bleeding_edge: origin/bleeding_edge
 
-* The method is almost the same as cloning a new repository, just change "origin" to "v8"
+* The method is almost the same as cloning a new repository, just change "origin" to "v8". These commads will initialize the git-svn metadata and fetch the https://v8.googlecode.com/svn/branches/bleeding_edge branch from svn to the v8/bleeding_edge branch.
 
         git svn init -T branches/bleeding_edge --username <username> https://v8.googlecode.com/svn
         git update-ref refs/remotes/trunk v8/bleeding_edge
         git config --replace svn-remote.svn.fetch branches/bleeding_edge:refs/remotes/v8/bleeding_edge
         git svn fetch
 
-## Sending code for reviewing and committing CLs
+## Sending code for reviewing and committing CLs with git-svn
 
-* Staying up to date
+* Staying up to date<br>
+This fetches revisions from the SVN parent of gbl and rebases the gbl branch against it.
 
         git checkout gbl
         git svn rebase
@@ -170,10 +171,39 @@ Note: \<username\> is your email address.
         git checkout gsub-YYYY.MM.DD-rXXXXX
         git cl dcommit
 
-* Committing CL, which is owned by someone else
+* Committing a CL, which is owned by someone else<br>
+_Please note, that the following procedure is based on "empirical research", because I didn't find any documentation about this procedure (actually, I didn't make an effort to search documentation, because this procedure worked well for me). However, the last step (dcommit) failed with "Authorization failure" at the end (after successful SVN commit), when the script tried to close the issue in Reitveld, because I don't have rights to close a CL which is owned by someone else._ <br>
+It consists of the followings steps:
 
-TODO
+  * Create a new gsub- branch
+        
+            git checkout gbl
+            git svn rebase
+            git checkout -b gsub-YYYY.MM.DD-someonespatch gbl --track
+        
+  * Add the patch to the gsub- branch<br>
+      If this patch is available in a git repository, then the easiest way is to cherry-pick this commit.
 
+            git cherry-pick <commitid>
+
+      Otherwise, download the patch from the CL, then apply this patch against the gsub- branch
+
+            git apply <downloaded patch file>
+            git add -u  # Add all files to the index, new files must be added explicitly
+            git commit  # The CL's message will be fine as a commit msg
+
+  * Set the reitveild issue ID of this branch<br>
+      This step will connect your new gsub- branch to the existing reitveld issue
+
+            git cl issue <CL issue ID>
+
+  * Commit this branch as usual
+
+            git cl dcommit
+
+      In case you want to add a patch author to the commit message add option -c:
+
+            git cl dcommit -c 'Firstname Lastname <name@email.com>'
 
 ## Merging commits to stable branches
 
