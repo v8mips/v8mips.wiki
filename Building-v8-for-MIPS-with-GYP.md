@@ -93,15 +93,15 @@ To run all tests from test suites included in v8 repository (cctest, mjsunit) au
 
 Or the specific test suite can be run manually with following lines:
 
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
+`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
+`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
+`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
+`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
 
 The same commands are used for running tests on simulator and actual Hardware.
 Optional parameter -j<x> can be used in lines for parallel execution of tests, where is <x> is number of parallel tasks.
 Optional parameter --no-presubmit is used to skip presubmit checks of source code.
 
 Useful example of command to run test suite and make log for later analysis is:
-`tools/test-wrapper-gypbuild.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1`
+`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1`
 `| tee cctest.log`
