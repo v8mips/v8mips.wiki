@@ -147,7 +147,7 @@ Note: \<username\> is your email address.
 
 ## Sending code for reviewing and committing CLs with git-svn
 
-_Using 'git cl dcommit' required using a googlecode.com password that is different than my normal gmail password. That can be found here: https://code.google.com/hosting/settings_
+_Using 'git cl dcommit' requires using a googlecode.com password that is different than your normal gmail password. That can be found here: https://code.google.com/hosting/settings_
 
 * Staying up to date<br>
 This fetches revisions from the SVN parent of gbl and rebases the gbl branch against it.
