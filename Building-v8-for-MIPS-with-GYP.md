@@ -97,6 +97,7 @@ Or the specific test suite can be run manually with following lines:
 `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
 `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
 `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
+`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report webkit`
 
 The same commands are used for running tests on simulator and actual Hardware.
 Optional parameter -j<x> can be used in lines for parallel execution of tests, where is <x> is number of parallel tasks.
