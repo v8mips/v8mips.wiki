@@ -85,6 +85,16 @@ To build v8 without snapshot pass parameter "snapshot=off" in build command. For
 
  `make mipsel.release snapshot=off -j<x>`
 
+## Softfloat support (deprecated).
+
+V8 requires a hardware floating point unit (FPU) in the CPU. Older versions of V8 supported running on a cpu without FPU, but only in a lower performance mode, without the crankshaft optimizing compiler enabled. This support was deprecated with v8 version 3.18.
+
+If you really want to try this mode, you can get v8 version 3.17 or earlier (available on 3.17 branch from: https://github.com/v8/v8).
+
+To compile that code in soft float mode, follow the build instructions above, but prior to running `make`, export this variable:
+
+`export GYPFLAGS="-Dv8_can_use_fpu_instructions=false -Dv8_use_mips_abi_hardfloat=false"`
+
 # Running tests
 
 To run all tests from test suites included in v8 repository (cctest, mjsunit) automatically after build use command:
