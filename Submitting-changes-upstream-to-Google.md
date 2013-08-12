@@ -207,6 +207,19 @@ It consists of the followings steps:
 
             git cl dcommit -c 'Firstname Lastname <name@email.com>'
 
+## Committing when the tree is closed.
+
+The official v8 buildbot page (http://build.chromium.org/p/client.v8/console) shows the tree status at the top of the page. Normally the tree is open for all committers. 
+
+Occasionally, around the times of trunk pushes, and/or cutting new release branches, the tree may be closed in order to stabilize things. When closed, the buildbot page has a large red banner that probably includes a message about the status of the tree closure.
+
+When the tree is closed, a `git cl dcommit` will fail with the message *Tree state is: closed*. We should not push new work at this time, even if LGTM'ed.
+
+However, it is generally fine (intended, even) to land critical fixes (compile fixes, crash fixes, correctness fixes) while the tree is closed. That definitely includes MIPS ports of changes that went in for other architectures earlier.
+
+You can easily land them by passing `--bypass-hooks` to `git cl dcommit`, which will make it bypass presubmit checks. Please always run `git cl dcommit` without any flags first; and if the tree being closed is the only reported error, then run it again as `git cl dcommit --bypass-hooks`.
+
+
 ## Merging commits to stable branches
 
 TODO
