@@ -104,6 +104,33 @@ h3. Built-in shifting.
 *     __ orr(r0, r0, Operand(r1, LSL, r2));  // left-shift r1 by r2 bits, and or into r0 (mips needs 2 instr)
 *     __ mov(r2, Operand(r3, LSR, r0));    // Mips: srlv(a2, a3, a0);
 
+h3. MIPS code sizes are bigger than on other architectures.
+
+Because of this fact on MIPS we need a bigger memory block for code stubs allocated from the heap of v8. This problem came up with r17104 and was fixed in r17108. The PagedSpace::SizeOfFirstPage() function (implemented in src/spaces.cc) gives the size of the memory block allocated for the code stub from the heap:
+<pre>
+<code>
+…
+    case CODE_SPACE:
+      if (heap()->isolate()->code_range()->exists()) {
+        // When code range exists, code pages are allocated in a special way
+        // (from the reserved code range). That part of the code is not yet
+        // upgraded to handle small pages.
+        size = AreaSize();
+      } else {
+#if V8_TARGET_ARCH_MIPS
+        // On MIPS, code stubs seem to be quite a bit larger.
+        // TODO(olivf/MIPS folks): Can we do anything about this? Does it
+        // indicate the presence of a bug?
+        size = 464 * KB;
+#else
+        size = 416 * KB;
+#endif
+      }
+      break;
+…
+</code>
+</pre>
+
 h2. Mips macro-assembler convention
 
 Mips assembler instructions start with lower case, like *addu(v0, a0, t0);*
