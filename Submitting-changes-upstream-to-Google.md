@@ -186,7 +186,7 @@ It consists of the followings steps:
 
             git cl patch <CL issue ID>
 
-  * Commit this branch as usual
+  * Commit this branch as usual<br>
 _This step will very likely fail with an "Authorization failure" since we have no rights to close a ticket, which is owned by someone else. Despite this failure, the patch will be successfully landed in the SVN repository._
 
             git cl dcommit
