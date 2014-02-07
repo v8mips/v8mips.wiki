@@ -174,7 +174,6 @@ This fetches revisions from the SVN parent of gbl and rebases the gbl branch aga
         git cl dcommit
 
 * Committing a CL, which is owned by someone else<br>
-_Please note, that the following procedure is based on "empirical research", because I didn't find any documentation about this procedure (actually, I didn't make an effort to search documentation, because this procedure worked well for me). However, the last step (dcommit) failed with "Authorization failure" at the end (after successful SVN commit), when the script tried to close the issue in Reitveld, because I don't have rights to close a CL which is owned by someone else._ <br>
 It consists of the followings steps:
 
   * Create a new gsub- branch
@@ -188,6 +187,7 @@ It consists of the followings steps:
             git cl patch <CL issue ID>
 
   * Commit this branch as usual
+_This step will very likely fail with an "Authorization failure" since we have no rights to close a ticket, which is owned by someone else. Despite this failure, the patch will be successfully landed in the SVN repository._
 
             git cl dcommit
 
