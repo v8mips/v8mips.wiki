@@ -183,21 +183,9 @@ It consists of the followings steps:
             git svn rebase
             git checkout -b gsub-YYYY.MM.DD-someonespatch gbl --track
         
-  * Add the patch to the gsub- branch<br>
-      If this patch is available in a git repository, then the easiest way is to cherry-pick this commit.
+  * Apply the patch to the gsub- branch<br>
 
-            git cherry-pick <commitid>
-
-      Otherwise, download the patch from the CL, then apply this patch against the gsub- branch
-
-            git apply <downloaded patch file>
-            git add -u  # Add all files to the index, new files must be added explicitly
-            git commit  # The CL's message will be fine as a commit msg
-
-  * Set the reitveild issue ID of this branch<br>
-      This step will connect your new gsub- branch to the existing reitveld issue
-
-            git cl issue <CL issue ID>
+            git cl patch <CL issue ID>
 
   * Commit this branch as usual
 
