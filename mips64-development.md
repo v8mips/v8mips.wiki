@@ -7,9 +7,9 @@ We currently fail a lot of tests, and at the moment, a lot of those are pointer 
      tools/run-tests.py -j8 --arch=mipsel64 --mode=release --extra-flags="--no-sim-dbg-addr" --timeout=240 --verbose --time --no-presubmit --report mjsunit
 
 
-     tools/run-tests.py -j8 --arch=mipsel64 --mode=debug --extra-flags="--no-sim-dbg-addr" --timeout=240 --verbose --time --no-presubmit --report mjsunit 2>&1 | tee 0210-mjsd.log
-     tools/run-tests.py -j8 --arch=mipsel64 --mode=debug --extra-flags="--no-sim-dbg-addr" --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1 | tee 0210-ccd.log
+     tools/run-tests.py -j8 --arch=mipsel64 --mode=debug --extra-flags="--no-sim-dbg-addr" --timeout=60 --verbose --time --no-presubmit --report mjsunit 2>&1 | tee 0210-mjsd.log
+     tools/run-tests.py -j8 --arch=mipsel64 --mode=debug --extra-flags="--no-sim-dbg-addr" --timeout=60 --verbose --time --no-presubmit --report cctest 2>&1 | tee 0210-ccd.log
 
 Here are just the assembler tests which we should run frequently, to ensure the simulator is working right.
 
-     tools/run-tests.py -j8 --arch=mipsel64 --mode=debug --extra-flags="--no-sim-dbg-addr" --timeout=240 --verbose --time --no-presubmit --report cctest/test-assembler-mips
+     tools/run-tests.py -j8 --arch=mipsel64 --mode=debug --extra-flags="--no-sim-dbg-addr" --timeout=60 --verbose --time --no-presubmit --report cctest/test-assembler-mips
