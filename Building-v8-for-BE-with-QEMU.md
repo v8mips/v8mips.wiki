@@ -1,5 +1,4 @@
- This approach uses qemu user mode for cross-compilation and testing v8 for big-endian
-target on little endian host.
+ **This approach uses qemu user mode for cross-compilation and testing v8 for big-endian target on little endian host.**
 
 ### To use qemu for cross-compilation which includes snapshot creation on LE host:
 
