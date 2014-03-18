@@ -18,6 +18,8 @@ The following links are v8mips specific:
 
 * [[Building v8 for mips with GYP]]
 
+* [[Building v8 for BE with QEMU]]
+
 * [[MIPS instruction set and v8]]
 
 * [[Intro to v8mips code generation]]
