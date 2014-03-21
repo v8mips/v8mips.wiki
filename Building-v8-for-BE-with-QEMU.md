@@ -33,11 +33,31 @@ work.
 
 **4. Set path to target libaries and dynamic linker:**
 
-      export QEMU_LD_PREFIX="path_to_cross_toolchain/mips-linux-gnu/libc/"
+    export QEMU_LD_PREFIX="path_to_cross_toolchain/mips-linux-gnu/libc/"
 
 **5. Set up cross-compilation environment**
 
-      export CC,CXX,AR,RANLIB,LINK varibles for cross-compilation
+    export CC,CXX,AR,RANLIB,LINK variables for cross-compilation
+
+Here is the full setup, edit lines 3 & 4 for your toolchain & qemu path:
+
+    # source this to your shell
+    # Set paths to external toolchain & qemu
+    export QEMU_PATH=/home/paul/v8/qemu
+    export TOOLCHAIN_PATH=/home/paul/toolchains/mips-2013.11
+    
+    # Set up cross-compilation for v8
+    PREFIX=$TOOLCHAIN_PATH/bin/mips-linux-gnu-
+    export CC=${PREFIX}gcc
+    export CXX=${PREFIX}g++
+    export AR=${PREFIX}ar
+    export RANLIB=${PREFIX}ranlib
+    export LINK=$CXX
+    
+    # Add qemu to the path
+    export PATH=$QEMU_PATH/mips-linux-user:$PATH
+    # Let qemu find C library
+    export QEMU_LD_PREFIX=$TOOLCHAIN_PATH/mips-linux-gnu/libc/
 
 **6. Buld v8 for mips:**
 
