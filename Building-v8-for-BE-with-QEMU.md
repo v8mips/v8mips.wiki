@@ -51,7 +51,7 @@ is disabled.
 
 For example:
 
-    tools/run-tests.py --arch=mips --mode=release  --timeout=480 --verbose
+    tools/run-tests.py --arch=mips --mode=release  --timeout=480 --verbose \
        --time --no-presubmit --no-i18n --report cctest -j8 --qemu | tee cctest.log
 
 Running tests under qemu is supported for other architectures than mips.
