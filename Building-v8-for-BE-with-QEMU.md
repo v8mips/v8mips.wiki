@@ -9,9 +9,10 @@
    Get the source:
 
      git clone -b stable-1.6 git://git.qemu-project.org/qemu.git
+     cd qemu
      git submodule update --init dtc
 
-     cd qemu && ./configure
+     ./configure
      make -j8
 
 **2. Put the 'qemu-mips' from the mips-linux-user directory in PATH.**
