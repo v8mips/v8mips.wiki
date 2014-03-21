@@ -2,7 +2,15 @@
 
 ### To use qemu for cross-compilation which includes snapshot creation on LE host:
 
-**1. Build qemu from source from current trunk.**
+**1. Get MIPS cross-compilation toolchain.**
+
+Suggest using Mentor/Code-Sourcery 4.8.1 for mips.
+
+    wget https://sourcery.mentor.com/GNUToolchain/package12215/public/mips-linux-gnu/mips-2013.11-36-mips-linux-gnu-i686-pc-linux-gnu.tar.bz2
+    tar xf mips-2013.11-36-mips-linux-gnu-i686-pc-linux-gnu.tar.bz2
+
+
+**2. Build qemu from source from current trunk.**
 
    If you have already built the qemu skip this step.
 
@@ -15,7 +23,7 @@
      ./configure
      make -j8
 
-**2. Put the 'qemu-mips' from the mips-linux-user directory in PATH.**
+**3. Put the 'qemu-mips' from the mips-linux-user directory in PATH.**
 
 It is important to use  built version from official repo, because other installed
 version on host system do not have required patches for MIPS and probably will not
@@ -23,15 +31,15 @@ work.
 
     export PATH=`pwd`\mips-linux-user:$PATH
 
-**3. Set path to target libaries and dynamic linker:**
+**4. Set path to target libaries and dynamic linker:**
 
       export QEMU_LD_PREFIX="path_to_cross_toolchain/mips-linux-gnu/libc/"
 
-**4. Set up cross-compilation environment**
+**5. Set up cross-compilation environment**
 
       export CC,CXX,AR,RANLIB,LINK varibles for cross-compilation
 
-**5. Buld v8 for mips:**
+**6. Buld v8 for mips:**
 
       make mips.release i18nsupport=off -j8
 
