@@ -13,9 +13,9 @@
 # Prerequisite tools
 
 -   Download and install the [Mentor](https://sourcery.mentor.com/GNUToolchain/subscription3130?lite=MIPS) version 2012.09-99 lite
-    release of the GCC MIPS cross compiler tool chain.
+    release of the GCC MIPS cross compiler tool chain. Here is a direct link to the Linux 4.8.1 tarball [mips-2013.11-36-mips-linux-gnu-i686-pc-linux-gnu.tar.bz2](https://sourcery.mentor.com/GNUToolchain/package12215/public/mips-linux-gnu/mips-2013.11-36-mips-linux-gnu-i686-pc-linux-gnu.tar.bz2)
 
--   Download the `GPL.ER-e200` file from [Ubiquity](http://www.ubnt.com/download#EdgeRouter:Pro).  **Note**: this
+-   Download the `GPL.ER-e200` file from [Ubiquiti](http://www.ubnt.com/download#EdgeRouter:Pro).  **Note**: this
     was tested with version 1.4.1,
     `GPL.ER-e200.v1.4.1.4648311.tbz2`.
 
@@ -77,7 +77,7 @@ turned off.  Here's the process to get a working kernel:
             ln=""
         done
 
-5.  The kernel sources from Ubiquity come with a kernel
+5.  The kernel sources from Ubiquiti come with a kernel
     `.config` file.  The kernel won't build unless this is
     removed.
     
