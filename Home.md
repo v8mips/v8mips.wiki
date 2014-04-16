@@ -20,6 +20,8 @@ The following links are v8mips specific:
 
 * [[Building v8 for BE with QEMU]]
 
+* [[Setting up the Ubiquity Edge Router Pro board for V8 testing]]
+
 * [[MIPS instruction set and v8]]
 
 * [[Intro to v8mips code generation]]
