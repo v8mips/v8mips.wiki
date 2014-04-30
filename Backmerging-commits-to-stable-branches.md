@@ -171,7 +171,7 @@
 
 * Example: If the last step was 8 and the merge CL was successfully uploaded, but the script was interrupted (by and ssh hangup for example) while you were waiting for an LGTM, you can restart the script at the next step:
 
-        tools/push-to-trunk/merge_to_branch.py **-s 9** --branch trunk 21024
+        tools/push-to-trunk/merge_to_branch.py -s 9 --branch trunk 21024
 
 <h3 name="sec-6">Resolve conflicts</h3>
 
