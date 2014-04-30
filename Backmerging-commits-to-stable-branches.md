@@ -26,6 +26,8 @@
 
         git svn clone --stdlayout --branches=branches/experimental --branches=branches --prefix=svn/ --username=YOUR_ACCOUNT@chromium.org https://v8.googlecode.com/svn v8.git
 
+    You can check your username at: https://code.google.com/p/v8/source/checkout
+
     If the process fails, just restart the fetching:
         
         git svn fetch
