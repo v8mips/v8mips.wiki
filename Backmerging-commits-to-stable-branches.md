@@ -13,6 +13,9 @@
 </div>
 </div>
 
+***
+
+
 <h3 name="sec-1">Prepare a git-svn repository</h3>
 
 1.  Make sure you have git and git-svn installed.
