@@ -33,6 +33,11 @@ Here my my "64-env.sh" file that I source to my shell before building:
     export LDSO_PATH=${TCPATH}/mips-linux-gnu/libc/el/lib64/ld.so.1
     export LD_R_PATH=${TCPATH}/mips-linux-gnu/libc/el/lib64:${TCPATH}/mips-linux-gnu/libc/el/usr/lib64
 
+### Cavium board kernel issue.
+
+The Cavium board I tried does not have FPU, and the kernel was not new enough to have the mthc1/mfhc1 patch applied to the FPU emulator. (TODO: link to the git commit of that patch). 
+
+The patch should be back-ported to a Cavium kernel. 
 
 ### Run tests suites faster.
 
