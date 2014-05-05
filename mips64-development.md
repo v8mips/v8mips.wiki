@@ -41,7 +41,7 @@ The patch should be back-ported to a Cavium kernel.
 
 ### Run tests suites faster.
 
-We don't fail many tests now, I will revert this change soon ....
+Update 04-May: We don't fail many tests now, I will revert this change soon ....
 
 We currently fail a lot of tests, and at the moment, a lot of those are pointer alignment errors. The simulator drops into the internal debugger in this case, which is nice during development, but causes the test runner to time out on these tests. It is very slow. I added a new flag which defaults true, but we can set false when running the test runner, to make these tests just fail fast and exit:
 
