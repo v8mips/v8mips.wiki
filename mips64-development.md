@@ -39,6 +39,26 @@ The Cavium board I tried does not have FPU, and the kernel was not new enough to
 
 The patch should be back-ported to a Cavium kernel. 
 
+### GDB
+
+The boards I have do not have proper 64-bit library or utility support, and that means no native 64-bit gdb. 
+
+I am using GDB server running on the target, and cross-gdb running on the build machine.
+
+On target I have a script 'gdbs.sh' to start the binary of gdbserver that is in the toolchain libs, also using the ld.so from the toolchain libs. This has direct hard-coded paths (and this path is NFS mounted on the target). This specs port 4567 for gdb remote protocol.
+
+    # Start up the Mentor gdbserver, via the correct dynamic linker, to debug v8 (debug version)
+    /mips/arch/overflow/codesourcery/mips-linux-gnu/lite/release/2013.11-36/Linux/mips-linux-gnu/libc/el/lib64/ld.so.1 /mips/arch/overflow/codesourcery/mips-linux-gnu/lite/release/2013.11-36/Linux/mips-linux-gnu/libc/el/usr/lib64/bin/gdbserver localhost:4567 ./out/mipsel64.debug/d8 $*
+
+Pass command line options on the 'gsbs.sh' command line
+
+    $ ./gdbs.sh --test --nobreak-on-abort --nodead-code-elimination --nofold-constants /pl/abi-m64/test/mjsunit/mjsunit.js /pl/abi-m64/test/mjsunit/regexp-indexof.js
+
+On the build host:  (`target` is a IP alias for your target board)
+
+    $ $GDB ./out/mipsel64.release/d8
+    (gdb) target remote target:4567
+
 ### Run tests suites faster.
 
 Update 04-May: We don't fail many tests now, I will revert this change soon ....
