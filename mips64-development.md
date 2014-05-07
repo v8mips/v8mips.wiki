@@ -59,6 +59,19 @@ On the build host:  (`target` is a IP alias for your target board)
     $ $GDB ./out/mipsel64.release/d8
     (gdb) target remote target:4567
 
+### Simulator tracing.
+
+If you've run simulator with `--trace-sim` flag, you will see that register writes and memory reads/writes are traced also. I find this hugely useful.
+
+The instruction count is printed in parenthesis after memory accesses. This is useful if you want to re-run with the `--stop-sim-at=<instruction_number>`, to drop into the debugger.
+
+Also, since it takes 300,000 instructions or so just to get up to the shell, and possibly millions of more instructions to get to something interesting, I have added another option: `--start-sim-at=<instruction_number>`. This will only start tracing _after_ the specified number of instructions have executed. It avoids printing junk you don't need to see.
+
+Also, you might take a look at the arm64 simulator, and its tracing options. The output is colorized and beautiful! I have _not_ explored all the options yet. However, my first impression is that I do not like the multiple-lines per instruction on output. I prefer our output where it is all same-line, for information density on the display. (But it sure does not look as nice :)
+
+I believe that they have advanced tracing enable/disable instructions that you can embed in the code, and they may have other options that I'm unaware of. Certainly, those guys have done a great job! If you see a feature that would be really useful for our sim, let me know, or just implement it!
+
+
 ### Run tests suites faster.
 
 Update 04-May: We don't fail many tests now, I will revert this change soon ....
