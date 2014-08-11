@@ -207,6 +207,11 @@ However, it is generally fine (intended, even) to land critical fixes (compile f
 
 You can easily land them by passing `--bypass-hooks` to `git cl dcommit`, which will make it bypass presubmit checks. Please always run `git cl dcommit` without any flags first; and if the tree being closed is the only reported error, then run it again as `git cl dcommit --bypass-hooks`.
 
+## Relanding a reverted commit
+
+If your change causes regressions for MIPS or for other ports, it may be reverted by Google, or you may revert it yourself.
+
+When resubmitting (under a new CL), best practice is to upload the original code as patch set 1, and then add your changes to patch set 2, so reviewers can easily see what changed.
 
 ## Merging commits to stable branches
 
