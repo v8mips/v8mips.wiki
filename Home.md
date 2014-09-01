@@ -22,6 +22,8 @@ The following links are v8mips specific:
 
 * [[Setup Ubiquiti er8pro board for V8 testing]]
 
+* [[Running tests with qemu user mode for r6]]
+
 * [[MIPS instruction set and v8]]
 
 * [[Intro to v8mips code generation]]
