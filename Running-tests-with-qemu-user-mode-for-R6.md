@@ -21,7 +21,7 @@
 
     Note: The first line below is needed because automatic target arch detection may not work as toolchain may not return correct target string. 
 
-      export GYP_FLAGS="-Dtarget_arch=mips64el"
+      export GYPFLAGS="-Dtarget_arch=mips64el"
       make dependencies
       make mips64el.release -j8
     
