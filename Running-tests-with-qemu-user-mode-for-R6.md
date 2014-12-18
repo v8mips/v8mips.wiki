@@ -21,7 +21,7 @@
 
     Note: The first line below is needed because automatic target arch detection may not work as toolchain may not return correct target string. 
 
-      export GYPFLAGS="-Dtarget_arch=mips64el"
+      export GYPFLAGS="-Dtarget_arch=mips64el -Dmips_arch_variant=r6"
       make dependencies
       make mips64el.release -j8
     
