@@ -8,7 +8,7 @@ Use `mips64r6-PRIP1` branch from https://github.com/prplfoundation/qemu/tree/mip
 ### 2. Put the newly built qemu-mips64el in PATH.
 ### 3. Cross-compile v8 for target with toolchain which has support for revision 6.
 
-  You can use Codescape 4.9.2 `mips-imv` compiler available here: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-5/
+  You can use Codescape 4.9.2 `mips-img` compiler available here: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-5/
   Set env. variables:
 
      CCPATH=/path/to/install-mips-img-linux-gnu/bin
