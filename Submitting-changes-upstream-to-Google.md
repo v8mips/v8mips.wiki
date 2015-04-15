@@ -1,11 +1,10 @@
 How to submit code to v8 project at Google.
 
-V8 for mips uses Git for revision control, while google uses Subversion with Reitveld code review tool. Fortunately, there is really nice git support for uploading changes to Reitveld.
-
+95% of the MIPS work is now done directly in the upstream repo at Google. See https://code.google.com/p/v8-wiki/wiki/UsingGit
 
 ## Quick Summary
 
-* Create a git branch from google repo `bleeding_edge`, add your change.
+* Create a git branch from google repo `master`, add your change.
 * Upload your change using `git cl upload`
 * Email it to reviewers, via the Reitveld web page.
 * Respond to code-reviews by re-uploading and commenting, as needed.
@@ -14,7 +13,8 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 ### Prerequisites
 
 * Install the depot tools, and make sure it is in your path. Use the non-committers URL from this page <http://dev.chromium.org/developers/how-tos/install-depot-tools>
-* Get a Google ID (gmail account). I use an account dedicated to v8, but that's not important.
+* Use `fetch` tool get get v8 repo, per: https://code.google.com/p/v8-wiki/wiki/UsingGit
+* Get a Google ID (gmail account). MIPS internal team members must use @imgtec.com account. Connect that account to a Google ID using this page: https://accounts.google.com/SignUpWithoutGmail?hl=en
 * Using this account, join the v8-dev list <http://groups.google.com/group/v8-dev?pli=1>. You need to join this list, so that mails sent by Reitveld (in your name) to this list do not get spam-filtered.
 * Run this from your git checkout and answer some questions:
 
@@ -25,39 +25,32 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 ### Submission steps
 
-* Start with a single tested commit, from our repo, that you want to upload to google v8 team for review and inclusion.
+* Start with a single tested commit, from your repo, that you want to upload to google v8 team for review and inclusion.
 
-* You need a local branch (called `gbl` in this example) which is is based on the `bleeding_edge` branch of the official v8 mirror at github: `https://github.com/v8/v8`. I do this:
+* You need a local branch (called `master` in this example) which is is based on the `master` branch of the official v8 repo. 
 
-        git remote add google https://github.com/v8/v8.git
-        git fetch google
-        git checkout -b gbl google/bleeding_edge
+* You must keep your local branch up to date with the google v8 repo by doing `git pull` (or the equivalent git fetch and git merge operations) on some periodic basis, like each day.
 
-> Even though we keep a branch in this repo called 'gbl' you *must not* use this for your tracking branch (below). The `git-cl` command may be confused by using our repo as the basis of your commit. You must use the github/google official v8 mirror repo.
+* Create a new branch based on master. I do this:
 
-> You must keep your local `gbl` branch up to date with the github/google v8 repo by doing `git pull` (or the equivalent git fetch and git merge operations) on some periodic basis, like each day.
+        git checkout master
+        git pull
+        git checkout -b g012-some-meaningful-name
 
-* Create a new branch based on gbl, which also tracks gbl. I do this:
-
-        git checkout gbl  
-        git checkout -b gsub-94-compile-array-push  gbl --track
-
-* Cherry-pick your commit to the new branch. Possibly edit the commit message with `git commit --amend`
+* Edit your code, to create your patch (you can cherry-pick your commit to the new branch if it exists somewhere else). Possibly edit the commit message with `git commit --amend`. Note that we have a format for MIPS commits, which almost always start with `MIPS:` or `MIPS64:`. Look at existing MIPS commits for examples, and see section below.
 
 * Run presubmit.py
 
-* Test as appropriate.
+* Test as appropriate. Example: `make mipsel.release.quickcheck`
 
-* Run these commands to create a change-list in Reitveld:
+* Run this command to create a change-list in Reitveld:
 
-        git cl config http://v8.googlecode.com/svn  
-        git cl baseurl https://v8.googlecode.com/svn/branches/bleeding_edge (this can be skipped if you have properly configured and fetched git-svn for v8)
         git cl upload
 
 * Review the commit in the web tool, using the URL that is proved by 'git cl upload'.
-    Example: Issue created. URL: http://codereview.chromium.org/7934003
+    Example: Issue created. URL: https://codereview.chromium.org/1085693003/
 
-* Publish+Email Comments on the web page.
+* Publish+Email Comments on the web page. Note that there are cases where you might choose _not_ to publish, and just share the link.
 
 
 
@@ -70,16 +63,18 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 
 ### Choosing reviewers
-* If porting a change from google, submit your port  to the author of the original change for review.
-* If doing a MIPS only commit, submit to the v8 tech-lead, danno@...
+* Many of the MIPS team have reviewer privilege and can approve changes that are entirely in the MIPS directories. You should always include the MIPS reviewers on your port.
+* If your CL has any changes outside the MIPS dirs, we must get review and approval from a Google v8 team member.
+* If porting a change from google, cc your port to the author of the original change for review.
+* If doing a MIPS only commit, cc to the v8 tech-lead, danno@...
 * As you learn the team, you may add other reviewers, if you know that you are doing something in an area they are familar with.
 * I will circulate a partial list of reviewer names by email (don't want to post them here for scrapers),
 
 
 ### What happens next
 * Email should be sent to the reviewer(s) and to the v8-dev list. Verify that it makes it to the list. (Usually it is instant, but once it took more than 10 minutes.)
-* Usually a google reviewer will respond to your change with a code-review the next day. If they are busy, it may take a couple days.
-* If you are lucky, they will say LGTM, and land your change.
+* Usually a MIPS or Google reviewer will respond to your change with a code-review the next day. If they are busy, it may take a couple days.
+* If you are lucky, they will say LGTM. Then you can land your change by clicking the 'commit' checkbox on the Reitveld page.
 * Otherwise they will make one or more comments to your code. You can navigate them on the in the wiki page with N & P.
 * You MUST respond to every comment. You may change code based on the comment, or you may just provide an explanation to a question or some other response. But every comment needs a response. There is a shortcut 'Done' button, if you just want to ack that you made the requested change.
 * To change the code, you must edit locally, using the *same* git branch where you originally uploaded the change. (It follows that you must keep the submission git branches around at least until the review is finished and code is landed)
@@ -88,20 +83,25 @@ V8 for mips uses Git for revision control, while google uses Subversion with Rei
 
 
 ### Some random notes
-* It is by far best if your single change, built on top of current gbl, builds and runs all tests. Sometimes that is not possible. If you know it will not build, or know it fails certain tests, it's nice to include that info in the 'message' that goes with the Reitveld issue.
-* In the time that it take to complete the review & updates, google's bleeding_edge (gbl) will have changed. Your change may no longer apply cleanly. I do `git rebase gbl` in this case. Very possible that you will have to then fix the code where there are conflicts. When the conflicts are fixed, and committed, you can do another `git cl upload`.
+* It is by far best if your single change, built on top of current master, builds and runs all tests. Sometimes that is not possible. If you know it will not build, or know it fails certain tests, it's nice to include that info in the 'message' that goes with the Reitveld issue.
+* If your CL affects ANY non-MIPS code, then you must test the other arch's as well.
+* Many changes can be effectively tested only using the simulator on your development workstation. But some changes should be tested on hardware also. Anything performance related should be tested on hardware before submission.
+* In the time that it take to complete the review & updates, google's master branch will have changed. Your change may no longer apply cleanly. Do `git rebase master` in this case. Very possible that you will have to then fix the code where there are conflicts. When the conflicts are fixed, and committed, you can do another `git cl upload`.
 
 ### MIPS port commit message naming convention
 
     MIPS: <first line of the original commit msg (aka. title)>
         
-    Port r<original commit svn rev. id> (<original commit git id>)
+    Port 5d2de78a771b8ff1ac59fbdf634bffd01709b554 (<original commit git id>)
 
     Original commit message:
     <remaining lines of the original commit msg>
 
 
+
 ## Setting up GIT repository for V8 project members
+
+### I believe all info below this line is obsolete now that v8 transitioned to a pure git workflow. It needs to be updated or removed.
 
 ### Prerequisites
 
