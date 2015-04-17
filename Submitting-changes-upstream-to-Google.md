@@ -88,7 +88,17 @@ How to submit code to v8 project at Google.
 * Many changes can be effectively tested only using the simulator on your development workstation. But some changes should be tested on hardware also. Anything performance related should be tested on hardware before submission.
 * In the time that it take to complete the review & updates, google's master branch will have changed. Your change may no longer apply cleanly. Do `git rebase master` in this case. Very possible that you will have to then fix the code where there are conflicts. When the conflicts are fixed, and committed, you can do another `git cl upload`.
 
-### MIPS port commit message naming convention
+### MIPS commit message naming convention
+
+If the change is is for mips32 only, or mips32 and mips64, the commit message should start with `MIPS: `. A mips64 specific change should start with `MIPS64: `
+
+If this is a 'port' of another arch's change to MIPS, then you should include the `Port 64ced87...` line as in the example below. Include the full git hash.
+
+If this fixes a specific test failure, then there should be a `TEST= ...` line.
+
+If this relates to a bug from the Google v8 bug tracker (https://code.google.com/p/v8/issues/list), you should add a `BUG=v8:1234` line. (Note that numbers without the "v8:" prefix are for Chromium bugs (https://code.google.com/p/chromium/issues/list)
+
+Example of a porting CL message:
 
     MIPS: <first line of the original commit msg (aka. title)>
         
