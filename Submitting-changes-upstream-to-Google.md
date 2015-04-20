@@ -8,6 +8,7 @@ How to submit code to v8 project at Google.
 * Upload your change using `git cl upload`
 * Email it to reviewers, via the Reitveld web page.
 * Respond to code-reviews by re-uploading and commenting, as needed.
+* After `lgtm` from approved reviewer, click the `commit` checkbox on the Reitveld web page.
 
 
 ### Prerequisites
