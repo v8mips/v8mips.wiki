@@ -2,7 +2,7 @@
 Use `mips64r6-PRIP1` branch from https://github.com/prplfoundation/qemu/tree/mips64r6-PRIP1
 
     git clone git@github.com:prplfoundation/qemu.git
-    git checkout -b mips64r6-PRIP1 origin/mips64r6-PRIP1
+    git checkout -b i6400-mips64r6-PRIP4 origin/i6400-mips64r6-PRIP4
     ./configure --target-list=mips64el-linux-user
     make
 ### 2. Put the newly built qemu-mips64el in PATH.
@@ -11,23 +11,33 @@ Use `mips64r6-PRIP1` branch from https://github.com/prplfoundation/qemu/tree/mip
   You can use Codescape 4.9.2 `mips-img` compiler available here: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-5/
   Set env. variables:
 
-     CCPATH=/path/to/install-mips-img-linux-gnu/bin
-     export CC=$CCPATH/mips-img-linux-gnu-gcc
-     export CXX=$CCPATH/mips-img-linux-gnu-g++
-     export AR=$CCPATH/mips-img-linux-gnu-ar
-     export RANLIB=$CCPATH/mips-img-linux-gnu-ranlib
-     export LINK=$CXX
-     export GDB=$CCPATH/mips-img-linux-gnu-gdb
+    export TCPATH=/mips/proj/build-compiler/Codescape-SDK/CentOS/x86_64/IMG/Linux-gnu/2015.01-5
+    export PREFIX=${TCPATH}/bin/mips-img-linux-gnu-
 
-    export LDSO_PATH=/path/to/install-mips-img-linux-gnu/sysroot/mips64r6/64/el/usr/lib/ld-linux-mipsn8.so.1
-    export LD_R_PATH=/path/to/install-mips-img-linux-gnu/sysroot/mips64r6/64/el/usr/lib:/path/to/install-mips-img-linux-gnu/mips-img-linux-gnu/lib/mips64r6/64/el/
+    export CC=${PREFIX}gcc
+    export CXX=${PREFIX}g++
+    export AR=${PREFIX}ar
+    export RANLIB=${PREFIX}ranlib
+    export LINK=$CXX
 
+    # extras for convenience.
+    export OBJD=${PREFIX}objdump
+    export GDB=${PREFIX}gdb
+
+    # Special env flags for mips64 toolchain ldso and ld-library-path
+    export LDSO_PATH=${TCPATH}/sysroot/mips64r6/64/el/usr/lib/ld-2.20.so
+    export LD_R_PATH=${TCPATH}/sysroot/mips64r6/64/el/usr/lib:${TCPATH}/mips-img-linux-gnu/lib/mips64r6/64/el
+
+  Get v8 source following these instructions, you must use `depot_tools`, and the `fetch` command
+
+    http://dev.chromium.org/developers/how-tos/install-depot-tools
+    https://code.google.com/p/v8-wiki/wiki/UsingGit
+  
   Build the v8:
 
     Note: The first line below is needed because automatic target arch detection may not work as toolchain may not return correct target string. 
 
       export GYPFLAGS="-Dtarget_arch=mips64el -Dmips_arch_variant=r6"
-      make dependencies
       make mips64el.release -j8
     
 ### 4. Run the tools/run-tests.py script with appropriate command prefix flag:
