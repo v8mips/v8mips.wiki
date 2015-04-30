@@ -1,5 +1,5 @@
 ### 1. Build qemu user mode for mipsel or mips64el target.
-Use `mips64r6-PRIP1` branch from https://github.com/prplfoundation/qemu/tree/mips64r6-PRIP1
+Use `i6400-mips64r6-PRIP4` branch from https://github.com/prplfoundation/qemu/tree/i6400-mips64r6-PRIP4
 
     git clone git@github.com:prplfoundation/qemu.git
     git checkout -b i6400-mips64r6-PRIP4 origin/i6400-mips64r6-PRIP4
