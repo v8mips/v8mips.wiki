@@ -8,10 +8,15 @@ Use `i6400-mips64r6-PRIP4` branch from https://github.com/prplfoundation/qemu/tr
 ### 2. Put the newly built qemu-mips64el in PATH.
 ### 3. Cross-compile v8 for target with toolchain which has support for revision 6.
 
-  You can use Codescape 4.9.2 `mips-img` compiler available here: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-5/
+  You can use Codescape 4.9.2 `mips-img` compiler available for x86_64: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-5/Codescape.GNU.Tools.2015.01-5.for.MIPS.IMG.Linux.CentOS-5.x86_64.tar.gz
+
+When unarchived it has the top-level name `install-mips-img-linux-gnu`, you might wish to rename that to something more memorable.
+
+(other variations here: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-5/)
+
   Set env. variables:
 
-    export TCPATH=/mips/proj/build-compiler/Codescape-SDK/CentOS/x86_64/IMG/Linux-gnu/2015.01-5
+    export TCPATH=/path/to/install-mips-img-linux-gnu
     export PREFIX=${TCPATH}/bin/mips-img-linux-gnu-
 
     export CC=${PREFIX}gcc
