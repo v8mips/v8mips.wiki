@@ -48,7 +48,7 @@ When unarchived it has the top-level name `install-mips-img-linux-gnu`, you migh
 ### 4. Run the tools/run-tests.py script with appropriate command prefix flag:
   Command prefix flag is:
 
-      qemu-mips64el -R  2147483648  -cpu MIPS64R6-generic
+      qemu-mips64el -R  2147483648  -cpu I6400
 
   Note: -R flag is used to specify virtual address space size which is 2GB in given example.
  
