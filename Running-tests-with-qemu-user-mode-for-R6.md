@@ -38,6 +38,10 @@ When unarchived it has the top-level name `install-mips-img-linux-gnu`, you migh
     http://dev.chromium.org/developers/how-tos/install-depot-tools
     https://code.google.com/p/v8-wiki/wiki/UsingGit
   
+  Consider checking out a released branch (for stability):
+
+    git checkout -b 4.3 branch-heads/4.3
+
   Build the v8:
 
     Note: The first line below is needed because automatic target arch detection may not work as toolchain may not return correct target string. 
