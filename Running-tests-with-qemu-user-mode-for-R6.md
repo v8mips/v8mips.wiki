@@ -41,6 +41,7 @@ When unarchived it has the top-level name `install-mips-img-linux-gnu`, you migh
   Consider checking out a released branch (for stability):
 
     git checkout -b 4.3 branch-heads/4.3
+    gclient sync
 
   Build the v8:
 
