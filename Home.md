@@ -20,6 +20,8 @@ The following links are v8mips specific:
 
 * [[Building v8 for BE with QEMU]]
 
+* [[Cross compile V8 with Clang that comes with V8]]
+
 * [[Setup Ubiquiti er8pro board for V8 testing]]
 
 * [[Running tests with qemu user mode for r6]]
