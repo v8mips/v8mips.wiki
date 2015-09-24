@@ -1,4 +1,4 @@
- **This approach uses qemu user mode for cross-compilation and testing v8 for big-endian target on little endian host.**  Upstream no longer supports building or testing under QEMU.  This documents setting up binfmt misc to run MIPS big endian binaries on a X86 machine under QEMU. 
+ **This approach uses qemu user mode for cross-compilation and testing v8 for big-endian target on little endian host.**  Upstream no longer supports building or testing under QEMU.  This documents setting up binfmt misc to run MIPS big endian binaries on a X86 machine under QEMU.  Using binfmt misc avoids changing the upstream process for building and testing V8.
 
 ### To use qemu for cross-compilation which includes snapshot creation on LE host:
 
@@ -86,6 +86,4 @@ For example:
     tools/run-tests.py --arch=mips --mode=release  --timeout=480 --verbose \
        --time --no-presubmit --no-i18n --report cctest -j8 | tee cctest.log
 
-Running tests under qemu is supported for other architectures than mips.
-It is required to have appropriate qemu in path, and set up QEMU_LD_PREFIX
-environment variable.
+Running tests under qemu only works with binfmt misc setup.  The cross compiled MIPS binaries are detected by the kernel and run under QEMU using the script.
