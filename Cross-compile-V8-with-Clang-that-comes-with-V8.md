@@ -18,7 +18,7 @@
         tar xzf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.MTI.Linux.CentOS-5.x86_64.tar.gz
         tar xzf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.IMG.Linux.CentOS-5.x86_64.tar.gz
     
-    Codescape versions later than 2015.01 are **not** compatible
+    Codescape versions 2015.06 and later are **not** compatible
     with current versions of LLVM/Clang including the one that
     comes with V8.
 3.  Set the `TC_BASE` variable to the correct Codescape SDK
