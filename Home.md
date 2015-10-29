@@ -39,3 +39,7 @@ The following links are v8mips specific:
 * [[Running tests on Android]]
 
 * [[mips64-development]]
+
+Applications utilizing V8 engine:
+
+* [[Node.js with mips v8]]
