@@ -30,6 +30,11 @@ To build v8 for simulator with more specific build options, use command in v8 ro
 
 This command will build v8 for debug mode as shared library with snapshot feature turned to off. Snapshot feature is by default enabled in gyp configuration.
 
+Optionally, to build for a specific MIPS architecture version, supply the GYP flag mips_arch_variant such as:
+
+    export GYPFLAGS="-Dmips_arch_variant=r6"
+    make mips32.optdebug.-j40 V=1
+
 # Cross-compiling for a MIPS target
 
 To cross-compile, you must have an appropriate toolchain. We recommend Code Sourcery 4.4.1 or later.
