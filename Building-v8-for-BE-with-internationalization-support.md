@@ -27,8 +27,8 @@ make should fail when pkgdata looks for css3transform.res. This is a known bug.
 
 **4. Copy generated BE data files to appropriate locations.**
 
-    cp out/tmp/icudt[5-9][0-9]l.dat "${CHROME_ICU_TREE_TOP}/source/data/in/icudtl.dat"
-    cp out/tmp/icudt[5-9][0-9]l_dat.S "${CHROME_ICU_TREE_TOP}/linux/icudtl_dat.S"
+    cp out/tmp/icudt[5-9][0-9]b.dat "${CHROME_ICU_TREE_TOP}/source/data/in/icudtb.dat"
+    cp out/tmp/icudt[5-9][0-9]b_dat.S "${CHROME_ICU_TREE_TOP}/linux/icudtb_dat.S"
 
 ### To build v8 for BE with internationalization support:
 
@@ -88,3 +88,13 @@ Now we have BE data files but we need to make modifications so the compiler can 
              {
 
 It is now possible to build v8 with internationalization support for mips big-endian by omitting i18nsupport=off from the make command.
+
+### Pre-built binaries:
+
+Pre-built BE icu data files are available here:
+
+icudtb.dat
+https://www.dropbox.com/s/lcgt9k0mwmzup3d/icudtb.dat?dl=0
+
+icudtb_dat.S
+https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
