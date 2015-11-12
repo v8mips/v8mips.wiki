@@ -6,9 +6,7 @@ Pre-built BE icu data files are available here:
 
 icudtb.dat, to be placed in third_party/icu/source/data/in directory: https://www.dropbox.com/s/lcgt9k0mwmzup3d/icudtb.dat?dl=0
 
-icudtb_dat.S, to be placed in third_party/icu/linux directory:
-
-https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
+icudtb_dat.S, to be placed in third_party/icu/linux directory: https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
 
 These are generated from chromium sources, revision 94e4b77. 
 
