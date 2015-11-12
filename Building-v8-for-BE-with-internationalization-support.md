@@ -1,10 +1,24 @@
-To build v8 for mips big-endian with internationalization support, we first need to build BE data files missing from ICU project imported from chromium source tree. ICU is located in third_party/icu directory. To build missing data we will use a big-endian mips board. 
+For internationalization support, v8 uses a third party project, ICU (http://site.icu-project.org/). Within v8 it is located in third_party/icu directory. It is imported from chromium source tree (https://chromium.googlesource.com/chromium/deps/icu), which has several changes and patches applied, and also contains pre-built data/package files, icudtl.dat and icudtl_dat.S. These files are little-endian and currently v8 can be built with internationalization support only for LE targets. To build v8 with intl support for big-endian targets, we need to have BE icu data files, icudtb.dat and icutdb_dat.S. These can be downloaded on this page, or built on a BE board/machine or BE system mode qemu. 
+
+### Pre-built binaries:
+
+Pre-built BE icu data files are available here:
+
+icudtb.dat, to be placed in third_party/icu/source/data/in directory: https://www.dropbox.com/s/lcgt9k0mwmzup3d/icudtb.dat?dl=0
+
+icudtb_dat.S, to be placed in third_party/icu/linux directory:
+
+https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
+
+These are generated from chromium sources, revision 94e4b77. 
 
 ### To build missing BE data files:
 
+We need a big-endian board or BE system mode qemu emulation. We can mount v8 from our machine we will later use to build v8, or just get the sources from https://chromium.googlesource.com/chromium/deps/icu. Clang or GNU C++ compiler and make version at least 3.80 are required. 
+
 **1. SSH to your mips BE board and mount v8.**
 
-**2. Create build directory for icu.**
+**2. Create build directory for icu and run configure script and make.**
 
 This can be placed anywhere but to keep things simple we will create it inside icu directory.
 
@@ -52,7 +66,7 @@ Now we have BE data files but we need to make modifications so the compiler can 
               or OS=="netbsd" or OS=="mac" or OS=="android" or OS=="qnx") and \
              (target_arch=="arm64" or target_arch=="x64" or \
     -         target_arch=="mipsel64")', {
-    +         target_arch=="mipsel64" or target_arch=="mips64")', {
+    +         target_arch=="mips64el" or target_arch=="mips64")', {
              'target_conditions': [
                ['_toolset=="host"', {
                  'cflags': [ '-m64' ],
@@ -88,13 +102,3 @@ Now we have BE data files but we need to make modifications so the compiler can 
              {
 
 It is now possible to build v8 with internationalization support for mips big-endian by omitting i18nsupport=off from the make command.
-
-### Pre-built binaries:
-
-Pre-built BE icu data files are available here:
-
-icudtb.dat
-https://www.dropbox.com/s/lcgt9k0mwmzup3d/icudtb.dat?dl=0
-
-icudtb_dat.S
-https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
