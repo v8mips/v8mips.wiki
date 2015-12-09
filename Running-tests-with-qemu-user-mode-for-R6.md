@@ -11,6 +11,42 @@ Note: you probably need to install the following libraries to be able to compile
 
     zlib1g-dev libglib2.0-dev dh-autoreconf
 
+
+To make sure QEMU supports your CPU type:
+
+    qemu-mips64el -cpu help
+
+
+it should list all the supported CPU type such as:
+
+    MIPS '4Kc'
+    MIPS '4Km'
+    MIPS '4KEcR1'
+    MIPS '4KEmR1'
+    MIPS '4KEc'
+    MIPS '4KEm'
+    MIPS '24Kc'
+    MIPS '24Kf'
+    MIPS '34Kf'
+    MIPS '74Kf'
+    MIPS 'M14K'
+    MIPS 'M14Kc'
+    MIPS 'P5600'
+    MIPS 'mips32r6-generic'
+    MIPS 'R4000'
+    MIPS 'VR5432'
+    MIPS '5Kc'
+    MIPS '5Kf'
+    MIPS '20Kc'
+    MIPS 'MIPS64R2-generic'
+    MIPS '5KEc'
+    MIPS '5KEf'
+    MIPS 'I6400'
+    MIPS 'Loongson-2E'
+    MIPS 'Loongson-2F'
+    MIPS 'mips64dspr2'
+
+
 ### 2. Put the newly built qemu-mips64el in PATH.
 ### 3. Cross-compile v8 for target with toolchain which has support for revision 6.
 
@@ -66,5 +102,5 @@ When unarchived it has the top-level name `install-mips-img-linux-gnu`, you migh
  
 For example to run cctest, or mjsunit in release mode use following commands:
 
-    tools/run-tests.py --arch=mips64el --mode=release  --timeout=480 --verbose --time --no-presubmit --report cctest -j8 --command-prefix="qemu-mips64el -R 2147483648 -cpu MIPS64R6-generic "  | tee cctest.log
-    tools/run-tests.py --arch=mips64el --mode=release  --timeout=480 --verbose --time --no-presubmit --report mjsunit -j8 --command-prefix="qemu-mips64el -R 2147483648 -cpu MIPS64R6-generic "  | tee mjsunit.log
+    tools/run-tests.py --arch=mips64el --mode=release  --timeout=480 --verbose --time --no-presubmit --report cctest -j8 --command-prefix="qemu-mips64el -R 2147483648 -cpu I6400 "  | tee cctest.log
+    tools/run-tests.py --arch=mips64el --mode=release  --timeout=480 --verbose --time --no-presubmit --report mjsunit -j8 --command-prefix="qemu-mips64el -R 2147483648 -cpu I6400 "  | tee mjsunit.log
