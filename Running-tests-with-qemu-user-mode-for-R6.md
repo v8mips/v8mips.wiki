@@ -5,8 +5,15 @@ Use `i6400-mips64r6-PRIP4` branch from https://github.com/prplfoundation/qemu/tr
     git checkout -b i6400-mips64r6-PRIP4 origin/i6400-mips64r6-PRIP4
     ./configure --target-list=mips64el-linux-user
     make
+
+
+Note: you probably need to install the following libraries to be able to compile QEMU on a Ubuntu system:
+
+    zlib1g-dev libglib2.0-dev dh-autoreconf
+
 ### 2. Put the newly built qemu-mips64el in PATH.
 ### 3. Cross-compile v8 for target with toolchain which has support for revision 6.
+
 
   You can use Codescape 4.9.2 `mips-img` compiler available for x86_64: http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-7/Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.IMG.Linux.CentOS-5.x86_64.tar.gz
 
