@@ -1,7 +1,5 @@
 ####  How to build and run V8 on ARM board
 
-The current latest stable version is 5.1.
-
 This is a quick scratch about building V8 with the Linaro toolchain and run on a board.
 There's place for improvements, for example, the LD_R_PATH and the LDSO_PATH could be embedded into the exes, it seems it's not implemented in the gyp files for ARM. Also, I've not tried the static build. I use the dynamic linker from Linaro's sysroot package to link and run the exes.
 
