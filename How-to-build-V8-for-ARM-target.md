@@ -37,7 +37,7 @@ There's place for improvements, for example, the LD_R_PATH and the LDSO_PATH cou
         export RANLIB=${PREFIX}ranlib
         export LINK=$CXX
 
-        # Unfortunately these line has no effect in the ARM build,
+        # Unfortunately these lines have no effect in the ARM build,
         # I had to specify the LD_LIBRARY_PATH manually.
         export LD_R_PATH=$SYSROOTPATH/usr/lib:$SYSROOTPATH/lib
         export LDSO_PATH=$SYSROOTPATH/lib/ld-2.21.so
