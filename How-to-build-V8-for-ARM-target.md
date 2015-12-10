@@ -76,7 +76,7 @@ There's place for improvements, for example, the LD_R_PATH and the LDSO_PATH cou
 
         make hardfp=on arm.release -j8
 
-8. Copy the binaries and the sysroot to your board (or use NFS).
+8. Copy the binaries and the Linaro sysroot package to your board (or use NFS).
 
 9. Run d8
 
