@@ -43,3 +43,5 @@ The following links are v8mips specific:
 Applications utilizing V8 engine:
 
 * [[Node.js with mips v8]]
+
+* [[Benchmarking V8]]
