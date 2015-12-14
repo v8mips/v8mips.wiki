@@ -18,6 +18,25 @@ You could always check their blog for the latest code releases:
 
 [https://nodejs.org/en/blog/](https://nodejs.org/en/blog/)
 
+
+## Building Node.js with MIPS simulator support
+If you, say, want to use MIPS simulator in Node.js on x86 systems, you can build Node.js in the following way:
+
+Firstly, build V8 for MIPS simulator mode in shared library mode by adding the following option to whatever the existing options you have:
+
+    library=shared
+
+This will generate libv8.so file (libv8.dylib for OS X).
+
+Secondly, build Node.js on x86 system using v8 shared library by specifying the following configure options:
+
+    ./configure
+    --shared-v8 --shared-v8-includes=/path/to/v8/include \
+    --shared-v8-libpath=/path/to/libv8/file \
+    --shared-v8-libname=v8
+    make
+    sudo make install
+
 ## Compile natively:
 To Compile Node.js on a MIPS Linux is just like compiling on other platforms.
 
