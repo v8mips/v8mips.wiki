@@ -13,4 +13,11 @@ and simply fire up your engine with:
     TODO
 
 ## [Kraken](http://krakenbenchmark.mozilla.org)
-    TODO
+You can grab Kraken from Mozilla's Mercurial repo:
+
+    hg clone http://hg.mozilla.org/projects/kraken/
+
+Kraken uses the SunSpider's script as a command line interface, so you can fire up Kraken like:
+
+    cd kraken
+    ./sunspider --shell=/path/to/your/v8/shell --suite=kraken-1.1
