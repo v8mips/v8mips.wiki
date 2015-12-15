@@ -16,7 +16,7 @@ JSBench can be downloaded at:
 
 To run it, just unzip it, enter the unzipped folder and run:
 
-    python harness.py /path/to/v8/shell
+    python harness.py /path/to/d8
 
 ## [Kraken](http://krakenbenchmark.mozilla.org)
 You can grab Kraken from Mozilla's Mercurial repo:
@@ -26,4 +26,4 @@ You can grab Kraken from Mozilla's Mercurial repo:
 Kraken uses the SunSpider's script as a command line interface, so you can fire up Kraken like:
 
     cd kraken
-    ./sunspider --shell=/path/to/your/v8/shell --suite=kraken-1.1
+    ./sunspider --shell=/path/to/d8 --suite=kraken-1.1
