@@ -9,8 +9,14 @@ and simply fire up your engine with:
     cd octane
     /path/to/d8 run.js
 
-## [JetStream](http://browserbench.org/JetStream/)
-    TODO
+## [JSBench](http://plg.uwaterloo.ca/~dynjs/jsbench/)
+JSBench can be downloaded at:
+
+    wget http://plg.uwaterloo.ca/~dynjs/jsbench/suite/jsbench-2013.1.tar.gz
+
+To run it, just unzip it, enter the unzipped folder and run:
+
+    python harness.py /path/to/v8/shell
 
 ## [Kraken](http://krakenbenchmark.mozilla.org)
 You can grab Kraken from Mozilla's Mercurial repo:
