@@ -1,4 +1,4 @@
-Here are some random topics on debugging, in stream-of-consciousness order. 
+Here are some random topics on debugging, in stream-of-consciousness order.
 
 h2. gdb.
 
@@ -8,9 +8,9 @@ The downside of gdb, is that you see the v8 internals, but you cannot really see
 
 h2. v8 shell.
 
-The shell is mainly used to load and run javascript files from your terminal console, as in:
+The shell (d8) is mainly used to load and run javascript files from your terminal console, as in:
 <code>
-    $ ./shell example.js
+    $ ./d8 example.js
 </code>
 
 The shell has *many* flags to control debug options. Run the shell with the --help option to see them all. There are so many that I still have no idea what half of them are good for.
@@ -30,13 +30,13 @@ There are many many more. Explore on your own.
 
 h2. Simulator.
 
-Very brief: 
+Very brief:
 
-Put a @__ break_(0x123);@ instruction in code you are testing (notice the trailing underscore!). 
+Put a @__ break_(0x123);@ instruction in code you are testing (notice the trailing underscore!).
 
 The simulator will stop at the break. You can print registers, dump the stack or memory, print objects (this command is *very* useful, shorthand is 'po'), set breakpoints, etc.
 
-THere is a special form of the @__ break_(0xNN);@ instruction, when the break code is between 0x01 and 0x0f. In this case, execution is *not* stopped, but the simulator will print the register values, the break code number, and the instruction count, and then keep executing. This is very useful when you are in code that is repeatedly called, and you might need to execute it 200 times before a problem occurs. You can mix in several different break codes, and have a sort of watch-points in your code. If you find a place you do want to stop, then use --stop-sim-at=XXXXX and type in the instruction count at the break frame where you want to stop, then you can use the simulator commands to debug further. 
+THere is a special form of the @__ break_(0xNN);@ instruction, when the break code is between 0x01 and 0x0f. In this case, execution is *not* stopped, but the simulator will print the register values, the break code number, and the instruction count, and then keep executing. This is very useful when you are in code that is repeatedly called, and you might need to execute it 200 times before a problem occurs. You can mix in several different break codes, and have a sort of watch-points in your code. If you find a place you do want to stop, then use --stop-sim-at=XXXXX and type in the instruction count at the break frame where you want to stop, then you can use the simulator commands to debug further.
 
 You can also drop into gdb from the simulator using the @gdb@ command, and then come back out of gdb into the simulator with @continue@.
 
@@ -44,12 +44,12 @@ Use @help@ command to see the options, and play with it!
 
 h2. V8 debugger.
 
-V8 debugger can be used and controlled from JavaScript. V8 shell has to be run with the flag 
+V8 debugger can be used and controlled from JavaScript. V8 shell has to be run with the flag
 "--expose-debug-as debugObjectName".
 
-Run V8 shell with: 
+Run V8 shell with:
 <code>
-$ ./shell_g --expose-debug-as myDebug
+$ ./d8 --expose-debug-as myDebug
 </code>
 
 Further, expose the Debug object from the debug context global object by adding a line like the next one at the start of JavaScript file:
@@ -57,13 +57,13 @@ Further, expose the Debug object from the debug context global object by adding 
 Debug = myDebug.Debug
 </code>
 
-In order to receive events from the object, debug event listener should be defined: 
+In order to receive events from the object, debug event listener should be defined:
 <code>
 function listener(event, exec_state, event_data, data) {
 };
 </code>
 
-and set: 
+and set:
 <code>
 Debug.setListener(listener);
 </code>
@@ -101,7 +101,7 @@ Debug.setListener(listener);
 f();
 </code></pre>
 
-Advanced techniques of using the debugger can include a debug command processor, which can be extracted from the exec_state as: 
+Advanced techniques of using the debugger can include a debug command processor, which can be extracted from the exec_state as:
 <code>
  var dcp = exec_state.debugCommandProcessor("unspecified_running_state");
 </code>

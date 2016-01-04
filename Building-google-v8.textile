@@ -1,7 +1,0 @@
-Google has a lot of great documentation, here are some links:
-
-* "Main v8 project page":http://code.google.com/p/v8/
-
-* "How to get & build the code":http://code.google.com/apis/v8/build.html
-
-* "How to use git instead of svn for v8":http://code.google.com/p/v8/wiki/UsingGit. We use git exclusively for v8mips, so you might as well start with it.

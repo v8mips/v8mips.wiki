@@ -2,6 +2,19 @@ How to submit code to v8 project at Google.
 
 95% of the MIPS work is now done directly in the upstream repo at Google. See https://code.google.com/p/v8-wiki/wiki/UsingGit
 
+# Pauls topics to add
+
++ reland procedure
++ git commit message format
+    * reland
+    * port or fix of existing CL
+    * generic good practiecs
+    * verb tense of commit message
+    * look at what Google does
+
+
+
+
 ## Quick Summary
 
 * Create a git branch from google repo `master`, add your change.
