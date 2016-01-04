@@ -4,6 +4,9 @@ TODO: Fix the page.
 
 Shortcut for now: https://github.com/v8/v8/wiki/Merging%20&%20Patching
 
+============
+
+All this is obsolete, but sort of like the new git version....
 
 *  Execute the merge-to-branch script, then follow the steps:
 
