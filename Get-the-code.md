@@ -2,19 +2,19 @@
 
 The MIPS port of V8 is part of Google's V8 repository, and all development work is done there, using Google's tooling and process.
 
-The code in _this_ Github repo is _very out of date_, and is kept around (for now) _only_ as a historical artifact. 
+The code in _this_ Github repo is _very out of date_, and is kept around (for now) _only_ as a historical artifact. (**Don't use it**)
 
-The primary purpose of this project is to **include this wiki documentation** and host the issue tracker for the team.
+The primary purpose of this project is to **include this wiki documentation** and host the issue tracker for the team. 
 
 If you want to build V8 for MIPS, you must get the code from Google's open source repo.
 
-Their repo _is_ git-based, however the release branches in this repo are stored is a slightly non-standard way, and it is easiest to use their Chromium `depot_tools` to configure and check out this repo. ** So don't just clone the repo!** [^1]
+Their repo _is_ git-based, however the release branches in this repo are stored is a slightly non-standard way, and it is easiest to use their Chromium `depot_tools` to configure and check out this repo. **So don't just clone the repo!** [^1]
 
 Also note that there are additional projects (v8's dependencies) that must be checked out at the proper revision, and the `depot_tools` handles this as well.
 
-You almost certainly want to use a [[Release branches]], rather than master (which may be broken at any given moment.)
+You almost certainly want to use a [Release branch](#Release branches), rather than master (which may be broken at any given moment.)
 
-Here is a link to [Google's checkout instructions|https://github.com/v8/v8/wiki/Using%20Git], but the critical steps are:
+Here is a link to [Google's checkout instructions](https://github.com/v8/v8/wiki/Using%20Git), but the critical steps are:
 
 ### Get the `depot_tools`
 
@@ -44,7 +44,7 @@ Make sure depot_tools are up-to-date, by running gclient once:
 
     $ gclient
 
-Get V* including all branches and dependencies:
+Get V8 including all branches and dependencies:
 
     $ fetch v8
     $ cd v8
@@ -69,7 +69,7 @@ Updating the dependencies with `gclient sync` should be done periodically, but i
 
 V8 development moves fast, there is a new release branch approximately each six weeks, coupled to the release process for Chrome/Chromium.
 
-The safest thing is to use the `Stable` release branch that is used for current Chromium as indicated [here](https://omahaproxy.appspot.com).
+The safest thing is to use the `Stable` branch that is used for the current Chromium [using this reference](https://omahaproxy.appspot.com).
 
 As of 2016-01-04, that is V8 4.7.80.25 used in Chromium 47.0.2526.106.
 
