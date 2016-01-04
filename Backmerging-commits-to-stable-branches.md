@@ -1,66 +1,9 @@
-<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#sec-1">1. Prepare a git-svn repository</a></li>
-<li><a href="#sec-2">2. Staying up to date</a></li>
-<li><a href="#sec-3">3. Prepare your environment</a></li>
-<li><a href="#sec-4">4. Submit a back-merge CL</a></li>
-<li><a href="#sec-5">5. Restart the interrupted merge process</a></li>
-<li><a href="#sec-6">6. Resolve conflicts</a></li>
-<li><a href="#sec-7">7. Manually create and submit a backmerge CL</a></li>
-</ul>
-</div>
-</div>
+This page out of date!  This has the old pre-Git based merge.
 
-***
+TODO: Fix the page.
 
+Shortcut for now: https://github.com/v8/v8/wiki/Merging%20&%20Patching
 
-<h3 name="sec-1">Prepare a git-svn repository</h3>
-
-1.  Make sure you have git and git-svn installed.
-
-        sudo apt-get install git git-svn
-
-2.  Fetch the V8 sources using git-svn:
-
-        git svn clone --stdlayout --branches=branches/experimental --branches=branches --prefix=svn/ --username=YOUR_ACCOUNT@chromium.org https://v8.googlecode.com/svn v8.git
-
-    You can check your username at: https://code.google.com/p/v8/source/checkout
-
-    If the process fails, just restart the fetching:
-        
-        git svn fetch
-
-3.  Make sure you're on the master branch and switch its svn parent to bleeding_edge:
-
-        git reset --hard svn/bleeding_edge
-
-4.  Configure git-cl:
-
-        git cl config http://v8.googlecode.com/svn
-
-<h3 name="sec-2">Staying up to date</h3>
-
-*    Before executing the script, update your repository and your branch:
-
-        git svn fetch
-        git checkout master
-        git reset --hard svn/bleeding_edge
-
-<h3 name="sec-3">Prepare your environment</h3>
-
-1.  Make sure Chromium depot tools is installed and is in the path.
-
-2.  Set up an editor for the merge script.
-
-        export EDITOR=/bin/nano
-
-3.  (Optional) Remove stuck lockfiles. If the script was interrupted for some reason (ctrl-c), then the script will return an error message on the next run: "Error: A merge is already in progress". In this case, remove the lockfiles:
-
-        rm /tmp/v8-*
-
-<h3 name="sec-4">Submit a back-merge CL</h3>
 
 *  Execute the merge-to-branch script, then follow the steps:
 
