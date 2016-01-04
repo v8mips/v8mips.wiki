@@ -1,6 +1,6 @@
 ## V8 Simulator
 
-There are built-in instruction set simulators in v8 for all the non-x86 architectures [^1] , to allow V8 to be run on x86 development machines for all targets.
+There are built-in instruction set simulators in v8 for all the non-x86 architectures,[^1] to allow V8 to be run on x86 development machines for all targets.
 
 As you are likely aware, V8 is a C++ program that itself JIT-compiles native-code binary from Javascript source. When the target is x86 code, that code can be executed directly on the x86 development machine. For a MIPS target, the C++ code is normally compiled for MIPS, and run on a MIPS cpu, and the JIT-compiled MIPS binary code can then be directly executed on the target machine.
 
@@ -65,10 +65,9 @@ This method works great, but it does have some implications:
 1. You cannot generate big-endian snapshots this way, since the x86 host is little-endian only. (See the XXXX page for an alternate method).
 2. The snapshot is generated using the build flags on the host at compile time, so we do not have the option of probing the runtime CPU and changing options on the fly. (This currently presents a problem with fp32, fp64, and fpxx modes, and solutions are being investigated).
 
+-----
 
 
  [^1]: V8 supports arm, arm64, mips, mips64, ppc and x86 (ia32 and x64).
 
- [^2]: This description of snapshots is based heavily on https://wiki.qt.io/V8Snapshot, (which looks like it may disappear sometime soon.)
-
- [^3]: There is a distinction between snapshot and v8 natives, that I will not get into here. There is also the ability for embedders to add their own code to the pre-compiled startup image. Please read the source, or check out https://www.hashseed.net/2015/03/improving-v8s-performance-using.html
+ 
