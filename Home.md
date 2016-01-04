@@ -30,6 +30,8 @@ Upstreaming:
 
 * [[Submitting changes upstream to Google]]
 
+* [[Backmerging commits to stable branches]]
+
 Applications utilizing V8 engine:
 
 * [[Node.js with mips v8]]
