@@ -12,7 +12,7 @@ Their repo _is_ git-based, however the release branches in this repo are stored 
 
 Also note that there are additional projects (v8's dependencies) that must be checked out at the proper revision, and the `depot_tools` handles this as well.
 
-You almost certainly want to use a [Release branch](#Release branches) rather than master (which may be broken at any given moment.)
+You almost certainly want to use a [Release branch](#Release branch) rather than master (which may be broken at any given moment.)
 
 Here is a link to [Google's checkout instructions](https://github.com/v8/v8/wiki/Using%20Git), but the critical steps are:
 
@@ -65,7 +65,7 @@ Do a git pull to update the base repo, and a `gclient sync` to update dependenci
 
 Updating the dependencies with `gclient sync` should be done periodically, but it is essential when changing branches. If you check out an older branch, and forget to update the dependencies, the build may very well be broken.
  
-## Release branches
+## Release branch
 
 V8 development moves fast, there is a new release branch approximately each six weeks, coupled to the release process for Chrome/Chromium.
 
