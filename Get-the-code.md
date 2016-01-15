@@ -8,11 +8,11 @@ The primary purpose of this project is to **include this wiki documentation** an
 
 If you want to build V8 for MIPS, you must get the code from Google's open source repo.
 
-Their repo _is_ git-based, however the release branches in this repo are stored is a slightly non-standard way, and it is easiest to use their Chromium `depot_tools` to configure and check out this repo. **So don't just clone the repo!** [^1]
+Their repo _is_ git-based, however the release branches in this repo are stored is a slightly non-standard way, and it is easiest to use their Chromium `depot_tools` to configure and check out this repo. **So don't just clone the repo!** <sup>[1](#fn1)</sup>
 
 Also note that there are additional projects (v8's dependencies) that must be checked out at the proper revision, and the `depot_tools` handles this as well.
 
-You almost certainly want to use a [Release branch](#Release branches), rather than master (which may be broken at any given moment.)
+You almost certainly want to use a [Release branch](#Release branches) rather than master (which may be broken at any given moment.)
 
 Here is a link to [Google's checkout instructions](https://github.com/v8/v8/wiki/Using%20Git), but the critical steps are:
 
@@ -85,6 +85,6 @@ Note that release branches are stored in a slightly non-traditional place in the
 
 Then you can build in the normal manner. See the various `Build` pages in this wiki.
 
+-------
 
-
- [^1]: Yes, it's all just git. If you can't stand to use the depot_tools, just read how it works, it's all in the python code under fetch. There is an extra ref added for `branch-heads` which is where the release branches are stored.
+<a name="fn1">1</a>: Yes, it's all just git. If you can't stand to use the depot_tools, just read how it works, it's all in the `depot_tools` python code under `fetch.py`. There is an extra ref added for `branch-heads` which is where the release branches are stored. The repo is `https://chromium.googlesource.com/v8/v8.git`
