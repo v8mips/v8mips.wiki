@@ -69,9 +69,9 @@ Updating the dependencies with `gclient sync` should be done periodically, but i
 
 V8 development moves fast, there is a new release branch approximately each six weeks, coupled to the release process for Chrome/Chromium.
 
-The safest thing is to use the `Stable` branch that is used for the current Chromium [using this reference](https://omahaproxy.appspot.com).
+The safest thing is to use the `Stable` branch that is used for the current Chromium [using this reference](https://omahaproxy.appspot.com), which shows the latest Stable, Beta, Dev, and Canary branches for Chromium (the v8 revisions are way out to the right edge of the table). Any of these will be better than using master branch.
 
-As of 2016-01-04, that is V8 4.7.80.25 used in Chromium 47.0.2526.106.
+As of 2016-01-04, the Stable branch is V8 4.7.80.25 used in Chromium 47.0.2526.106.
 
 ### Checking out a release branch
 
@@ -83,7 +83,9 @@ Note that release branches are stored in a slightly non-traditional place in the
     $ git checkout -b 4.7 branch-heads/4.7
     $ gclient sync
 
-Then you can build in the normal manner. See the various `Build` pages in this wiki.
+Then you can build in the normal manner. See the various `Build` pages in this wiki. 
+
+To update, use `git pull` on the branch.
 
 -------
 
