@@ -1,6 +1,6 @@
 ## V8 Simulator
 
-There are built-in instruction set simulators in v8 for all the non-x86 architectures,[^1] to allow V8 to be run on x86 development machines for all targets.
+There are built-in instruction set simulators in v8 for all the non-x86 architectures<sup>[1](#fn1)</sup> to allow V8 to be run on x86 development machines for all targets.
 
 As you are likely aware, V8 is a C++ program that itself JIT-compiles native-code binary from Javascript source. When the target is x86 code, that code can be executed directly on the x86 development machine. For a MIPS target, the C++ code is normally compiled for MIPS, and run on a MIPS cpu, and the JIT-compiled MIPS binary code can then be directly executed on the target machine.
 
@@ -8,7 +8,7 @@ When V8 is build for MIPS target on x86 host, then the C++ code is compiled for 
 
 ### Simulator uses
 
-The simulator allows developers to do feature development and debugging all the x86 development machine, without having to cross-compile and load code to a target board. It also includes a debugger some architecture-specific debugging techniques. Take a look at [[Debuggging MIPS v8]]
+The simulator allows developers to do feature development, debugging, and testing all on the x86 development machine, without having to cross-compile and load code to a target board. It also includes a debugger some architecture-specific debugging techniques. Take a look at [[Debugging mips v8]]
 
 The other primary use for the simulator is to compile snapshot data during compilation on x86 (for either cross-compiled MIPS target, or for local simulator builds). Please see [snapshots](##Snapshots) below for a more complete description of this feature.
 
@@ -21,7 +21,9 @@ You must first make sure that the following cross-compilation environment variab
 
 The build will not use multiple cores on your host machine unless you specify that with the `-j` option, for example: `make mipsel.release -j24`
 
-You must also make sure that any required GYP variables are set before the build. For instance, to build a MIPS simulator for mips32r6:
+You must also make sure that any required GYP variables are set before the build. By default, the mips32 v8 builds for mips32r2 architecture variant. You can also build for r1 or r6.
+
+For instance, to build a MIPS simulator for mips32r6:
 
     export GYPFLAGS=-Dmips_arch_variant=r6
     make mipsel.release -j24
@@ -62,12 +64,12 @@ For cross-compiled versions, v8 must be compiled twice:
 
 This method works great, but it does have some implications:
 
-1. You cannot generate big-endian snapshots this way, since the x86 host is little-endian only. (See the XXXX page for an alternate method).
+1. You cannot generate big-endian snapshots this way, since the x86 host is little-endian only. (See the [[Building v8 for BE with QEMU]] page for an alternate method).
 2. The snapshot is generated using the build flags on the host at compile time, so we do not have the option of probing the runtime CPU and changing options on the fly. (This currently presents a problem with fp32, fp64, and fpxx modes, and solutions are being investigated).
 
 -----
 
 
- [^1]: V8 supports arm, arm64, mips, mips64, ppc and x86 (ia32 and x64).
+<a name="fn1">1</a>:  V8 supports arm, arm64, mips, mips64, ppc and x86 (ia32 and x64).
 
  
