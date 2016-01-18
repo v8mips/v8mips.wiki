@@ -8,15 +8,16 @@ V8 has very thorough test suites. The suites `cctest`, `mjsunit`, `unittests`, `
 
 To run all these tests automatically after build use command:
 
-`make mipsel.release.check -j<x>`
-`make mipsel.optdebug.check -j<x>`
+    `make mipsel.release.check -j<x>`
+    `make mipsel.optdebug.check -j<x>`
 
 The `optdebug` tests don't take much longer, and do include significantly more internal testing using internal assertions that are not evaluated in release builds. 
 
 Or the specific test suite can be run manually with following lines:
 
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
+
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
 
 Optional parameter -j<x> can be used in lines for parallel execution of tests, where is <x> is number of parallel tasks.
 
@@ -28,8 +29,7 @@ The parameter `--mode` can be `release`, `optdebug`, or `debug`. These should ma
 
 To make a log file for later analysis:
 
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1`
-`| tee cctest.log`
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest 2>&1 | tee cctest.log`
 
 
 ### Running tests on target board
@@ -38,8 +38,9 @@ The easiest way to do this is to either build natively on your board hardware, o
 
 Then you can run the same commands as above on your board: 
 
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report cctest`
+
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mjsunit`
 
 The parameter `--arch` maybe `mipsel` or `mips64el` for little-endian, or `mips` or `mips64` for big-endian. See [[Building v8 for BE with QEMU]] for more on big-endian testing.
 
@@ -52,10 +53,13 @@ These are run via the same test runner, but the first time they are run, you mus
 
 These suites are `test262`, `mozilla`, `webkit`, `benchmarks`.
 
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report webkit`
-`tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report benchmarks`
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report test262`
+
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report mozilla`
+
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report webkit`
+
+    `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report benchmarks`
 
 
 ## Test status files (skip lists)
