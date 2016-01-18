@@ -23,20 +23,22 @@ To cross-compile, you must have an appropriate toolchain. We suggest using gcc 4
     wget http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-7/Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.MTI.Linux.CentOS-5.x86_64.tar.gz
     tar xf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.MTI.Linux.CentOS-5.x86_64.tar.gz
 
-Note that the MIPS-MTI toolchains support mips revision 5[^1] and below. V8 defaults for mips32r2 and mips64r2 by default .[^2] 
+This will be expanded to the directory `mips-mti-linux-gnu/015.01-7`,
+
+Note that the MIPS-MTI toolchains support mips revision 5<sup>[1](#fn1)</sup>  and below. V8 defaults to revision 2 (e.g., mips32r2 or mips64r2)<sup>[2](#fn2)</sup>. (For r6 support refer to [Arch Variants](#Architecture Variants))
 
 
 Set up the variables `CC`, `CXX`, `AR`, `RANLIB`, and `LINK` to use MIPS target toolchain. 
 
 In addition, MIPS builds have two new variables: `LD_R_PATH` and `LDSO_PATH`, which require some explanation:
 
-We use relatively new version of GCC (4.9, 5.1, etc.), and often run on target boards with older versions of Debian Linux installed. This leads to glibc and libstdc++ version issues between the v8 build and the target board OS. Furthermore, it is common to have a generic mips32 userland rootfs installed, even on mips64 hardware. 
+We use relatively new version of GCC (4.9, 5.1, etc.), and often run on target boards with older versions of Debian Linux installed. This leads to glibc and libstdc++ version mismatch between the v8 build and the target board OS. Furthermore, it is common to have a generic mips32 userland rootfs installed, even on mips64 hardware. 
 
-Our solution is to fully specify the paths to the libraries, and to the dynamic loader that will be used. These paths _must exist_ on the target board at this location (they do _not_ have to be on the build system at this path.) We find it is often easy to NFS mount the toolchains on the target board to make this easy, but it is fine to copy the necessary libs & binaries over to the target board at any path[^3].
+Our solution is to fully specify the paths to the libraries, and to the dynamic loader that will be used. These paths _must exist_ on the target board at this location (they do _not_ have to be on the build system at this path.) We find it is often easy to NFS mount the toolchains on the target board, but it is fine to copy the necessary libs & binaries over to the target board at any path<sup>[3](#fn3)</sup> .
 
-Here is text fragment you can source to your shell for mips32r2 and the above toolchain:
+Here is environment setup you can source to your shell for mips32r2 and the above toolchain:
 
-    export TCPATH=/path/to/Codescape-SDK/CentOS/x86_64/MTI/Linux-gnu/2015.01-7
+    export TCPATH=/path/to/mips-mti-linux-gnu/2015.01-7
     export PREFIX=${TCPATH}/bin/mips-mti-linux-gnu-
     export CC=${PREFIX}gcc
     export CXX=${PREFIX}g++
@@ -86,14 +88,17 @@ The build output is in the dir `./out/mips64el.release/` dir.
 
 ## Architecture variants
 
-By default, MIPS V8 builds for mips32r2 targets. However, v8 also supports `mips32r1` [^2] and the new `r6` architecture for both `mips32r6` and `mips64r6`.
+By default, MIPS V8 builds for mips32r2 targets. However, v8 also supports `mips32r1`<sup>[2](#fn2)</sup>  and the new `r6` architecture for both `mips32r6` and `mips64r6`.
 To build with r6 you do need an updated toolchain, the MIPS-IMG toolchain:
 
-TODO: get direct link to download MIPS_IMG toolchain!!
+    wget http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-7/Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.IMG.Linux.CentOS-5.x86_64.tar.gz
+    tar xf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.IMG.Linux.CentOS-5.x86_64.tar.gz
+
+This will be expanded to the directory `mips-img-linux-gnu/2015.01-7`
 
 Then update your vars, for mips32r6:
 
-    export TCPATH=/mips/proj/build-compiler/Codescape-SDK/CentOS/x86_64/IMG/Linux-gnu/2015.01-7
+    export TCPATH=path/to/mips-img-linux-gnu/2015.01-7
     export PREFIX=${TCPATH}/bin/mips-img-linux-gnu-
     export CC=${PREFIX}gcc
     export CXX=${PREFIX}g++
@@ -126,36 +131,37 @@ Then do either:
 
 The snapshot feature is used by default. To build v8 without snapshot pass parameter "snapshot=off" in make command. For example:
 
- `make mipsel.release snapshot=off -jN`
+    `make mipsel.release snapshot=off -jN`
 
- More detail in [Simulator build]](#Snapshots).
+More detail in [Simulator build](#Snapshots).
 
 
-## Softfloat support (deprecated with version 3.17).
+## Softfloat support (was deprecated with version 3.17).
 
-V8 now requires a hardware floating point unit (FPU) in the CPU. If your hardware does not have one, then you must have FP emulation in your kernel. (All modern MIPS kernels have this support). Note that this will make each FP instruction trap to the kernel, and will therefore make FP intensive code quite slow. This will significantly slow some of the OCtane benchmarks, for example. But lots of JS code uses little or no FP, and so many benchmarks and a lot of real-world JS code is unaffected by this.
+V8 now requires a hardware floating point unit (FPU) in the CPU. If your hardware does not have one, then you must have FP emulation in your kernel. (All modern MIPS kernels have this support). Note that this will make each FP instruction trap to the kernel, and will therefore make FP intensive code quite slow. This will significantly slow some of the Octane benchmarks, for example. But lots of JS code uses little or no FP, and so many benchmarks and a lot of real-world JS code is unaffected by this.
 
 
 ### GYP
 
-GYP is an abstract build system originally created to generate native IDE project files (Visual Studio, Xcode) for building Chromium. It translates it's own configuration build files to files of known build systems, such as make, etc. Running gyp is analogous to the ./configure step seen in most other software.
+GYP is an abstract build system originally created to generate native IDE project files (Visual Studio, Xcode) for building Chromium. It translates its own configuration build files to files of known build systems, such as make, etc. Running gyp is analogous to the ./configure step seen in most other software.
 
-We have build options, such as architecture variants that are controlled with GYP flags. These have defaults, but you will need to set GYPFLAGS before building for certain options.
+We have build options, such as architecture variants that are controlled with GYP flags. These have defaults, but you will need to set GYPFLAGS before building for certain options. (Some are described above.)
 
 GYP is one of the internal dependencies of V8, and is automatically checked out when you follow the steps in [[Get the code]], there is nothing extra that you need to install.
 
-Also note that Google is developing a new build system for Chromium called GN. These two build systems coexist for now, but it is expected that GYP may be deprecated some day.
+Also note that Google is developing a new build system for Chromium called GN. These two build systems coexist for now, but it is expected that GYP may be deprecated someday.
 
 
-## TODOs
+### TODOs
 
 + Add the patch for fully static builds - or better yet, upstream it!
 
+------
 
- [^1]: For the use of V8, the important MIPS arch revisions are r1, r2, r6. Revisions r3, r4 (skipped), and r5 did not provide features in the general purpose part of the CPU that are useful for V8, so we do not support those revisions. However, mips r5 adds support for a SIMD unit, called MSA. I suspect that when SIMD support is fully added to V8, there will be MIPS support for r5 in addition to the others.
+<a name="fn1">1</a>: For V8, the important MIPS arch revisions are r1, r2, r6. Revisions r3, r4 (skipped), and r5 did not provide features in the general purpose part of the CPU that are useful for V8, so we do not support those revisions. However, mips r5 adds support for a SIMD unit, called MSA. I suspect that when SIMD support is fully added to V8, there will be MIPS support for r5 in addition to the others.
 
- [^2]: v8 also supports mips32r1, to support Broadcom devices. You can compile with GYPFLAGS="-Dmips_arch_variant=r1". However the Codescape toolchain linked above does not have support for mips32r1 libraries. You will have to find an appropriate toolchain.
+<a name="fn2">2</a>:  v8 also supports mips32r1, to support Broadcom devices. You can compile with GYPFLAGS="-Dmips_arch_variant=r1". However the Codescape toolchain linked above does not have support for mips32r1 libraries. You will have to find an appropriate toolchain.
 
- [^3]: On a mips64 board with only a mips32 userland, I found it quite useful to put the necessary libs in /lib64 and /usr/lib64 on the particular target board, and set `LD_R_PATH` and `LDSO_PATH` appropriately.
+<a name="fn3">3</a>: On a mips64 board with only a mips32 userland, I found it quite useful to put the necessary libs in /lib64 and /usr/lib64 on the particular target board, and set `LD_R_PATH` and `LDSO_PATH` appropriately.
 
 
