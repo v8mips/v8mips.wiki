@@ -1,6 +1,6 @@
 ## Running tests
 
-The test suites can be run on the build host using the simulator, or on target hardware. The target hardware must be running Linux and have Python 2.7 installed .[^1] The tests can be run under `qemu` if target hardware is not available.
+The test suites can be run on the build host using the simulator, or on target hardware. The target hardware must be running Linux and have Python 2.7 installed .<sup>[1](#fn1)</sup>  The tests can be run under `qemu` if target hardware is not available.
 
 V8 has very thorough test suites. The suites `cctest`, `mjsunit`, `unittests`, `preparser` are part of the repo and are specific to testing V8 (they make internal assumptions about V8.)
 
@@ -58,21 +58,20 @@ These suites are `test262`, `mozilla`, `webkit`, `benchmarks`.
 `tools/run-tests.py -j8 --arch=mipsel --mode=release --timeout=240 --verbose --time --no-presubmit --report benchmarks`
 
 
-## Test status files
+## Test status files (skip lists)
 
 Each of the tests suites has a `status` file, e.g., `test/mjsunit/mjsunit.status`. This file specifies any tests that are expected to fail, known to timeout, should be skipped, etc. We often refer to this latter feature as the **skip-list**. Tests can be put on the skip-list for all arch's or for specific arches, such as `mips`, `mips64el`, `arm`, etc.
 
 The test-runner reads this file, and will skip the specified tests, or not count the known failures.
 
-The standard practice by the Google V8 team is to put known fails on the skip-list, and create a tracking issue to fix them. In this way, a known-failing test can keep the buildbot green, and allow us to easily spot new failures if/when they occur.[^2]
+The standard practice by the Google V8 team is to put known fails on the skip-list, and create a tracking issue to fix them. In this way, a known-failing test can leave the buildbot green (as long as all other tests pass), and therefore allow us to easily spot new failures if/when they occur.<sup>[2](#fn2)</sup> 
 
 We update the skip-lists in the Google repo for tests that affect all MIPS arch-variants, or more specifically, affect the `mipsel` or `mips64el` simulators, or the `mips` big-endian tests that are on Google's V8 buildbot.
 
 We test many more variants and many more tests suites on the internal bots at MIPS, so we take the further step of modifying the skip-lists _locally_ for our internal buildbots, and creating github issues here in this repo for those tests.
 
+------
 
+<a name="fn1">1</a>: It is also possible to run the tests remotely, where the test-runner is on a host, and executes the tests via `ssh`. TODO: describe the details.
 
-
- [^1]: It is also possible to run the tests remotely, where the test-runner is on a host, and executes the tests via `ssh`. TODO: describe the details.
-
- [^2]: It is an anti-pattern to leave a known failing test on the buildbots, making one or more test runs always red. The problem is that you _get used to_ the red, and you assume it is just the one test, and you don't check it daily, and then one day you look and there are 50 failures on that bot. You _must_ get the known fails into issues, and keep the bots green so you quicky spot new fails.
+<a name="fn2">2</a>: It is an anti-pattern to leave a known failing test on the buildbots, making one or more test runs always red. The problem is that you _get used to_ the red, and you assume it is just the one test, and you don't check it daily, and then one day you look and there are 50 failures on that bot. You _must_ get the known fails into issues, and keep the bots green so you quicky spot new fails.
