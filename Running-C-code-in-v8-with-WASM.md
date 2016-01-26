@@ -21,7 +21,7 @@ Components of wasm-e2e can be called separately:
 
         $ ./bin/sexpr-wasm wast_file_path -o wasm_file_path
 
-To force the execution of particular Turbofan operators, it might be necessary to modify .s and .wast files and avoid LLVM optimizations. For reference, see AST semantics: https://github.com/WebAssembly/design/blob/master/AstSemantics.md
+To force the execution of particular Turbofan operators, it might be necessary to modify .s and .wast files and avoid LLVM optimizations. For reference on modifying .wast files, see AST semantics: https://github.com/WebAssembly/design/blob/master/AstSemantics.md
 
 ### Running wasm in v8 
 To run the obtained .wasm file, use 
