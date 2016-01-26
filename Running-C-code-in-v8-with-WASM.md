@@ -1,4 +1,4 @@
-### Running directly from C source 
+### Compile and run C source 
 
 1. Get and build WASM end-to-end: https://github.com/WebAssembly/wasm-e2e.
 2. Build V8 for MIPS.
