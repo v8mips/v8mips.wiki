@@ -1,7 +1,7 @@
 1. Get and build WASM end-to-end: https://github.com/WebAssembly/wasm-e2e.
 2. Build V8 for MIPS.
 3. Replace d8, natives_blob.bin and snapshot_blob.bin in wasm-e2e/bin, with MIPS binaries.
-4. Run /scripts/run.py, according to the instructions on wasm-e2e wiki.
+4. Run /scripts/run.py, according to the instructions on wasm-e2e wiki (https://github.com/WebAssembly/wasm-e2e#running)
 
 To force the execution of particular Turbofan operators, it might be necessary to modify .s and .wast files. AST semantics https://github.com/WebAssembly/design/blob/master/AstSemantics.md 
 
