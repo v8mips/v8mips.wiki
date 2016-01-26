@@ -5,7 +5,7 @@
 3. Replace d8, natives_blob.bin and snapshot_blob.bin in wasm-e2e/bin, with MIPS binaries.
 4. Run /scripts/run.py, according to the instructions on wasm-e2e wiki (https://github.com/WebAssembly/wasm-e2e#running)
 
-### WASM-e2e components
+### wasm-e2e components
 
 Components of wasm-e2e can be called separately:
 
@@ -23,7 +23,7 @@ Components of wasm-e2e can be called separately:
 
 To force the execution of particular Turbofan operators, it might be necessary to modify .s and .wast files and avoid LLVM optimizations. For reference, see AST semantics: https://github.com/WebAssembly/design/blob/master/AstSemantics.md
 
-### Running WASM 
+### Running wasm in v8 
 To run the obtained .wasm file, use 
 
         $ path_to_mips_d8  --expose-wasm --always-opt [--trace-turbo --trace-turbo-graph --print_code /test/wasm.js -- path_to_wasm_file
