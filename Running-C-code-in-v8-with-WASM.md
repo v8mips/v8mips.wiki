@@ -5,7 +5,7 @@
 3. Replace d8, natives_blob.bin and snapshot_blob.bin in wasm-e2e/bin, with MIPS binaries.
 4. Run /scripts/run.py, according to the instructions on wasm-e2e wiki (https://github.com/WebAssembly/wasm-e2e#running)
 
-### wasm-e2e components
+### Wasm-e2e components
 
 Components of wasm-e2e can be called separately:
 
