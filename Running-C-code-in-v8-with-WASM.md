@@ -26,7 +26,7 @@ To force the execution of particular Turbofan operators, it might be necessary t
 ### Running wasm in v8 
 To run the obtained .wasm file, use 
 
-        $ path_to_mips_d8  --expose-wasm --always-opt [--trace-turbo --trace-turbo-graph --print_code /test/wasm.js -- path_to_wasm_file
+        $ path_to_mips_d8  --expose-wasm --always-opt [--trace-turbo --trace-turbo-graph --print_code] /test/wasm.js -- path_to_wasm_file
 
 Currently, this produces the error: **ReferenceError: WASM is not defined**. To fix the issue, apply: 
 https://github.com/cierniak/wasm-e2e/commit/85cf49f4abe1943be5f591c3c4d9d4b1b40e9be5
