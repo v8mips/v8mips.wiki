@@ -1,3 +1,4 @@
+### Happy path
 
 1. Get and build WASM end-to-end: https://github.com/WebAssembly/wasm-e2e.
 2. Build V8 for MIPS.
@@ -5,6 +6,9 @@
 4. Run /scripts/run.py, according to the instructions on wasm-e2e wiki (https://github.com/WebAssembly/wasm-e2e#running)
 
 ### WASM-e2e components
+
+Components of wasm-e2e can be called separately:
+
 * LLVM compiles C source to .s format.
  
         $ ./bin/wacc -fno-builtin c_file_path -o s_file_path -I .
@@ -17,7 +21,7 @@
 
         $ ./bin/sexpr-wasm wast_file_path -o wasm_file_path
 
-To force the execution of particular Turbofan operators, it might be necessary to modify .s and .wast files and avoid LLVM optimizations. For reference, see AST semantics: https://github.com/WebAssembly/design/blob/master/AstSemantics.md 
+To force the execution of particular Turbofan operators, it might be necessary to modify .s and .wast files and avoid LLVM optimizations. For reference, see AST semantics: https://github.com/WebAssembly/design/blob/master/AstSemantics.md
 
 ### Running WASM 
 To run the obtained .wasm file, use 
