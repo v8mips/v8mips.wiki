@@ -8,7 +8,7 @@ icudtb.dat, to be placed in third_party/icu/source/data/in directory: https://ww
 
 icudtb_dat.S, to be placed in third_party/icu/linux directory: https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
 
-These are generated from chromium sources, revision 8d342a4. This is made current in v8 on Dec 15, https://crrev.com/3cc09fb47fd4c05ee810f384637e5359f3364a38. 
+These are generated from chromium sources, revision 8f91ea3. This is made current in v8 on Feb 2, 2016, https://crrev.com/3c94fcb568b07e2b1d22eae68926eb96894653c3. 
 
 ### To build missing BE data files:
 
