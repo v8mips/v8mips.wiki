@@ -1,4 +1,4 @@
-For internationalization support, v8 uses a third party project, ICU (http://site.icu-project.org/). Within v8 it is located in third_party/icu directory. It is imported from chromium source tree (https://chromium.googlesource.com/chromium/deps/icu), which has several changes and patches applied, and also contains pre-built data/package files, icudtl.dat and icudtl_dat.S. These files are little-endian and currently v8 can be built with internationalization support only for LE targets. To build v8 with intl support for big-endian targets, we need to have BE icu data files, icudtb.dat and icutdb_dat.S. These can be downloaded on this page, or built on a BE board/machine or BE system mode qemu. 
+For internationalization support, v8 uses a third party project, ICU (http://site.icu-project.org/). Within v8 it is located in third_party/icu directory. It is imported from chromium source tree (https://chromium.googlesource.com/chromium/deps/icu), which has several changes and patches applied, and also contains pre-built data/package files, icudtl.dat and icudtl_dat.S. These files are little-endian and currently v8 can be built with internationalization support only for LE targets. To build v8 with intl support for big-endian targets, we need to have BE icu data files, icudtb.dat and icutdb_dat.S. These can be downloaded on this page, built on a BE board/machine or BE system mode qemu, or generated on a LE machine.
 
 ### Pre-built binaries:
 
@@ -8,9 +8,9 @@ icudtb.dat, to be placed in third_party/icu/source/data/in directory: https://ww
 
 icudtb_dat.S, to be placed in third_party/icu/linux directory: https://www.dropbox.com/s/xk6cz5sui17ad7d/icudtb_dat.S?dl=0
 
-These are generated from chromium sources, revision e466f6a. This is made current in v8 on Feb 21, 2016, https://crrev.com/ba1521299dd112ad51065c50b3d6ce92bc1c4a78. 
+These are generated on a BE board from chromium sources, revision e466f6a. This is made current in v8 on Feb 21, 2016, https://crrev.com/ba1521299dd112ad51065c50b3d6ce92bc1c4a78. 
 
-### To build missing BE data files:
+### To build missing BE data files in BE environment:
 
 We need a big-endian board or BE system mode qemu emulation. We can mount v8 from our machine we will later use to build v8, or just get the sources from https://chromium.googlesource.com/chromium/deps/icu. Clang or GNU C++ compiler and make version at least 3.80 are required. 
 
@@ -38,6 +38,99 @@ make should fail when pkgdata looks for css3transform.res. This is a known bug.
     make
 
 **4. Copy generated BE data files to appropriate locations.**
+
+    cp out/tmp/icudt[5-9][0-9]b.dat "${CHROME_ICU_TREE_TOP}/source/data/in/icudtb.dat"
+    cp out/tmp/icudt[5-9][0-9]b_dat.S "${CHROME_ICU_TREE_TOP}/linux/icudtb_dat.S"
+
+### To build missing BE data files in LE environment:
+
+First we need to build ICU from the sources for the LE target. The steps are similar to those on BE environment.
+
+**1. Create build directory for icu and run configure script and make.**
+
+This can be placed anywhere but to keep things simple we will create it inside icu directory.
+
+    export CHROME_ICU_TREE_TOP=/path/to/v8/third_party/icu
+    cd $CHROME_ICU_TREE_TOP
+    mkdir build
+    cd build
+    ${CHROME_ICU_TREE_TOP}/source/runConfigureICU Linux --disable-layout
+    make
+
+make should fail when pkgdata looks for css3transform.res. This is a known bug.
+(see http://bugs.icu-project.org/trac/ticket/10570).
+
+**2. Work-around the error and build icu.**
+
+    cd data
+    make
+    sed -i 's/css3transform.res/root.res/' out/tmp/icudata.lst
+    make
+
+**3. Generate BE data using icupkg tool.**
+
+Previous steps generated LE ICU data files, icudt??l.dat and icudt??l_dat.S, where ?? is version number. Now we will use icupkg tool to generate icudt??b.dat, BE data file. 
+
+    for file in out/tmp/icudt[5-9][0-9]l.dat; do ../bin/icupkg -tb "$file" "${file/l/b}"; done
+
+**4. Generate BE .S file using the provided python script, [gen_datS.py](https://www.dropbox.com/s/mrl42w7q8207k9i/gen_datS.py?dl=0).**
+
+First save the script to the build directory using the link above or create the file and paste the contents given below. Then use the script to generate icudt??b_dat.S file. 
+
+    for file in out/tmp/icudt[5-9][0-9]b.dat; do ../gen_datS.py "$file" "${file/.dat/_dat.S}"; done
+
+gen_datS.py
+```
+#!/usr/bin/env python
+
+import binascii
+import sys
+
+if len(sys.argv)<3:
+	print "Provide input and output file names as arguments to use the script!"
+else:
+	input_file = sys.argv[1];
+	output_file = sys.argv[2];
+
+	input = open(input_file, 'rb').read()
+
+	output = open(output_file, 'w')
+
+	output.write(".globl icudt54_dat\n")
+	output.write("\t.section .note.GNU-stack,\"\",%progbits\n")
+	output.write("\t.section .rodata\n")
+	output.write("\t.balign 16\n")
+	output.write("#ifdef U_HIDE_DATA_SYMBOL\n")
+	output.write("\t.hidden icudt54_dat\n")
+	output.write("#endif\n")
+	output.write("\t.type icudt54_dat,%object\n")
+	output.write("icudt54_dat:\n")
+
+	split = [binascii.hexlify(input[i:i+4]).upper().lstrip('0') for i in range(0, len(input), 4)]
+
+	for i in range(len(split)):
+		if (len(split[i])==0):
+			split[i]='0'
+		elif (len(split[i])==1):
+			if not any((c in '123456789') for c in split[i]):
+				split[i]='0x0'+split[i]
+		elif (len(split[i])%2==1):
+			split[i]='0x0'+split[i]
+		else:
+			split[i]='0x'+split[i]
+
+	for i in range(len(split)):
+		if (i%32==0):
+			output.write("\n.long ")
+		else:
+			output.write(",")
+		output.write(split[i])
+
+	output.write("\n")
+	output.close()
+```
+
+**5. Copy generated BE data files to appropriate locations.**
 
     cp out/tmp/icudt[5-9][0-9]b.dat "${CHROME_ICU_TREE_TOP}/source/data/in/icudtb.dat"
     cp out/tmp/icudt[5-9][0-9]b_dat.S "${CHROME_ICU_TREE_TOP}/linux/icudtb_dat.S"
