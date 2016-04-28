@@ -1,0 +1,1 @@
+V8 follows chromium in this topic so http://chromium-cpp.appspot.com is the right place to check. Also recommended to check (and study/learn :) ) the allowed features.
