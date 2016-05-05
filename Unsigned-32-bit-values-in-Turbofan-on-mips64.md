@@ -9,7 +9,7 @@ Turbofan code emitted then the offset will be a `0xffffffffnnnnnnnn` value on mi
 
 Ben Titzer wrote in this topic:
 
-It's an invariant preserved by all arithmetic. The offset may be computed by
+"It's an invariant preserved by all arithmetic. The offset may be computed by
 some 32-bit arithmetic elsewhere. On x64 and arm64, all 32-bit arithmetic
 instructions clear the upper bits of the destination register. We even have
 assertions to catch cases where it does not hold.
@@ -18,7 +18,7 @@ assertions to catch cases where it does not hold.
 
 Since there are no hardware instructions that do 32-bit arithmetic and zero the
 upper bits, I recommend staying with this approach which masks the offsets in
-the checked loads/stores. They should be far less frequent than arithmetic.
+the checked loads/stores. They should be far less frequent than arithmetic."
 
 I played with introducing TF Uint32Constant() node (a huge proposal CL) but that approach would solve only some part of this problem. And causes an other:
 ```
