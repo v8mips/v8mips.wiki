@@ -40,13 +40,13 @@
 5.  Set the `ARCH` variable to the architecture you're building.
     -   MIPS32r2 big endian
         
-            ARCH=mips
+            ARCH=mips-mti
     -   MIPS32r2 (or MIPS32r1) little endian
         
-            ARCH=mipsel
+            ARCH=mipsel-mti
     -   MIPS64r2 little endian
         
-            ARCH=mips64el
+            ARCH=mips64el-mti
     -   MIPS32r6 little endian
         
             ARCH=mipsel-img
