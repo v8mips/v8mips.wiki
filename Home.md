@@ -40,7 +40,13 @@ Board specific topics:
 
 * [[Setup Ubiquiti er8pro board for V8 testing]]
 
-* [[Edge Router Pro kernel config]]
+* Kernel configurations, including:
+
+  * [[EdgeRouter Pro kernel config 3.4.27 EB]]
+  * [[EdgeRouter Pro kernel config 4.1.20 EB]]
+  * [[EdgeRouter Pro kernel config 4.1.20 EL]]
+  * [[EdgeRouter Pro kernel config 4.4.8 EB]]
+  * [[EdgeRouter Pro kernel config 4.4.8 EL]]
 
 Really old pages that _might_ still have something useful:
 
