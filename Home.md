@@ -38,7 +38,7 @@ Applications utilizing V8 engine:
 
 Board specific topics:
 
-* [[Setup Ubiquiti er8pro board for V8 testing]]
+* [[Setup Ubiquiti ER Pro 8 for V8 testing 3.4.27 EB]]
 
 * Kernel configurations, including:
 
