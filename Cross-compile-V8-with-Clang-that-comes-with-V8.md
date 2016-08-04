@@ -6,12 +6,18 @@
     
         git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 
-# Steps to cross compile V8 with Clang
+# Fetch v8 source code
 
 1.  Make sure the depot tools is on your path
     
         export PATH="$PATH:/path/to/depot_tools/directory"
-2.  Unpack the Codescape SDK 2015.01-7:
+2.  Checkout V8 using the `fetch` command from Depot Tools
+    
+        fetch v8
+
+# Steps to cross compile V8 with Clang
+
+1.  Unpack the Codescape SDK 2015.01-7:
     
         tar xzf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.MTI.Linux.CentOS-5.x86_64.tar.gz
         tar xzf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.IMG.Linux.CentOS-5.x86_64.tar.gz
@@ -19,7 +25,7 @@
     Codescape versions 2015.06 and later are **not** compatible
     with current versions of LLVM/Clang including the one that
     comes with V8.
-3.  Set the `TC_BASE` variable to the correct Codescape SDK
+2.  Set the `TC_BASE` variable to the correct Codescape SDK
     path.  If you're building an R6 version of V8, then set the
     variable to:
     
@@ -32,10 +38,8 @@
     
     Although, Clang can be used to build V8 for MIPS32r1, the
     Codescape tool chain doesn't support this.
-4.  Checkout V8 using the `fetch` command from Depot Tools
-    
-        fetch v8
-5.  Set the `ARCH` variable to the architecture you're building.
+
+3.  Set the `ARCH` variable to the architecture you're building.
     -   MIPS32r2 big endian
         
             ARCH=mips-mti
@@ -51,7 +55,7 @@
     -   MIPS64r6 little endian
         
             ARCH=mips64el-img
-6.  Set the environment variables to point at the clang compiler:
+4.  Set the environment variables to point at the clang compiler:
     
         CLANG_BASE=$PWD/v8/third_party/llvm-build
     
@@ -78,7 +82,7 @@
         export CXX_host="$CLANGXX"
         export CPP_host="$CLANG -E"
         export LINK_host="$CLANGXX"
-7.  Set the `GYP_DEFINES` variable for the type of build.  The
+5.  Set the `GYP_DEFINES` variable for the type of build.  The
     `GYP_DEFINES` variable needs to have `clang=1` in it when
     building with Clang.  When cross compiling, it also needs to
     have `target_arch` and `v8_target_arch` set to the
@@ -107,7 +111,7 @@
     following flags to the `GYP_DEFINES` variable:
     
         export GYP_DEFINES="$GYP_DEFINES v8_enable_slow_dchecks=1 v8_optimized_debug=1"
-8.  Set the dynamic linker and rpath so that the `d8` binary can
+6.  Set the dynamic linker and rpath so that the `d8` binary can
     find the libraries and dynamic linker from the Codescape
     tool chain.  **Note** that these paths need to be on both the
     MIPS board where you're running the `d8` binary.
@@ -149,14 +153,14 @@
     the correct permissions.  Then, on the MIPS board, run
     `mkdir -p $PWD` (where `$PWD` is the directory from the
     build machine) and `mount -t nfs <build_machine>:$PWD $PWD`.
-9.  Apply the patches linked in the requirements above.  The
+7.  Apply the patches linked in the requirements above.  The
     first corrects a few type conversions that Clang is more
     sensitive to.  The second turns on the integrated assembler
     in Clang.  Without the integrated assembler, Clang falls
     back to using `gas` from the Codescape SDK.  But it
     generates assembly code that `gas` can't assemble.  The
     compiler team is working on a solution to this bug.
-10. Now you should be able to build V8.  Here is how to build it
+8. Now you should be able to build V8.  Here is how to build it
     for the different architectures.  Add `-j<num>` to the
     `make` command where `<num>` is the number of processors on
     your build machine to speed up the build.  Also, replace the
