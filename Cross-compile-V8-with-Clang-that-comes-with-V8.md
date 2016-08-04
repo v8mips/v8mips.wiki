@@ -15,6 +15,61 @@
     
         fetch v8
 
+# Steps to cross compile V8 with Clang and Debian Wheezy Sysroot
+
+v8 comes with builtin installation of CLANG, Gold linker and debian wheezy sysroot.
+These tools are enough to cross compile v8 for MIPS32R1 little-endian and MIPS32R2 little-endian without support from Codescape SDK.
+Please see next chapter on how to compile for other MIPS architectures.
+
+1. Export following variable to determine the architecture being built for:
+   
+   - for MIPS32R1:
+        
+            export ARCH_VAR=r1
+
+   - for MIPS32R2:
+        
+            export ARCH_VAR=r2
+
+2.  Export other variables to determine the location of CLANG compiler, linker etc.
+        
+        export ARCH=mipsel
+        export CLANG_BASE=$PWD/v8/third_party/llvm-build
+        export CLANG_BINDIR=$CLANG_BASE/Release+Asserts/bin
+        export CLANG_ARGS="--target=$ARCH-linux-gnu"
+        export CLANG=$CLANG_BINDIR/clang
+        export CLANGXX=$CLANG_BINDIR/clang++
+        export CC="$CLANG $CLANG_ARGS"
+        export CXX="$CLANGXX $CLANG_ARGS"
+        export CPP="$CLANG $CLANG_ARGS -E"
+        export LINK="$CLANGXX $CLANG_ARGS"
+        export CC_host="$CLANG"
+        export CXX_host="$CLANGXX"
+        export CPP_host="$CLANG -E"
+        export LINK_host="$CLANGXX"
+        export GYP_DEFINES="clang=1 target_arch=$ARCH v8_target_arch=$ARCH mips_arch_variant=$ARCH_VAR"
+
+3.  Set the dynamic linker and rpath so that the `d8` binary can
+    find the libraries and dynamic linker from the Debian wheezy
+    sysroot.  **Note** that these paths need to be on both the
+    MIPS board where you're running the `d8` binary.
+    
+    Here is how the dynamic linker and rpath are set for the
+    architectures:
+
+        export LD_R_PATH="$PWD/v8/build/linux/debian_wheezy_mips-sysroot/lib/mipsel-linux-gnu:$PWD/v8/build/linux/debian_wheezy_mips-sysroot/usr/lib/mipsel-linux-gnu"
+        export LDSO_PATH="$PWD/v8/build/linux/debian_wheezy_mips-sysroot/lib/mipsel-linux-gnu/ld-2.13.so"
+
+4. Now you should be able to build V8.  Here is how to build it
+    for the different architectures.  Add `-j<num>` to the
+    `make` command where `<num>` is the number of processors on
+    your build machine to speed up the build.  Also, replace the
+    ".release" part of the build to ".optdebug" for an optimized
+    debug build or ".debug" for a straight debug build:
+       
+            cd v8
+            make -k mips.release
+
 # Steps to cross compile V8 with Clang
 
 1.  Unpack the Codescape SDK 2015.01-7:
@@ -90,22 +145,22 @@
     architectures, here's how it should be set:
     -   MIPS32r2 big endian
         
-            export GYP_DEFINES='clang=1 target_arch=mips v8_target_arch=mips'
+            export GYP_DEFINES='clang=1 target_arch=mips v8_target_arch=mips use_sysroot=0'
     -   MIPS32r2 little endian
         
-            export GYP_DEFINES='clang=1 target_arch=mipsel v8_target_arch=mipsel'
+            export GYP_DEFINES='clang=1 target_arch=mipsel v8_target_arch=mipsel use_sysroot=0'
     -   MIPS32r1 little endian
         
-            export GYP_DEFINES='clang=1 mips_arch_variant=r1 target_arch=mipsel v8_target_arch=mipsel'
+            export GYP_DEFINES='clang=1 mips_arch_variant=r1 target_arch=mipsel v8_target_arch=mipsel use_sysroot=0'
     -   MIPS64r2 little endian
         
-            export GYP_DEFINES='clang=1 target_arch=mips64el v8_target_arch=mips64el'
+            export GYP_DEFINES='clang=1 target_arch=mips64el v8_target_arch=mips64el use_sysroot=0'
     -   MIPS32r6 little endian
         
-            export GYP_DEFINES='clang=1 mips_arch_variant=r6 target_arch=mipsel v8_target_arch=mipsel'
+            export GYP_DEFINES='clang=1 mips_arch_variant=r6 target_arch=mipsel v8_target_arch=mipsel use_sysroot=0'
     -   MIPS64r6 little endian
         
-            export GYP_DEFINES='clang=1 mips_arch_variant=r6 target_arch=mips64el v8_target_arch=mips64el'
+            export GYP_DEFINES='clang=1 mips_arch_variant=r6 target_arch=mips64el v8_target_arch=mips64el use_sysroot=0'
     
     When building the optimized debug version of V8, add the
     following flags to the `GYP_DEFINES` variable:
@@ -153,14 +208,7 @@
     the correct permissions.  Then, on the MIPS board, run
     `mkdir -p $PWD` (where `$PWD` is the directory from the
     build machine) and `mount -t nfs <build_machine>:$PWD $PWD`.
-7.  Apply the patches linked in the requirements above.  The
-    first corrects a few type conversions that Clang is more
-    sensitive to.  The second turns on the integrated assembler
-    in Clang.  Without the integrated assembler, Clang falls
-    back to using `gas` from the Codescape SDK.  But it
-    generates assembly code that `gas` can't assemble.  The
-    compiler team is working on a solution to this bug.
-8. Now you should be able to build V8.  Here is how to build it
+7. Now you should be able to build V8.  Here is how to build it
     for the different architectures.  Add `-j<num>` to the
     `make` command where `<num>` is the number of processors on
     your build machine to speed up the build.  Also, replace the
@@ -173,7 +221,7 @@
     -   MIPS32r1, MIPS32r2 and MIPS32r6 little endian
         
             cd v8
-            make -k mipsel.relesae
+            make -k mipsel.release
     -   MIPS64r2 and MIPS64r6 little endian
         
             cd v8
