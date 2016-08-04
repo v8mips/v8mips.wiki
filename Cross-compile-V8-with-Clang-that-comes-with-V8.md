@@ -5,8 +5,6 @@
 -   Google depot tools
     
         git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
--   [Clang patch to fix implicit conversion erorrs](https://github.com/paul99/v8m-rb/wiki/Clang-patch-to-fix-implicit-conversion-erorrs)
--   [Clang patch to force the use of the integrated assembler](https://github.com/paul99/v8m-rb/wiki/Clang-patch-to-force-the-use-of-the-integrated-assembler)
 
 # Steps to cross compile V8 with Clang
 
