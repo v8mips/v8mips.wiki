@@ -1,3 +1,5 @@
+This information is obsolete, Chromium ICU now supports internalization on big endian targets. It is now possible to build v8 with i18n support without additional steps.
+
 For internationalization support, v8 uses a third party project, ICU (http://site.icu-project.org/). Within v8 it is located in third_party/icu directory. It is imported from chromium source tree (https://chromium.googlesource.com/chromium/deps/icu), which has several changes and patches applied, and also contains pre-built data/package files, icudtl.dat and icudtl_dat.S. These files are little-endian and currently v8 can be built with internationalization support only for LE targets. To build v8 with intl support for big-endian targets, we need to have BE icu data files, icudtb.dat and icutdb_dat.S. These can be downloaded on this page, built on a BE board/machine or BE system mode qemu, or generated on a LE machine.
 
 ### Pre-built binaries:
