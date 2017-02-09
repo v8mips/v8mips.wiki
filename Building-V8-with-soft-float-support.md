@@ -6,6 +6,6 @@ In order to build and benchmark V8 with soft-float support, do the following:
 `cd build
 git clone https://chromium.googlesource.com/external/gyp`
 3. Change build/common.gypi to ignore warnings
-@@ -98,7 +98,7 @@
--    'werror%': '-Werror',
-+    'werror%': '-w',
+
+Replace line 98 ('werror%': '-Werror') with 
+'werror%': '-w',
