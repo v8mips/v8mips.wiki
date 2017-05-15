@@ -9,6 +9,17 @@ and simply fire up your engine with:
     cd octane
     /path/to/d8 run.js
 
+## [JetStream](https://developers.google.com/octane/)
+
+JetStream is a JavaScript benchmark by WebKit. Originally it is meant to be run in browser, but with a bit of hacking it can be made to run in standalone version of JavaScript. To retrieve it, execute: 
+
+    git clone https://github.com/WebKit/webkit
+
+In order to run the test in command line, unpack ... and copy  
+
+    cd octane
+    /path/to/d8 run.js
+
 ## [JSBench](http://plg.uwaterloo.ca/~dynjs/jsbench/)
 JSBench can be downloaded at:
 
