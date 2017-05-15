@@ -15,10 +15,16 @@ JetStream is a JavaScript benchmark by WebKit. Originally it is meant to be run 
 
     git clone https://github.com/WebKit/webkit
 
-In order to run the test in command line, unpack ... and copy  
+In order to run the test in command line, unpack [JetStreamDocumentation.tar.gz](files/JetStreamDocumentation.tar.gz "JetStreamDocumentation.tar.gz") and copy
+    
+    startJetStream.sh and calculateGeoMean.py to PerformanceTests/JetStream/
+    sunspiderTests.sh to PerformanceTests/JetStream/sunspider
+    LLVMTests.sh to PerformanceTests/JetStream/simple
 
-    cd octane
-    /path/to/d8 run.js
+Then execute in PerformanceTests/JetStream:
+    ./startJetStream.sh /path/to/d8
+
+We tested on WebKit commit ID f2677d4, so if you have any problems, please try that commit first.
 
 ## [JSBench](http://plg.uwaterloo.ca/~dynjs/jsbench/)
 JSBench can be downloaded at:
