@@ -59,3 +59,7 @@ Really old pages that _might_ still have something useful:
 * [[Running tests on Android]]
 
 * [[MIPS instruction set and v8]]
+
+Miscellaneous
+
+* [[MIPS Workbook]]
