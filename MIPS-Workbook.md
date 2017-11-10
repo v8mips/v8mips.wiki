@@ -32,3 +32,18 @@ addu v0, v0, a3
 ```
 8. MIPS Release 2 doesn't have an instruction that loads the current value of program counter. Write a code segment that loads the value of PC to register a0 (hint: BAL instruction). Is it possible to write a code sequence that is smaller than three instructions?
 9. Describe the differences between N32 and O32 ABI?
+10. Given is the code snippet that calls some subroutine using MIPS64 N64 ABI. Rewrite the code for MIPS32 O32 ABI.
+```
+addiu sp, sp, -16
+sd t0, sp(8)
+sd t1, sp(0)
+mov a0, t0
+mov a1, t1
+mov a2, s1
+mov a3, s2
+mov a4, s3
+jalr s0
+ld t1, sp(0)
+ld t0, sp(8)
+addiu sp, sp, 16
+```
