@@ -21,6 +21,7 @@ addiu a0, a0, 1
 0x41000000   lui, a1, 0x4100
 0x41000004   ori  a1, 0x2328
 0x41000008   jr a1
+0x4100000c   nop
 ```
 6. Why we can't use J instruction if destination address of the jump is 0x51002328?
 7. What is the difference between Jump and Jump And Link instructions?
@@ -43,6 +44,7 @@ mov a2, s1
 mov a3, s2
 mov a4, s3
 jalr s0
+nop
 ld t1, sp(0)
 ld t0, sp(8)
 daddiu sp, sp, 16
@@ -58,3 +60,9 @@ add.d f4, f0, f2
 mfc1 f4, a0
 mfc1 f5, a1
 ```
+13. V8 generated following MIPS assembler for O32 ABI, but unfortunately it fails with a wrong value. The programmer has determined that if he replaces f20 with f18, everything works correctly. Why is that? Fix the bellow code so f20 is used but the error doesn't happen
+```
+add.d f20, f12, f14
+jalr a0
+nop
+add.d f20, f0, f2
