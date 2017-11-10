@@ -65,4 +65,4 @@ mfc1 f5, a1
 add.d f20, f12, f14
 jalr a0
 nop
-add.d f20, f0, f2
+add.d f20, f0, f20
