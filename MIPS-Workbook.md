@@ -47,3 +47,14 @@ ld t1, sp(0)
 ld t0, sp(8)
 daddiu sp, sp, 16
 ```
+11. What is FP32 and FP64 floating-point unit mode? Is FPXX a floating-point unit mode?
+12. Here is a code snippet. What is the result if the code is executed in FP32 and what is the result if code is executed in FP64. Rewrite the code so it gives the same result regardless of the floating-point unit mode. Please give both ways on how to achieve this (both MTHC1 and using memory location 0(sp))
+```
+mtc1 f0, a0
+mtc1 f1, a1
+mtc1 f2, a2
+mtc1 f3, a3
+add.d f4, f0, f2
+mfc1 f4, a0
+mfc1 f5, a1
+```
