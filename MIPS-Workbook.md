@@ -66,3 +66,13 @@ add.d f20, f12, f14
 jalr a0
 nop
 add.d f20, f0, f20
+```
+
+14. Two code snippets are given, one is for MIPS32r6 and the other is for MIPS64r6. If the value in register f2 is equal to value in register f0, then a0 should contain 1, otherwise 0. This code works on MIPS32 but fails on MIPS64. Find the error and fix it. Port the change to MIPS32.
+
+```
+MIPS32r6                  MIPS64r6
+CMP.EQ.S f4, f2, f0       CMP.EQ.S f4, f2, f0
+MFC1 a0 ,f4               DMFC1 a0, f4
+SRL a0, a0, 31            DSRL32 a0, a0, 31
+```
