@@ -9,11 +9,26 @@ beq a0, a1, loop
 addiu a0, a0, 1
 ```
 3. Q: What is the difference between branch and jump instructions?
-4. T: Rewrite this code segment so it uses jump instruction instead of branch instruction
+4. T: The jump destination has moved from 0x4100000c to 0x5100000c. Rewrite the code segments using appropriate instructions in order to reflect this.
 ```
-0x40000000   beq a0, a1, +8
-0x40000004   addiu a0, a0, 4
-0x40000008   addiu a1, a1, 4
-0x4000000c
+0x41000000   beq a0, a1, +8
+0x41000004   addiu a0, a0, 4
+0x41000008   addiu a1, a1, 4
+0x4100000c
 ```
-5: Rewrite the code segment from 4. using j instruction
+5: Have a look at the code segment bellow. Rewrite it using J instruction instead of JR instruction.
+```
+0x41000000   lui, a1, 0x4100
+0x41000004   ori  a1, 0x2328
+0x41000008   jr a1
+```
+6. Why we can't use J instruction if destination address of the jump is 0x51002328?
+7. What is the difference between Jump and Jump And Link instructions?
+7. Here is a sequence of MIPS instructions that performs addition of four numbers. The input parameters are stored in registers a0, a1, a2 and a3 and output is in register v0. Convert this sequence to a procedure. Write a call that calls the procedure but only if all arguments are different from one another.
+```
+addu v0, a0, a1
+addu v0, v0, a2
+addu v0, v0, a3
+```
+8. MIPS Release 2 doesn't have an instruction that loads the current value of program counter. Write a code segment that loads the value of PC to register a0 (hint: BAL instruction). Is it possible to write a code sequence that is smaller than three instructions?
+9. Describe the differences between N32 and O32 ABI?
