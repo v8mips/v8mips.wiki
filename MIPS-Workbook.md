@@ -76,3 +76,12 @@ CMP.EQ.S f4, f2, f0       CMP.EQ.S f4, f2, f0
 MFC1 a0 ,f4               DMFC1 a0, f4
 SRL a0, a0, 31            DSRL32 a0, a0, 31
 ```
+15. What is PIC? What are the main properites of PIC?
+
+16. A code snippets that is used to call C function on MIPS is given bellow. Somebody had an idea to increase it's performance by removing ORI function and putting the offset in the offset part of JIALC function. But after he did it, the program started crashing? Why did this happen?
+
+```
+lui	t9,0x7652         lui	t9,0x7653
+ori	t9,t9,0xe454      jialc	t9,-7084
+jialc	t9,0
+```
