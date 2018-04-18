@@ -12,6 +12,8 @@ Building the code:
 
 * [[Simulator build]]
 
+* [[Building v8 for MIPS using GN]]
+
 * [[Building v8 for MIPS using GYP (deprecated)]]
 
 * [[Building v8 for BE with QEMU]]
