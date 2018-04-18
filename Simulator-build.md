@@ -15,7 +15,13 @@ The other primary use for the simulator is to compile snapshot data during compi
 ## Building for simulator
 On x86 Linux, to build v8 for simulator in debug mode first you need to configure the build using gn
 
-`gn gen out.gn/mipsel_debug --args='is_debug=true target_cpu="x86" v8_target_cpu="mipsel" mips_arch_variant="r2"'` or `gn gen out.gn/mips64el_debug --args='is_debug=true target_cpu="x64" v8_target_cpu="mips64el" mips_arch_variant="r2" '`
+for mips32el
+
+`gn gen out.gn/mipsel_debug --args='is_debug=true target_cpu="x86" v8_target_cpu="mipsel" mips_arch_variant="r2"'`
+
+ or for mips64el
+
+`gn gen out.gn/mips64el_debug --args='is_debug=true target_cpu="x64" v8_target_cpu="mips64el" mips_arch_variant="r2" '`
 
 Then you use ninja to start the compilation `ninja -C /path/to/gn/configuration`, in our case `ninja -C out.gn/mipsel_debug` or `ninja -C out.gn/mips64el_debug`
 The build will not use multiple cores on your host machine unless you specify that with the `-j` option, for example: `ninja -C out.gn/mips64el_debug -j24`
