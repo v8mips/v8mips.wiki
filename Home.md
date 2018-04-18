@@ -12,7 +12,7 @@ Building the code:
 
 * [[Simulator build]]
 
-* [[Building v8 for mips]]
+* [[Building v8 for mips (deprecated)]]
 
 * [[Building v8 for BE with QEMU]]
 
