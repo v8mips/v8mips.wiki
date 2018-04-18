@@ -48,7 +48,7 @@ A lot of V8's JavaScript functionality is implemented in JavaScript itself.[^2] 
 This performance cost can be brought down by creating V8 snapshots. The snapshot contains a serialized image of the state of the V8 heap after all the built-in JS code is compiled.[^3] This image can then be quickly de-serialized into an empty heap when v8 starts up (or a new context is created), greatly startup time.
 
 This feature is optional, and maybe disabled by passing `v8_use_snapshot=false
-` in gn configure line, e.g., `gn gen out.gn/mipsel_debug --args='is_debug=true target_cpu="x86" v8_target_cpu="mipsel" mips_arch_variant="r2" v8_use_snapshot=false`
+` in gn configure line, e.g., `gn gen out.gn/mipsel_debug --args='is_debug=true target_cpu="x86" v8_target_cpu="mipsel" mips_arch_variant="r2" v8_use_snapshot=false'`
 
 There are cases when debugging broken code where it is desirable to start up without the snapshot. An obvious example is if you need to print or trace the code that is compiled at startup.
 
