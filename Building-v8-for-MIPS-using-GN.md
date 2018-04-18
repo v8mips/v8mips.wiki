@@ -15,6 +15,21 @@ This page describes how to build build V8 for mips32 and mips64 (little-endian) 
 + For big-endian builds please refer to [[Building v8 for BE with QEMU]].
 + For simulator builds please refer to [[Simulator build]].
 
+## Cross-compiling using CLANG and built-in Debian filesystem
+
+The simplest way to crosscompile is to use builtin CLANG as a compiler and builtin Debian root file system. Both come together as part of V8 build tree, so no additional tools are needed for compilation. Downside to this is that CLANG that is part of V8 is not always stable and the binary which you get with compilation should be used on corresponding version of Debian.
+
+CLANG supports all flavors of MIPS (little endian/big endian, mipsR1, mipsR2, mipsR6 etc.). V8 contains Debian Sid sysroot images for MIPS32ELR2 and MIPS64ELR2. To configure
+
+For Mips32R2
+
+`gn gen out.gn/mipsel_debug_clang --args='is_debug=true target_cpu="mipsel" v8_target_cpu="mipsel" mips_arch_variant="r2" is_clang=true target_os="linux" use_debug_fission=false'`
+
+For Mips64R2
+
+
+
+
 
 ## Cross-compiling for a mips32 target
 
