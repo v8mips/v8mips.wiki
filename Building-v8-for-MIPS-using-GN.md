@@ -35,7 +35,11 @@ To compile V8
 
 Switch `-j8` specifies number of parallel processes for ninja to run, in this case 8. if you have more than one processor, this switch greatly reduces compilation time.
 
+## Cross-compiling using GCC and built-in Debian filesystem
 
+Cross compiling using GCC goes through the same procedure as compiling using CLANG as in previous step. The only difference is that you need to have GCC toolchain installed and on your path. 
+If you are using newer version of Ubuntu or Debian, these toolchains are available in their repositories. The toolchains for mips have following prefixed: mips-linux-gnu for mips32be, mipsel-linux-gnu for mips32le, mips64-linux-gnuabi64 for mips64be and mips64el-linux for mips64le.
+In principle it should be possible to cross compile V8 using any mips GCC toolchain. If the toolchain has a different prefix than above, you can create symbolic links for all the binaries in the toolchain so the tools in the toolchain have correct prefixes. For example, create a symbolic link from mipsel-linux-gnu-g++ to mips-img-linux-g++. Do this for other tools in the toolchain.
 
 ## Cross-compiling for a mips32 target
 
