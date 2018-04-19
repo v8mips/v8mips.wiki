@@ -38,8 +38,21 @@ Switch `-j8` specifies number of parallel processes for ninja to run, in this ca
 ## Cross-compiling using GCC and built-in Debian filesystem
 
 Cross compiling using GCC goes through the same procedure as compiling using CLANG as in previous step. The only difference is that you need to have GCC toolchain installed and on your path. 
-If you are using newer version of Ubuntu or Debian, these toolchains are available in their repositories. The toolchains for mips have following prefixed: mips-linux-gnu for mips32be, mipsel-linux-gnu for mips32le, mips64-linux-gnuabi64 for mips64be and mips64el-linux for mips64le.
+
+If you are using newer version of Ubuntu or Debian, these toolchains are available in their repositories. The toolchains for mips have following prefixed: mips-linux-gnu for mips32be, mipsel-linux-gnu for mips32le, mips64-linux-gnuabi64 for mips64be and mips64el-linux for mips64le. You can install them using apt.
+
 In principle it should be possible to cross compile V8 using any mips GCC toolchain. If the toolchain has a different prefix than above, you can create symbolic links for all the binaries in the toolchain so the tools in the toolchain have correct prefixes. For example, create a symbolic link from mipsel-linux-gnu-g++ to mips-img-linux-g++. Do this for other tools in the toolchain.
+
+When crosscompiling using GCC, set `is_clang=false` in GN configuration line. This will force the compilation system to use GCC. When cross compiling, following issues can appear:
+* The toolchain can give off warnings. V8 build system is configured to treat warnings as errors. To disable this behavior, specify `treat_warnings_as_errors=false` in GN configuration line
+* The libraries in the toolchain might be older and not support C++14. To fallback to C++11, specify `use_cxx11=true` in GN configuration line
+
+## Cross-compiling for using Mips.com GCC toolchain
+
+Official toolchains are those that can be downloaded from mips.com. To download, visit here: https://codescape.mips.com/components/toolchain/2017.10-07/index.html
+
+These toolchain come in two flavors: MTI for releases R2-R5 and IMG for release R6. These toolchains contain b
+Download the toolchain for your architecture and unpack it. You will need to use Linux toolchain, not bare metal toolchains. After you've unpacked the toolchain
 
 ## Cross-compiling for a mips32 target
 
