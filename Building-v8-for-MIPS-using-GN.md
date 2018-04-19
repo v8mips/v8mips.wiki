@@ -23,11 +23,17 @@ CLANG supports all flavors of MIPS (little endian/big endian, mipsR1, mipsR2, mi
 
 For Mips32R2
 
-`gn gen out.gn/mipsel_debug_clang --args='is_debug=true target_cpu="mipsel" v8_target_cpu="mipsel" mips_arch_variant="r2" is_clang=true target_os="linux" use_debug_fission=false'`
+`gn gen out.gn/mipsel_clang --args='is_debug=false target_cpu="mipsel" v8_target_cpu="mipsel" mips_arch_variant="r2" is_clang=true target_os="linux" use_debug_fission=false'`
 
 For Mips64R2
 
+`gn gen out.gn/mips64el_clang --args='is_debug=true target_cpu="mips64el" v8_target_cpu="mips64el" mips_arch_variant="r2" is_clang=true target_os="linux" use_debug_fission=false'`
 
+To compile V8
+
+`ninja -C out.gn/mipsel_clang -j8` or `ninja -C out.gn/mips64el_clang -j8`. 
+
+Switch `-j8` specifies number of parallel processes for ninja to run, in this case 8. if you have more than one processor, this switch greatly reduces compilation time.
 
 
 
