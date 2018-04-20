@@ -140,7 +140,7 @@ Here are some examples of configuration lines used to configure different versio
 
 `gn gen out.gn/mipselr6_gcc --args='is_debug=true target_cpu="mips64el"  mips_arch_variant="r6" is_clang=false target_os="linux" use_sysroot=false treat_warnings_as_errors=false'`
 
-
+`gn gen out.gn/mipsr6_gcc --args='is_debug=true target_cpu="mips" v8_target_cpu="mips" mips_arch_variant="r6" is_clang=false target_os="linux" use_sysroot=false treat_warnings_as_errors=false use_cxx11=true'`
 
 ## Cross-compiling for a mips32 target
 
