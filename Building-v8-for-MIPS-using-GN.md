@@ -51,8 +51,23 @@ When crosscompiling using GCC, set `is_clang=false` in GN configuration line. Th
 
 Official toolchains are those that can be downloaded from mips.com. To download, visit here: https://codescape.mips.com/components/toolchain/2017.10-07/index.html
 
-These toolchain come in two flavors: MTI for releases R2-R5 and IMG for release R6. These toolchains contain b
-Download the toolchain for your architecture and unpack it. You will need to use Linux toolchain, not bare metal toolchains. After you've unpacked the toolchain
+These toolchain come in two flavors: MTI for releases R2-R5 and IMG for release R6. These toolchains contain both the compiler and all the libraries that are needed to run V8.
+
+Download the toolchain for your architecture and unpack it. You will need to use Linux toolchain, not bare metal toolchains. The tools in the toolchain have different prefixes from those that V8 expects, so you will need to create symbolic links ....
+
+Here are the list of GN configuration options that must be set:
+
+* `is_debug=true` or `is_debug=false`
+* `target_cpu=` can be `"mips"`, `"mipsel"`, `"mips64el"` or `"mips64"`
+* `mips_arch_variant=` can be `"r1"`, `"r2¨` or `"r6"`
+* `is_clang=false` use GCC, not CLANG
+* `target_os="linux"`
+* `use_sysroot=false`, we want to use libraries from the toolchain
+
+Here is the list of optional GN configuration flags that may be used
+* `use_cxx11=true`, if you are using an older version of libraries that do not support C++14, you will get some random linking errors. You can force C++11 compliant compilation using this flag
+* `treat_warnings_as_errors=false`, some toolchains can give off different warnings. Normally warnings are treated as errors and the compilation will stop. This will disable this kind of behavior
+
 
 ## Cross-compiling for a mips32 target
 
