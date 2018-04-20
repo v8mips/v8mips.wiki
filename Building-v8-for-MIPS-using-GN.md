@@ -134,6 +134,7 @@ Here are the list of GN configuration options that must be set:
 Here is the list of optional GN configuration flags that may be used
 * `use_cxx11=true`, if you are using an older version of libraries that do not support C++14, you will get some random linking errors. You can force C++11 compliant compilation using this flag
 * `treat_warnings_as_errors=false`, some toolchains can give off different warnings. Normally warnings are treated as errors and the compilation will stop. This will disable this kind of behavior
+* `v8_use_snapshot=false`, disable snapshots. Normally snapshots means faster V8. Unfortunately you cannot compile for BE with enabled snapshots, in order to enable snapshots on BE you need to follow instructions [[Building v8 for BE with QEMU]].
 
 
 ## Cross-compiling for a mips32 target
