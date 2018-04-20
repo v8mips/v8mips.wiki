@@ -1,5 +1,3 @@
-
-
 ## Introduction
 
 This page describes building V8 for MIPS. 
@@ -49,12 +47,81 @@ When crosscompiling using GCC, set `is_clang=false` in GN configuration line. Th
 
 ## Cross-compiling for using Mips.com GCC toolchain
 
+### Set-up the toolchain
+
 Official toolchains are those that can be downloaded from mips.com. To download, visit here: https://codescape.mips.com/components/toolchain/2017.10-07/index.html
 
 These toolchain come in two flavors: MTI for releases R2-R5 and IMG for release R6. These toolchains contain both the compiler and all the libraries that are needed to run V8.
 
-Download the toolchain for your architecture and unpack it. You will need to use Linux toolchain, not bare metal toolchains. The tools in the toolchain have different prefixes from those that V8 expects, so you will need to create symbolic links ....
+Download the toolchain for your architecture and unpack it. You will need to use Linux toolchain, not bare metal toolchains. The tools in the toolchain have different prefixes from those that V8 expects, so you will need to create symbolic links. Execute following list of command in the directory containing tools of the toolchain:
 
+For IMG toolchain
+
+```
+ln -s  mips-img-linux-gnu-gcc mipsel-linux-gnu-gcc
+ln -s  mips-img-linux-gnu-g++ mipsel-linux-gnu-g++
+ln -s  mips-img-linux-gnu-ar mipsel-linux-gnu-ar
+ln -s  mips-img-linux-gnu-readelf mipsel-linux-gnu-readelf
+ln -s  mips-img-linux-gnu-nm mipsel-linux-gnu-nm
+ln -s  mips-img-linux-gnu-ld mipsel-linux-gnu-ld
+
+ln -s  mips-img-linux-gnu-gcc mips-linux-gnu-gcc
+ln -s  mips-img-linux-gnu-g++ mips-linux-gnu-g++
+ln -s  mips-img-linux-gnu-ar mips-linux-gnu-ar
+ln -s  mips-img-linux-gnu-readelf mips-linux-gnu-readelf
+ln -s  mips-img-linux-gnu-nm mips-linux-gnu-nm
+ln -s  mips-img-linux-gnu-ld mips-linux-gnu-ld
+
+ln -s  mips-img-linux-gnu-gcc mips64el-linux-gnuabi64-gcc
+ln -s  mips-img-linux-gnu-g++ mips64el-linux-gnuabi64-g++
+ln -s  mips-img-linux-gnu-ar mips64el-linux-gnuabi64-ar
+ln -s  mips-img-linux-gnu-readelf mips64el-linux-gnuabi64-readelf
+ln -s  mips-img-linux-gnu-nm mips64el-linux-gnuabi64-nm
+ln -s  mips-img-linux-gnu-ld mips64el-linux-gnuabi64-ld
+
+ln -s  mips-img-linux-gnu-gcc mips64-linux-gnuabi64-gcc
+ln -s  mips-img-linux-gnu-g++ mips64-linux-gnuabi64-g++
+ln -s  mips-img-linux-gnu-ar mips64-linux-gnuabi64-ar
+ln -s  mips-img-linux-gnu-readelf mips64-linux-gnuabi64-readelf
+ln -s  mips-img-linux-gnu-nm mips64-linux-gnuabi64-nm
+ln -s  mips-img-linux-gnu-ld mips64-linux-gnuabi64-ld
+```
+
+For MTI toolchain:
+
+
+```ln -s  mips-mti-linux-gnu-gcc mipsel-linux-gnu-gcc
+ln -s  mips-mti-linux-gnu-g++ mipsel-linux-gnu-g++
+ln -s  mips-mti-linux-gnu-ar mipsel-linux-gnu-ar
+ln -s  mips-mti-linux-gnu-readelf mipsel-linux-gnu-readelf
+ln -s  mips-mti-linux-gnu-nm mipsel-linux-gnu-nm
+ln -s  mips-mti-linux-gnu-ld mipsel-linux-gnu-ld
+
+ln -s  mips-mti-linux-gnu-gcc mips-linux-gnu-gcc
+ln -s  mips-mti-linux-gnu-g++ mips-linux-gnu-g++
+ln -s  mips-mti-linux-gnu-ar mips-linux-gnu-ar
+ln -s  mips-mti-linux-gnu-readelf mips-linux-gnu-readelf
+ln -s  mips-mti-linux-gnu-nm mips-linux-gnu-nm
+ln -s  mips-mti-linux-gnu-ld mips-linux-gnu-ld
+
+ln -s  mips-mti-linux-gnu-gcc mips64el-linux-gnuabi64-gcc
+ln -s  mips-mti-linux-gnu-g++ mips64el-linux-gnuabi64-g++
+ln -s  mips-mti-linux-gnu-ar mips64el-linux-gnuabi64-ar
+ln -s  mips-mti-linux-gnu-readelf mips64el-linux-gnuabi64-readelf
+ln -s  mips-mti-linux-gnu-nm mips64el-linux-gnuabi64-nm
+ln -s  mips-mti-linux-gnu-ld mips64el-linux-gnuabi64-ld
+
+ln -s  mips-mti-linux-gnu-gcc mips64-linux-gnuabi64-gcc
+ln -s  mips-mti-linux-gnu-g++ mips64-linux-gnuabi64-g++
+ln -s  mips-mti-linux-gnu-ar mips64-linux-gnuabi64-ar
+ln -s  mips-mti-linux-gnu-readelf mips64-linux-gnuabi64-readelf
+ln -s  mips-mti-linux-gnu-nm mips64-linux-gnuabi64-nm
+ln -s  mips-mti-linux-gnu-ld mips64-linux-gnuabi64-ld
+```
+
+### Compile using Mips.com toolchain
+
+After you've setup the toolchain, you need to configure
 Here are the list of GN configuration options that must be set:
 
 * `is_debug=true` or `is_debug=false`
