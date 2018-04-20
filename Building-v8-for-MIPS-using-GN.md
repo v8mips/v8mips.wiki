@@ -136,6 +136,11 @@ Here is the list of optional GN configuration flags that may be used
 * `treat_warnings_as_errors=false`, some toolchains can give off different warnings. Normally warnings are treated as errors and the compilation will stop. This will disable this kind of behavior
 * `v8_use_snapshot=false`, disable snapshots. Normally snapshots means faster V8. Unfortunately you cannot compile for BE with enabled snapshots, in order to enable snapshots on BE you need to follow instructions [[Building v8 for BE with QEMU]].
 
+Here are some examples of configuration lines used to configure different versions of V8 for MIPS:
+
+`gn gen out.gn/mipselr6_gcc --args='is_debug=true target_cpu="mips64el"  mips_arch_variant="r6" is_clang=false target_os="linux" use_sysroot=false treat_warnings_as_errors=false'`
+
+
 
 ## Cross-compiling for a mips32 target
 
