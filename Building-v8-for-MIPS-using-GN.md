@@ -136,19 +136,22 @@ Here is the list of optional GN configuration flags that may be used
 * `treat_warnings_as_errors=false`, some toolchains can give off different warnings. Normally warnings are treated as errors and the compilation will stop. This will disable this kind of behavior
 * `v8_use_snapshot=false`, disable snapshots. Normally snapshots means faster V8. Unfortunately you cannot compile for BE with enabled snapshots, in order to enable snapshots on BE you need to follow instructions [[Building v8 for BE with QEMU]].
 
-### Examples
+### Putting it all together
 
 In order to compile, first you need available your toolchain in your path:
 
-```
-export PATH=$PATH:/home/ivica/tools/codescape-2016.05-3-mips-img-linux-gnu/2016.05-03/bin
-```
+`export PATH=$PATH:/home/ivica/tools/codescape-2016.05-3-mips-img-linux-gnu/2016.05-03/bin`
 
 Next you need to configure V8 for the desired target options. Here are some examples of configuration lines used to configure different versions of V8 for MIPS:
 
 `gn gen out.gn/mipselr6_gcc --args='is_debug=true target_cpu="mips64el"  mips_arch_variant="r6" is_clang=false target_os="linux" use_sysroot=false treat_warnings_as_errors=false'`
 
 `gn gen out.gn/mipsr6_gcc --args='is_debug=true target_cpu="mips" v8_target_cpu="mips" mips_arch_variant="r6" is_clang=false target_os="linux" use_sysroot=false treat_warnings_as_errors=false use_cxx11=true'`
+
+And lastly, you need to start to compilation
+
+`ninja -C /path/to/gn/configuration -j8`
+
 
 ## Cross-compiling for a mips32 target
 
