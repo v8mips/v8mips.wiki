@@ -4,12 +4,6 @@
 
 **1. Get MIPS cross-compilation toolchain.**
 
-Suggest using Codescape SDK 2015.01-7.
-
-    wget http://codescape-mips-sdk.imgtec.com/components/toolchain/2015.01-7/Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.MTI.Linux.CentOS-5.x86_64.tar.gz
-    tar xf Codescape.GNU.Tools.Package.2015.01-7.for.MIPS.MTI.Linux.CentOS-5.x86_64.tar.gz
-
-
 **2. Build qemu from source from current trunk.**
 
    If you have already built the qemu skip this step.
