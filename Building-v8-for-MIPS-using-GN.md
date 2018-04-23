@@ -8,7 +8,7 @@ Developers commonly build _and_ run on x86 hosts, using the built-in MIPS instru
 
 For all builds you must first [[Get-the-code]].
 
-This page describes how to build build V8 for mips32 and mips64 (little-endian) target processors from an x86_64 build host using gcc. 
+This page describes how to build build V8 for mips32 and mips64 (little-endian) target processors from an x86_64 build host using gcc. The same instructions also apply to big-endian, but beforehand you need to configure your system if you wish to compile V8 for big-endian mips with snapshot enabled.
 
 + For big-endian builds please refer to [[Building v8 for BE with QEMU]].
 + For simulator builds please refer to [[Simulator build]].
