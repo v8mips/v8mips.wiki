@@ -35,7 +35,7 @@ Switch `-j8` specifies number of parallel processes for ninja to run, in this ca
 
 ## Cross-compiling using GCC and built-in Debian filesystem
 
-Cross compiling using GCC goes through the same procedure as compiling using CLANG as in previous step. The only difference is that you need to have GCC toolchain installed and on your path. 
+Cross compiling using GCC goes through the similar procedure as compiling using CLANG as in previous step. The only difference is that you need to have GCC toolchain installed and and path exported in PATH environment variable. 
 
 If you are using newer version of Ubuntu or Debian, these toolchains are available in their repositories. The toolchains for mips have following prefixed: mips-linux-gnu for mips32be, mipsel-linux-gnu for mips32le, mips64-linux-gnuabi64 for mips64be and mips64el-linux for mips64le. You can install them using apt.
 
