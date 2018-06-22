@@ -16,7 +16,7 @@ Building the code:
 
 * [[Building v8 for MIPS using GYP (deprecated)]]
 
-* [[Building v8 for BE with QEMU]]
+* [[Building v8 with snapshots for BE]]
 
 * [[Cross compile V8 with Clang that comes with V8]]
 
